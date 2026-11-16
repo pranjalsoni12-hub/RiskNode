@@ -1,0 +1,2325 @@
+{
+  "id": "97dd8f176336405890dfa046678185c8",
+  "matter_id": "6cac615c1c40419d947ec9f7d257eaff",
+  "analysis_id": "a9f71db0d23e4d33aa79e901729c659a",
+  "created_at": 1794662683.118334,
+  "matter_name": "Phase 4 exit contract_55",
+  "jurisdiction": "US",
+  "format": "full",
+  "documents_reviewed": [
+    {
+      "id": "4ce9f78e78d7422081d1ba4d954078e6",
+      "filename": "contract_55.txt",
+      "data_class": "public",
+      "doc_type": "merger_agreement",
+      "doc_type_label": "Merger agreement",
+      "scope": "in_scope",
+      "scope_reason": null,
+      "analysed": true,
+      "chunks": 363
+    }
+  ],
+  "documents_excluded": [
+    {
+      "id": "0a34615a8f87494ab3a8498f4b668d65",
+      "filename": "post_closing_integration.txt",
+      "data_class": "public",
+      "doc_type": "post_closing_document",
+      "doc_type_label": "Post-closing document",
+      "scope": "out_of_scope",
+      "scope_reason": "RiskNode covers the due diligence phase only; transition services agreements and post-closing documents are excluded from analysis.",
+      "analysed": false,
+      "chunks": 0
+    }
+  ],
+  "executive_summary": [
+    {
+      "text": "No Red-rated findings were identified; the agreement is at or better than US market terms across all reviewed dimensions.",
+      "finding_ids": [
+        "d06156bf31654ebf95d5c55d8318522f",
+        "21eb719e85e24478a661279a25c3482a",
+        "d4f4a29b7f6540fa9766890df70b2313",
+        "2ccccdad9e82410d9c1997395b219d46",
+        "8369c299066849c0937686d9824160f7"
+      ],
+      "finding_numbers": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "generated": false
+    },
+    {
+      "text": "The MAE definition includes the full suite of standard exclusions with a disproportionate-impact carve-back preserving the buyer's walk right, though the carve-back does not extend to the pandemic/force majeure exclusion.",
+      "finding_ids": [
+        "d06156bf31654ebf95d5c55d8318522f"
+      ],
+      "finding_numbers": [
+        1
+      ],
+      "generated": false
+    },
+    {
+      "text": "The public-company structure relies on the Article 4 reps, closing conditions, and the $76,000,000 Termination Fee as sole and exclusive remedy, with Willful Breach liability preserved.",
+      "finding_ids": [
+        "21eb719e85e24478a661279a25c3482a"
+      ],
+      "finding_numbers": [
+        2
+      ],
+      "generated": false
+    },
+    {
+      "text": "The one Amber item: the IP Knowledge definition excuses freedom-to-operate and clearance searches, and the data security rep is knowledge-qualified, so the buyer should negotiate to narrow these, confirm a pro-sandbagging provision, and avoid sharing diligence findings with the seller.",
+      "finding_ids": [
+        "32abcdffe2124051bb80c461bcba6b09"
+      ],
+      "finding_numbers": [
+        3
+      ],
+      "generated": false
+    },
+    {
+      "text": "Closing conditions, interim covenants, and deal protections (including the no-shop, fiduciary outs, matching rights, and 12-month tail) are all market-standard with no negotiation required.",
+      "finding_ids": [
+        "d4f4a29b7f6540fa9766890df70b2313",
+        "2ccccdad9e82410d9c1997395b219d46",
+        "8369c299066849c0937686d9824160f7"
+      ],
+      "finding_numbers": [
+        4,
+        5,
+        6
+      ],
+      "generated": false
+    },
+    {
+      "text": "Routine diligence should confirm the End Date runway for HSR clearance, the Termination Fee as a percentage of value, and the scope of defined terms such as COVID-19 Measures.",
+      "finding_ids": [
+        "d06156bf31654ebf95d5c55d8318522f",
+        "d4f4a29b7f6540fa9766890df70b2313",
+        "2ccccdad9e82410d9c1997395b219d46",
+        "8369c299066849c0937686d9824160f7"
+      ],
+      "finding_numbers": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "generated": false
+    }
+  ],
+  "summary_sentences_removed": 0,
+  "matrix": [
+    {
+      "finding_id": "32abcdffe2124051bb80c461bcba6b09",
+      "number": 3,
+      "dimension_name": "Representations & Warranties",
+      "rating": "Amber",
+      "issue": "The Knowledge definition (E1) is broadly market for a US deal: actual knowledge of executive officers with a duty of reasonable inquiry of direct reports, which is buyer-favorable relative to definitions limited to named individuals without inquiry.",
+      "action": "Negotiate to remove or narrow the E2 carve-out so the IP Knowledge definition does not excuse FTO/clearance searches, and seek to remove the knowledge qualifier from the data security representation (E3) or convert it to a flat rep given the materiality of cybersecurity risk. Confirm the agreement contains a pro-sandbagging provision and that buyer diligence findings are not deemed 'Knowledge' of the buyer; avoid sharing diligence findings with the seller. If the seller resists, seek specific indemnity or escrow coverage for IP and cybersecurity exposure.",
+      "protection": null
+    },
+    {
+      "finding_id": "d06156bf31654ebf95d5c55d8318522f",
+      "number": 1,
+      "dimension_name": "Material Adverse Change",
+      "rating": "Green",
+      "issue": "The agreement contains a comprehensive MAE definition with the full suite of standard US market exclusions: general economic/market/industry effects (E2), changes in law or GAAP (E3), war/terrorism/calamities (E4), pandemics and force majeure including COVID-19 (E5), stock price/credit rating changes (E6), failure to\u2026",
+      "action": "No pre-signing action required. As a refinement, the buyer may negotiate to extend the disproportionate-impact carve-back to the pandemic/force majeure exclusion (clause (v)) and confirm the MAE closing condition is not otherwise qualified, but the definition as drafted is at or better than US market terms.",
+      "protection": null
+    },
+    {
+      "finding_id": "21eb719e85e24478a661279a25c3482a",
+      "number": 2,
+      "dimension_name": "Indemnification & Baskets",
+      "rating": "Green",
+      "issue": "This is a public-company deal structure: representations and warranties do not survive the Effective Time (E1), the Company's Article 4 representations are the sole representations (E4), and the $76,000,000 Termination Fee is the sole and exclusive remedy and deemed liquidated damages pre-closing (E2, E3), with\u2026",
+      "action": "No indemnification negotiation is required. Confirm the buyer's reliance is appropriately limited to the Article 4 representations, verify the accuracy of disclosure schedules against diligence findings before signing, and confirm the Willful Breach carve-out (E6) is retained. Consider whether representation and warranty insurance is desired, though it is not standard for public deals.",
+      "protection": null
+    },
+    {
+      "finding_id": "d4f4a29b7f6540fa9766890df70b2313",
+      "number": 4,
+      "dimension_name": "Conditions Precedent",
+      "rating": "Green",
+      "issue": "The agreement contains a full set of market-standard closing conditions for a US tender offer: a layered bring-down (fundamental R&Ws accurate in all material respects disregarding materiality qualifiers (E1); capitalization R&Ws accurate except de minimis inaccuracies (E6); general R&Ws accurate in all respects\u2026",
+      "action": "No negotiation required on the condition set. As routine diligence, confirm the End Date provides sufficient runway for HSR clearance and any other regulatory steps, and verify the MAE definition's carve-outs (e.g., market/industry effects) to preserve the practical value of the no-MAE condition.",
+      "protection": null
+    },
+    {
+      "finding_id": "2ccccdad9e82410d9c1997395b219d46",
+      "number": 5,
+      "dimension_name": "Interim Covenants",
+      "rating": "Green",
+      "issue": "The agreement contains a full set of interim operating covenants on market-standard terms.",
+      "action": "No pre-signing action required. As routine diligence, confirm the defined terms 'COVID-19 Measures' and 'Pre-Closing Period' are not broader than expected, and verify there is no standalone 'consistent with past practice' operating covenant elsewhere in Section 6.2 that could constrain the target beyond the commercially reasonable efforts standard.",
+      "protection": null
+    },
+    {
+      "finding_id": "8369c299066849c0937686d9824160f7",
+      "number": 6,
+      "dimension_name": "Deal Protection",
+      "rating": "Green",
+      "issue": "The agreement contains a full, market-standard set of deal protections for a US public-company acquisition: a customary no-shop with officer/director breach attribution (E16, E17), a window-shop carve-out for unsolicited Superior Offers (E18), fiduciary outs for both Superior Offers and intervening Changes in\u2026",
+      "action": "No negotiation required. As routine diligence, confirm the Termination Fee as a percentage of equity/enterprise value is within market range and verify there is no go-shop or naked-no-vote fee waiver issue; otherwise accept the deal protection package as drafted.",
+      "protection": null
+    }
+  ],
+  "recommendations": [],
+  "modules": [
+    {
+      "id": "d06156bf31654ebf95d5c55d8318522f",
+      "dimension": "material_adverse_change",
+      "dimension_name": "Material Adverse Change",
+      "rating": "Green",
+      "rationale": "The agreement contains a comprehensive MAE definition with the full suite of standard US market exclusions: general economic/market/industry effects (E2), changes in law or GAAP (E3), war/terrorism/calamities (E4), pandemics and force majeure including COVID-19 (E5), stock price/credit rating changes (E6), failure to meet projections (E7), announcement/pendency effects (E8), and buyer-directed actions (E9). Critically for the buyer, the carve-back in E10 applies a materially-disproportionate-impact modifier to clauses (i) through (iv) relative to similar-sized industry peers, preserving the buyer's walk right where an excluded event hits the target disproportionately. This structure tracks prevailing US market practice per the ABA deal point trends reflected in the reference guidance. Note the carve-back does not extend to the pandemic/force majeure exclusion (clause (v)), which is a common but slightly buyer-unfavorable drafting choice; it is a minor point rather than a gating risk.",
+      "recommended_action": "No pre-signing action required. As a refinement, the buyer may negotiate to extend the disproportionate-impact carve-back to the pandemic/force majeure exclusion (clause (v)) and confirm the MAE closing condition is not otherwise qualified, but the definition as drafted is at or better than US market terms.",
+      "clause_found": true,
+      "facts": [
+        {
+          "id": "E1",
+          "statement": "Material Adverse Effect is defined as any Effect that has had or would reasonably be expected to have a material adverse effect on the business, assets, financial condition, or results of operations of the Company.",
+          "quote": "Material Adverse Effect\u201d means any Effect which, individually or in the aggregate, has had, or would reasonably be expected to have, a material adverse effect on the business, assets, financial condition or results of operations of the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 30107,
+          "end": 30350,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E2",
+          "statement": "Effects generally affecting the US or foreign economies, financial or securities markets, political/legislative/regulatory conditions, or the Target's industries are excluded from MAE.",
+          "quote": "(i) any Effect generally affecting the U.S. or foreign economies, financial or securities markets, or political, legislative, or regulatory conditions, or the industries in which the Company operates",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 30622,
+          "end": 30821,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E3",
+          "statement": "Effects arising out of or relating to changes in Law or GAAP (or interpretations thereof) are excluded from MAE.",
+          "quote": "(iii) any Effect arising out of or otherwise relating to any change (or proposed change) in, or any compliance with or action taken for the purpose of complying with, any Law or GAAP (or interpretations of any Law or GAAP)",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 30977,
+          "end": 31199,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E4",
+          "statement": "Effects arising out of or relating to acts of terrorism, war, cyberterrorism, or calamities are excluded from MAE.",
+          "quote": "(iv) any Effect arising out of or otherwise relating to any act of terrorism, cyberterrorism (whether or not or sponsored by a Governmental Body), outbreak of hostilities, acts of war, trade war, national or international calamity or any other similar event (or the escalation of any of the foregoing)",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 31204,
+          "end": 31505,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E5",
+          "statement": "Acts of God, natural disasters, force majeure events, health emergencies, pandemics (including COVID-19), and related governmental responses are excluded from MAE.",
+          "quote": "(v) any acts of God, natural disasters, force majeure events, weather or environmental events or health emergencies, including pandemics (including COVID-19) or epidemics (or the escalation of any of the foregoing) and any governmental or industry responses thereto, including any COVID-19 Measures",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 31510,
+          "end": 31808,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E6",
+          "statement": "Changes in market price/trading volume of Target's stock or credit ratings are excluded from MAE.",
+          "quote": "(vi) any change in the market price or trading volume of the Company\u2019s stock or change in the Company\u2019s credit ratings",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 31813,
+          "end": 31931,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E7",
+          "statement": "Failure of the Company to meet internal or analysts' expectations, projections, or estimates is excluded from MAE.",
+          "quote": "(vii) the failure of the Company to meet internal or analysts\u2019 expectations, projections, forecasts, guidance or estimates, including the results of operations of the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 31936,
+          "end": 32110,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E8",
+          "statement": "Effects resulting from the negotiation, execution, announcement, pendency or performance of the agreement and transactions are excluded from MAE.",
+          "quote": "(viii) any Effect or other matter resulting from the negotiation, execution, announcement, pendency or performance of this Agreement and the Transactions",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 32115,
+          "end": 32268,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E9",
+          "statement": "Effects arising from actions taken at Parent's direction/approval, actions required by the agreement, or omissions prohibited by the agreement are excluded from MAE.",
+          "quote": "(ix) any Effect arising out of or otherwise directly relating to any action taken by the Company at the written direction or approval of Parent or any action specifically required to be taken by the Company, or the failure of the Company to take any action that the Company is specifically prohibited from taking by the terms of this Agreement",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 32875,
+          "end": 33218,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E10",
+          "statement": "The exclusions in clauses (i) through (iv) are subject to a materially disproportionate impact modifier relative to similar-sized industry peers.",
+          "quote": "provided, however, that in the cases of clauses (i) through (iv), such exclusion shall only be applicable to the extent such matter does not have a materially disproportionate Effect on the Company relative to other companies in the industries in which the Company operates that are of a similar size to the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 33223,
+          "end": 33538,
+          "section_ref": "Section 1.1"
+        }
+      ],
+      "fact_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ],
+      "answers": [
+        {
+          "question_id": "q308b6a20",
+          "question": "\"Ability to consummate\" concept is subject to MAE carveouts",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "qf51affda",
+          "question": "A/P/C application to",
+          "options": [
+            "announcement",
+            "consummation",
+            "pendency"
+          ]
+        },
+        {
+          "question_id": "q259e58d4",
+          "question": "Action prohibited/omission required by the agreement",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q36338bef",
+          "question": "Actions required under transaction agreement",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q4523ee9d",
+          "question": "Actions taken by Buyer",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "qc765a68e",
+          "question": "Actions taken with consent or approval of Buyer",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q4df622f8",
+          "question": "Announcement, pendency or consummation of deal (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qce4b6567",
+          "question": "Change in Target's industry: subject to \"disproportionate impact\" modifier",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q470a29ba",
+          "question": "Change in law (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q8429ef6e",
+          "question": "Change in law:  subject to \"disproportionate impact\" modifier",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q03d2777d",
+          "question": "Changes in GAAP or other accounting principles (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qbae32d7f",
+          "question": "Changes in GAAP or other accounting principles:  subject to \"disproportionate impact\" modifier",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q2fcb2283",
+          "question": "Changes in Target's industry (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q12164e7b",
+          "question": "Changes in market price/trading volume of Target's securities or credit rating (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q70694922",
+          "question": "FLS (MAE) Standard",
+          "options": [
+            "\"Would\" (reasonably) be expected to"
+          ]
+        },
+        {
+          "question_id": "q956a8dec",
+          "question": "FLS (MAE) applies to",
+          "options": [
+            "business and operation of Target"
+          ]
+        },
+        {
+          "question_id": "qe2e5739f",
+          "question": "Failure to meet projections (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qe1a3f5ca",
+          "question": "Failure to meet projections: subject to \"disproportionate impact\" modifier",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "qd3edb66d",
+          "question": "General economic and financial conditions (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q51fe073b",
+          "question": "General economic and financial conditions: subject to \"disproportionate impact\" modifier",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qca2d175b",
+          "question": "General political and/or social conditions (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q4fdc6dcb",
+          "question": "General political and/or social conditions:  subject to \"disproportionate impact\" modifier",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q42612ba8",
+          "question": "MAE Forward looking standard (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q2621b8ff",
+          "question": "MAE applies to Target and subsidiaries (MAE)",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q82e54c9f",
+          "question": "MAE definition includes adverse impact on Target's ability to consummate (Y/N)",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q67d67bf6",
+          "question": "MAE definition includes reference to Target \"prospects\" (Y/N)",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q7ea876f5",
+          "question": "Matters listed on disclosure schedules",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "qe15a792d",
+          "question": "Pandemic or other public health event",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q30e8593b",
+          "question": "Pandemic or other public health event:  subject to \"disproportionate impact\" modifier",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "qfd37c545",
+          "question": "Pandemic or other public health event: Specific reference to COVID-19",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q3394bd94",
+          "question": "Pandemic or other public health event: specific reference to pandemic-related governmental responses or measures",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qbb6fd683",
+          "question": "Relational language (MAE carveout)",
+          "options": [
+            "\"Arising from/out of\"",
+            "\"Relating to\"",
+            "\"Resulting from\""
+          ]
+        },
+        {
+          "question_id": "q9d9634f8",
+          "question": "Relational language (MAE carveout)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qd8388c3a",
+          "question": "Relational language (MAE) applies to",
+          "options": [
+            "Some MAE carveouts"
+          ]
+        },
+        {
+          "question_id": "qbe53e9d9",
+          "question": "Target stockholder proceedings",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q3c0508f8",
+          "question": "Target's securities or credit rating: subject to \"disproportionate impact\" modifier",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q544b7e30",
+          "question": "W/N/A/F applies to",
+          "options": [
+            "\"act of God\"",
+            "Natural disaster",
+            "War or terrorism",
+            "force majeure"
+          ]
+        },
+        {
+          "question_id": "q21f46fc6",
+          "question": "W/N/A/F subject to \"disproportionate impact\"",
+          "options": [
+            "War or terrorism"
+          ]
+        },
+        {
+          "question_id": "q04479f1f",
+          "question": "War, terrorism, natural disasters, \"acts of God\" or force majeure",
+          "options": [
+            "Yes"
+          ]
+        }
+      ],
+      "certified": true,
+      "number": 1,
+      "review": null,
+      "triage": null
+    },
+    {
+      "id": "21eb719e85e24478a661279a25c3482a",
+      "dimension": "indemnification_and_baskets",
+      "dimension_name": "Indemnification & Baskets",
+      "rating": "Green",
+      "rationale": "This is a public-company deal structure: representations and warranties do not survive the Effective Time (E1), the Company's Article 4 representations are the sole representations (E4), and the $76,000,000 Termination Fee is the sole and exclusive remedy and deemed liquidated damages pre-closing (E2, E3), with post-termination liability preserved only for Willful Breach (E5, E6). For a public target, the absence of post-closing indemnity, baskets, caps, and survival periods is standard market practice and should not be rated Red or Amber. The buyer's protection comes from the Article 4 reps, closing conditions, and the termination-fee framework rather than post-closing indemnification.",
+      "recommended_action": "No indemnification negotiation is required. Confirm the buyer's reliance is appropriately limited to the Article 4 representations, verify the accuracy of disclosure schedules against diligence findings before signing, and confirm the Willful Breach carve-out (E6) is retained. Consider whether representation and warranty insurance is desired, though it is not standard for public deals.",
+      "clause_found": true,
+      "facts": [
+        {
+          "id": "E1",
+          "statement": "No representations, warranties, covenants or agreements survive the Effective Time, except covenants that by their terms apply post-Effective Time and Article 10 (Section 10.3 No Survival).",
+          "quote": "None of the representations, warranties, covenants and agreements in this Agreement or in any certificate, instrument or document delivered pursuant to this Agreement, including any rights arising out of any breach of such representations, warranties, covenants and agreements, will survive the Effective Time, except for (a) those covenants and agreements contained herein that by their terms expressly apply or are to be performed in whole or in part after the Effective Time and (b) this Article 10",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 229191,
+          "end": 229692,
+          "section_ref": "Section 10.3"
+        },
+        {
+          "id": "E2",
+          "statement": "Payment of the Termination Fee is the sole and exclusive remedy of Parent Related Parties against Company Related Parties where the Termination Fee is payable, and specific performance and the Termination Fee cannot both be obtained.",
+          "quote": "Parent\u2019s right to receive payment from the Company of the Termination Fee pursuant to Section 9.3(b) shall be the sole and exclusive remedy of the Parent Related Parties against the Company and any of its former, current or future officers, directors, partners, stockholders, optionholders, managers, members, Affiliates or Representatives",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 226009,
+          "end": 226348,
+          "section_ref": "Section 9.3(c)"
+        },
+        {
+          "id": "E3",
+          "statement": "Receipt of the Termination Fee ($76,000,000) is deemed liquidated damages, and no Parent Related Party may bring claims against the Company Related Parties arising out of the Agreement or Transactions.",
+          "quote": "the receipt of the Termination Fee shall be deemed to be liquidated damages for any and all losses or damages suffered or incurred by Parent, Purchaser",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 225102,
+          "end": 225253,
+          "section_ref": "Section 9.3(b)"
+        },
+        {
+          "id": "E4",
+          "statement": "Parent and Purchaser rely solely on the Article 4 representations and warranties; all other representations are disclaimed.",
+          "quote": "Such representations and warranties by the Company constitute the sole and exclusive representations and warranties of the Company in connection with the Transactions, and each of Parent and Purchaser understands, acknowledges and agrees that all other representations and warranties of any kind or nature whether express, implied or statutory are specifically disclaimed by the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 153129,
+          "end": 153515,
+          "section_ref": "Section 5.10(a)"
+        },
+        {
+          "id": "E5",
+          "statement": "On termination, the Agreement is of no further force and no liability remains, except surviving Sections (2.1(d), 2.2(b), 9.2, 9.3, Article 10), the Non-Disclosure Agreement, and liability for Willful Breach.",
+          "quote": "this Agreement shall be of no further force or effect and there shall be no liability on the part of Parent, Purchaser or the Company or their respective directors, officers and Affiliates following any such termination",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 220863,
+          "end": 221082,
+          "section_ref": "Section 9.2"
+        },
+        {
+          "id": "E6",
+          "statement": "Termination does not relieve any Party from claims, liability or damages for Willful Breach prior to termination.",
+          "quote": "the termination of this Agreement shall not relieve any Party from any claim, liability or damages to the other in respect of any Willful Breach of this Agreement prior to such termination",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 221441,
+          "end": 221629,
+          "section_ref": "Section 9.2"
+        }
+      ],
+      "fact_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "answers": [],
+      "certified": true,
+      "number": 2,
+      "review": null,
+      "triage": null
+    },
+    {
+      "id": "32abcdffe2124051bb80c461bcba6b09",
+      "dimension": "representations_and_warranties",
+      "dimension_name": "Representations & Warranties",
+      "rating": "Amber",
+      "rationale": "The Knowledge definition (E1) is broadly market for a US deal: actual knowledge of executive officers with a duty of reasonable inquiry of direct reports, which is buyer-favorable relative to definitions limited to named individuals without inquiry. However, two seller-favorable qualifications reduce the value of key reps: (1) E2 expressly excludes any obligation to obtain freedom-to-operate opinions or registered IP clearance searches from the IP Knowledge definition, weakening the effective scope of IP-related knowledge-qualified reps; and (2) E3 knowledge-qualifies the data security rep (no material breaches since 2019), a sensitive area where a knowledge qualifier materially limits recovery for breaches unknown to executives. E4's knowledge qualifier on threatened Parent litigation is conventional and low risk. Guidance confirms knowledge qualifiers are heavily negotiated deal points in US private deals (ABA Deal Point Studies; 'Whose Knowledge?/What Is Knowledge?'), and that buyers should resist seller attempts to narrow knowledge or use diligence findings to limit warranty claims (anti-sandbagging risk).",
+      "recommended_action": "Negotiate to remove or narrow the E2 carve-out so the IP Knowledge definition does not excuse FTO/clearance searches, and seek to remove the knowledge qualifier from the data security representation (E3) or convert it to a flat rep given the materiality of cybersecurity risk. Confirm the agreement contains a pro-sandbagging provision and that buyer diligence findings are not deemed 'Knowledge' of the buyer; avoid sharing diligence findings with the seller. If the seller resists, seek specific indemnity or escrow coverage for IP and cybersecurity exposure.",
+      "clause_found": true,
+      "facts": [
+        {
+          "id": "E1",
+          "statement": "Knowledge is defined as actual knowledge of executive officers after reasonable inquiry of their direct reports",
+          "quote": "Knowledge\u201d with respect to an Entity means with respect to any matter in question the actual knowledge of such Entity\u2019s executive officers after reasonable inquiry of their direct reports",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 28394,
+          "end": 28581,
+          "section_ref": "Section 1.1 Definitions"
+        },
+        {
+          "id": "E2",
+          "statement": "Knowledge definition excludes freedom-to-operate opinions and IP clearance searches",
+          "quote": "With respect to Intellectual Property Rights, Knowledge does not require that any of such Entity\u2019s executive officers conduct or have conducted or obtain or have obtained any freedom-to-operate opinions or similar opinions of counsel or any Registered IP clearance searches",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 28583,
+          "end": 28856,
+          "section_ref": "Section 1.1 Definitions"
+        },
+        {
+          "id": "E3",
+          "statement": "Data security representation is qualified by the Company's Knowledge",
+          "quote": "To the Company\u2019s Knowledge, since January 1, 2019, there have been no material unauthorized intrusions or other material security breaches",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 124954,
+          "end": 125092,
+          "section_ref": "Section 4.14"
+        },
+        {
+          "id": "E4",
+          "statement": "Parent litigation representation uses a Knowledge qualifier for threatened proceedings",
+          "quote": "there is no Legal Proceeding pending (or, to the Knowledge of Parent, threatened) against Parent or Purchaser",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 149448,
+          "end": 149557,
+          "section_ref": "Section 5.6"
+        }
+      ],
+      "fact_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "answers": [
+        {
+          "question_id": "q37f4defc",
+          "question": "Constructive Knowledge",
+          "options": [
+            "Based on investigation or inquiry"
+          ]
+        },
+        {
+          "question_id": "qc27a1dbd",
+          "question": "Knowledge Definition limited to one or more identified persons-Answer (Y/",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q0f23d021",
+          "question": "Knowledge Definition",
+          "options": [
+            "Actual knowledge"
+          ]
+        }
+      ],
+      "certified": false,
+      "number": 3,
+      "review": null,
+      "triage": null
+    },
+    {
+      "id": "d4f4a29b7f6540fa9766890df70b2313",
+      "dimension": "conditions_precedent",
+      "dimension_name": "Conditions Precedent",
+      "rating": "Green",
+      "rationale": "The agreement contains a full set of market-standard closing conditions for a US tender offer: a layered bring-down (fundamental R&Ws accurate in all material respects disregarding materiality qualifiers (E1); capitalization R&Ws accurate except de minimis inaccuracies (E6); general R&Ws accurate in all respects subject to an MAE back-door (E2)), a covenant compliance condition at 'in all material respects' (E3), a no-MAE condition (E4), HSR expiration/termination (E5), a no-legal-restraints condition (E8), and an outside date of December 4, 2021 (E7). Litigation is addressed as a knowledge-qualified representation (E9) rather than a closing condition, which is consistent with market practice. The double-materiality avoidance in the bring-downs and the MAE back-door for general R&Ws align with the US guidance on standard conditions (\u00a7\u00a7 2:12.3\u20132:12.5). No gaps requiring pre-signing resolution were identified.",
+      "recommended_action": "No negotiation required on the condition set. As routine diligence, confirm the End Date provides sufficient runway for HSR clearance and any other regulatory steps, and verify the MAE definition's carve-outs (e.g., market/industry effects) to preserve the practical value of the no-MAE condition.",
+      "clause_found": true,
+      "facts": [
+        {
+          "id": "E1",
+          "statement": "Fundamental target R&Ws (Organization, Subsidiaries, Authority, Capitalization (other), Merger Approval, Brokers) must be accurate in all material respects at the Offer Acceptance Time, disregarding materiality qualifiers",
+          "quote": "the representations and warranties of the Company set forth in Section 4.1 (Due Organization; Subsidiaries; Etc.) Section 4.3 (Authority; Binding Nature of Agreement), Section 4.4(b) and (c) (Capitalization, Etc.) (other than the first sentence of Section 4.4(c)), Section 4.24 (Merger Approval) and Section 4.26 (Brokers and Other Advisors) of the Agreement shall have been accurate (disregarding for this purpose all \u201cMaterial Adverse Effect\u201d and \u201cmateriality\u201d qualifications contained in such representations and warranties) in all material respects at and as of the Offer Acceptance Time",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 254129,
+          "end": 254720,
+          "section_ref": "Annex I(b)(ii)"
+        },
+        {
+          "id": "E2",
+          "statement": "General target R&Ws must be accurate in all respects at the Offer Acceptance Time, disregarding materiality qualifiers, except failures without a Material Adverse Effect",
+          "quote": "all of the other representations and warranties of the Company set forth in the Agreement (other than those referred to in clauses (b)(i), (b)(ii) or (b)(iii) above) shall have been accurate (disregarding for this purpose all \u201cMaterial Adverse Effect\u201d and \u201cmateriality\u201d qualifications contained in such representations and warranties) in all respects at and as of the Offer Acceptance Time as if made on and as of such time",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 255135,
+          "end": 255558,
+          "section_ref": "Annex I(b)(iv)"
+        },
+        {
+          "id": "E3",
+          "statement": "Target covenant closing condition requires compliance with all covenants in all material respects",
+          "quote": "the Company shall have complied with or performed in all material respects all of the Company\u2019s covenants and agreements it is required to comply with or perform at or prior to the Offer Acceptance Time",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 255881,
+          "end": 256083,
+          "section_ref": "Annex I(c)"
+        },
+        {
+          "id": "E4",
+          "statement": "No-MAE closing condition: no Material Adverse Effect since the Agreement Date continuing at the Offer Acceptance Time",
+          "quote": "since the Agreement Date, there shall not have been any Material Adverse Effect that shall be continuing as of the Offer Acceptance Time",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 256122,
+          "end": 256258,
+          "section_ref": "Annex I(d)"
+        },
+        {
+          "id": "E5",
+          "statement": "HSR Act waiting period expiration/termination is a closing condition",
+          "quote": "the waiting period (or any extension thereof) applicable to the Offer under the HSR Act shall have expired or been terminated",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 256267,
+          "end": 256392,
+          "section_ref": "Annex I(e)"
+        },
+        {
+          "id": "E6",
+          "statement": "Capitalization R&Ws (Section 4.4(a) and first sentence of 4.4(c)) must be accurate in all respects except de minimis inaccuracies at the Offer Acceptance Time",
+          "quote": "the representations and warranties of the Company set forth in Section 4.4(a) and the first sentence of Section 4.4(c) (Capitalization, Etc.) of the Agreement shall have been accurate in all respects except for any de minimis inaccuracies at and as of the Offer Acceptance Time",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 253657,
+          "end": 253934,
+          "section_ref": "Annex I(b)(i)"
+        },
+        {
+          "id": "E7",
+          "statement": "Outside date (End Date) is December 4, 2021",
+          "quote": "if the Offer Acceptance Time shall not have occurred on or before midnight, Eastern Time, on December 4, 2021 (the \u201cEnd Date\u201d)",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 214941,
+          "end": 215067,
+          "section_ref": "Section 9.1(b)(i)"
+        },
+        {
+          "id": "E8",
+          "statement": "Merger closing condition is limited to no legal restraints (orders/laws); no litigation-based closing condition appears",
+          "quote": "There shall not have been issued by any court of competent jurisdiction and remain in effect any temporary, preliminary or permanent Order preventing the consummation of the Merger, nor shall any Law (other than any Antitrust Law) have or Order promulgated, entered, enforced, enacted, issued or deemed applicable to the Merger by any Governmental Body which directly or indirectly prohibits, or makes illegal the consummation of the Merger",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 213996,
+          "end": 214436,
+          "section_ref": "Section 8.1"
+        },
+        {
+          "id": "E9",
+          "statement": "Litigation is addressed only as a representation (pending or threatened, knowledge-qualified), not as a closing condition",
+          "quote": "As of the Agreement Date, there is no Legal Proceeding pending (or, to the Knowledge of the Company, threatened) against the Company that would, individually or in the aggregate, reasonably be expected to have a Material Adverse Effect or prevent, materially delay or materially impair the ability of the Company to consummate the Transactions",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 114368,
+          "end": 114711,
+          "section_ref": "Section 4.11"
+        }
+      ],
+      "fact_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "answers": [
+        {
+          "question_id": "q87b5526a",
+          "question": "Absence of Litigation Closing Condition: Governmental v. Non-Governmental",
+          "options": []
+        },
+        {
+          "question_id": "q9f4ed041",
+          "question": "Absence of Litigation Closing Condition: Pending v. Threatened v. Threatened in Writing",
+          "options": []
+        },
+        {
+          "question_id": "q7818ce08",
+          "question": "Accuracy of Fundamental Target R&Ws",
+          "options": [
+            "Approval",
+            "Authority",
+            "Brokers' Fee",
+            "Capitalization-Other",
+            "Organization",
+            "Subsidiaries"
+          ]
+        },
+        {
+          "question_id": "q197583e6",
+          "question": "Accuracy of Fundamental Target R&Ws: Bringdown Standard",
+          "options": [
+            "Accurate in all material respects"
+          ]
+        },
+        {
+          "question_id": "q3733c7ec",
+          "question": "Accuracy of Target \"General\" R&W: Bringdown Standard Answer",
+          "options": [
+            "Each R&W accurate at MAE standard"
+          ]
+        },
+        {
+          "question_id": "q9b44757c",
+          "question": "Accuracy of Target \"General\" R&W: Bringdown Timing Answer",
+          "options": [
+            "At Closing Only"
+          ]
+        },
+        {
+          "question_id": "q323b8837",
+          "question": "Accuracy of Target Capitalization R&W (outstanding shares): Bringdown Standard Answer",
+          "options": [
+            "Accurate in all respects with de minimis exception"
+          ]
+        },
+        {
+          "question_id": "qd759da5c",
+          "question": "Compliance with Target Covenant Closing Condition",
+          "options": [
+            "Hybrid/Other Standard"
+          ]
+        },
+        {
+          "question_id": "q69e54de3",
+          "question": "Materiality/MAE Scrape applies to",
+          "options": [
+            "General R&Ws",
+            "fundamental/Special R&Ws"
+          ]
+        }
+      ],
+      "certified": true,
+      "number": 4,
+      "review": null,
+      "triage": null
+    },
+    {
+      "id": "2ccccdad9e82410d9c1997395b219d46",
+      "dimension": "interim_covenants",
+      "dimension_name": "Interim Covenants",
+      "rating": "Green",
+      "rationale": "The agreement contains a full set of interim operating covenants on market-standard terms. The ordinary course covenant (E1, E6) uses a commercially reasonable efforts standard with Parent consent that may not be unreasonably withheld, conditioned or delayed, and the negative covenants (E2) similarly require consent that cannot be unreasonably withheld, with a carve-out for actions required by COVID-19 Measures (E3). Section 6.2(c) (E8) expressly preserves the target's operational independence pre-closing, which protects the buyer's investment in an operating business rather than creating risk. The efforts standard for approvals is also market: commercially reasonable efforts generally (E4) escalating to reasonable best efforts for regulatory filings and investigations during the Pre-Closing Period (E5), which is the customary US formulation. No red-flag gaps (e.g., unilateral consent rights, 'consistent with past practice' operating covenant, or hell-or-high-water efforts) were identified. The guidance is US M&A treatise material confirming these are standard covenant structures; it does not suggest any heightened risk here.",
+      "recommended_action": "No pre-signing action required. As routine diligence, confirm the defined terms 'COVID-19 Measures' and 'Pre-Closing Period' are not broader than expected, and verify there is no standalone 'consistent with past practice' operating covenant elsewhere in Section 6.2 that could constrain the target beyond the commercially reasonable efforts standard.",
+      "clause_found": true,
+      "facts": [
+        {
+          "id": "E1",
+          "statement": "Ordinary course covenant requires Parent consent that may not be unreasonably withheld, conditioned or delayed",
+          "quote": "(C) with the written consent of Parent (which consent shall not be unreasonably withheld, conditioned or delayed)",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 158584,
+          "end": 158697,
+          "section_ref": "Section 6.2(a)"
+        },
+        {
+          "id": "E2",
+          "statement": "Negative covenants allow deviations with Parent written consent not to be unreasonably withheld, conditioned or delayed",
+          "quote": "(iii) with the written consent of Parent (which consent shall not be unreasonably withheld, conditioned or delayed)",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 159618,
+          "end": 159733,
+          "section_ref": "Section 6.2(b)"
+        },
+        {
+          "id": "E3",
+          "statement": "Negative interim covenants carve out actions required pursuant to COVID-19 Measures",
+          "quote": "(ii) any action required to be taken, or omitted to be taken, pursuant to COVID-19 Measures",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 159525,
+          "end": 159616,
+          "section_ref": "Section 6.2(b)"
+        },
+        {
+          "id": "E4",
+          "statement": "General antitrust efforts standard is commercially reasonable efforts",
+          "quote": "each of the Parties shall use their respective commercially reasonable efforts to take, or cause to be taken, all actions, to file, or cause to be filed, all documents",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 182647,
+          "end": 182814,
+          "section_ref": "Section 7.2(a)"
+        },
+        {
+          "id": "E5",
+          "statement": "During the Pre-Closing Period the parties use reasonable best efforts in connection with regulatory filings and investigations",
+          "quote": "each of the Company and Parent (on its and Purchaser\u2019s behalf) shall use its reasonable best efforts to (i) cooperate in all respects and consult with each other in connection with any filing or submission in connection with any investigation or other inquiry",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 187895,
+          "end": 188154,
+          "section_ref": "Section 7.2(d)"
+        },
+        {
+          "id": "E6",
+          "statement": "Ordinary course covenant uses commercially reasonable efforts standard",
+          "quote": "the Company shall use its commercially reasonable efforts to (i) conduct in all material respects its business and operations in the ordinary course",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 158769,
+          "end": 158917,
+          "section_ref": "Section 6.2(a)"
+        },
+        {
+          "id": "E7",
+          "statement": "Consistent with past practice appears in the interim-period representation, not the operation covenant",
+          "quote": "the Company has operated in all material respects in the ordinary course of business consistent with past practice",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 98145,
+          "end": 98259,
+          "section_ref": "Section 4.7(b)"
+        },
+        {
+          "id": "E8",
+          "statement": "Nothing gives Parent the right to control or direct the Company's operations pre-closing",
+          "quote": "nothing contained herein shall give to Parent or Purchaser, directly or indirectly, rights to control or direct the operations of the Company prior to the Effective Time",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 169571,
+          "end": 169740,
+          "section_ref": "Section 6.2(c)"
+        }
+      ],
+      "fact_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E8"
+      ],
+      "answers": [
+        {
+          "question_id": "qe18b0be1",
+          "question": "Application of Buyer consent requirement (negative interim covenant)",
+          "options": [
+            "Applies only to specified negative covenants"
+          ]
+        },
+        {
+          "question_id": "q83bdac24",
+          "question": "Buyer consent requirement (negative interim covenant)",
+          "options": [
+            "Consent may not be unreasonably withheld, conditioned or delayed"
+          ]
+        },
+        {
+          "question_id": "q2266e14f",
+          "question": "Buyer consent requirement (ordinary course)",
+          "options": [
+            "Consent may not be unreasonably withheld, conditioned or delayed"
+          ]
+        },
+        {
+          "question_id": "q38decf28",
+          "question": "General Antitrust Efforts Standard",
+          "options": [
+            "Reasonable best efforts"
+          ]
+        },
+        {
+          "question_id": "q575076ce",
+          "question": "Includes \"consistent with past practice\"",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q27b5468a",
+          "question": "Negative Interim Covenant includes carveout for pandemic responses",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q0313ac18",
+          "question": "Ordinary Course Covenant includes carve-out for Pandemic responses",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qa8a57a1d",
+          "question": "Ordinary course efforts standard",
+          "options": [
+            "Commercially reasonable efforts"
+          ]
+        }
+      ],
+      "certified": true,
+      "number": 5,
+      "review": null,
+      "triage": null
+    },
+    {
+      "id": "8369c299066849c0937686d9824160f7",
+      "dimension": "deal_protection",
+      "dimension_name": "Deal Protection",
+      "rating": "Green",
+      "rationale": "The agreement contains a full, market-standard set of deal protections for a US public-company acquisition: a customary no-shop with officer/director breach attribution (E16, E17), a window-shop carve-out for unsolicited Superior Offers (E18), fiduciary outs for both Superior Offers and intervening Changes in Circumstance (E2, E4), matching/notice rights with 4- and 5-business-day notice periods (E3, E5), a Superior Offer termination right conditioned on payment of a $76,000,000 Termination Fee (E6, E9), a 12-month tail (E7), a sole-remedy fee provision (E8), and mutual specific performance with an either/or election against the fee (E10, E19). The Superior Offer standard is financial with qualitative factors (E11), and the Acquisition Proposal thresholds (20% of assets/revenues/earnings or shares/voting power) are conventional (E12, E13). The Willful Breach definition (E14) and Change in Circumstance definition (E15) are standard. No reverse termination fee is indicated, but none appears required on these facts. Overall the package reflects market terms and does not create elevated buyer risk.",
+      "recommended_action": "No negotiation required. As routine diligence, confirm the Termination Fee as a percentage of equity/enterprise value is within market range and verify there is no go-shop or naked-no-vote fee waiver issue; otherwise accept the deal protection package as drafted.",
+      "clause_found": true,
+      "facts": [
+        {
+          "id": "E1",
+          "statement": "Company Adverse Change Recommendation includes withdrawing or adversely modifying the Company Board Recommendation or recommending an Acquisition Proposal",
+          "quote": "withdraw (or modify, amend or qualify in a manner adverse to Parent or Purchaser), or publicly propose to withdraw (or modify, amend or qualify in a manner adverse to Parent or Purchaser), the Company Board Recommendation",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 176916,
+          "end": 177137,
+          "section_ref": "Section 7.1(a)"
+        },
+        {
+          "id": "E2",
+          "statement": "For a Superior Offer, the Company Board may make an Adverse Change Recommendation or terminate if failure to do so would reasonably be expected to breach fiduciary duties",
+          "quote": "the Company Board determines in good faith, after consultation with the Company\u2019s outside legal counsel, that the failure to do so would reasonably be expected to constitute a breach of the fiduciary duties of the Company Board under applicable Law",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 178561,
+          "end": 178809,
+          "section_ref": "Section 7.1(b)(i)(A)"
+        },
+        {
+          "id": "E3",
+          "statement": "Determination Notice must be given at least 4 Business Days before a Company Adverse Change Recommendation or termination for a Superior Offer",
+          "quote": "the Company shall have given Parent prior written notice of its intention to make a Company Adverse Change Recommendation or terminate this Agreement pursuant to Section 9.1(d)(i) at least four (4) Business Days prior",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 178815,
+          "end": 179032,
+          "section_ref": "Section 7.1(b)(i)(B)"
+        },
+        {
+          "id": "E4",
+          "statement": "The Board may make a Company Adverse Change Recommendation in response to a Change in Circumstance",
+          "quote": "other than in connection with an Acquisition Proposal, the Company Board may make a Company Adverse Change Recommendation in response to a Change in Circumstance",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 180735,
+          "end": 180896,
+          "section_ref": "Section 7.1(b)(ii)"
+        },
+        {
+          "id": "E5",
+          "statement": "For a Change in Circumstance, the Determination Notice must be given at least 5 Business Days prior",
+          "quote": "the Company shall have given Parent a Determination Notice at least five (5) Business Days prior to making any such Company Adverse Change Recommendation",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 181206,
+          "end": 181359,
+          "section_ref": "Section 7.1(b)(ii)(B)-(C)"
+        },
+        {
+          "id": "E6",
+          "statement": "The Company may terminate to enter into a Specified Agreement for a Superior Offer upon paying the Termination Fee",
+          "quote": "the Company Board has determined that an Acquisition Proposal constitutes a Superior Offer, (B) the Company has complied with its obligations set forth in Section 7.1(b)(i), (C) the Company, substantially concurrently with such termination, pays to Parent the Termination Fee",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 218658,
+          "end": 218933,
+          "section_ref": "Section 9.1(d)(i)"
+        },
+        {
+          "id": "E7",
+          "statement": "Tail period: Termination Fee payable if within 12 months of termination the Company signs or consummates an Acquisition Proposal",
+          "quote": "within twelve (12) months of such termination, the Company enters into a Specified Agreement with respect to an Acquisition Proposal or the Company shall have consummated an Acquisition Proposal",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 223658,
+          "end": 223852,
+          "section_ref": "Section 9.3(b)(iii)"
+        },
+        {
+          "id": "E8",
+          "statement": "The Termination Fee is the sole and exclusive remedy where it becomes due and payable",
+          "quote": "Parent\u2019s right to receive payment from the Company of the Termination Fee pursuant to Section 9.3(b) shall be the sole and exclusive remedy of the Parent Related Parties against the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 226009,
+          "end": 226198,
+          "section_ref": "Section 9.3(c)"
+        },
+        {
+          "id": "E9",
+          "statement": "Termination Fee is $76,000,000",
+          "quote": "Termination Fee\u201d means a cash amount equal to $76,000,000",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 224942,
+          "end": 224999,
+          "section_ref": "Section 9.3(b)"
+        },
+        {
+          "id": "E10",
+          "statement": "Parent may seek specific performance or the Termination Fee but not both",
+          "quote": "Parent or Purchaser may seek specific performance to cause the Company to consummate the Transactions in accordance with Section 10.5(b) or the payment of the Termination Fee pursuant to Section 9.3(b), but in no event shall Parent or Purchaser be entitled to both",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 226697,
+          "end": 226961,
+          "section_ref": "Section 9.3(c)"
+        },
+        {
+          "id": "E11",
+          "statement": "Superior Offer is determined from a financial point of view taking into account legal, regulatory, timing, financing and other aspects",
+          "quote": "would, if consummated, be more favorable, from a financial point of view, to the stockholders of the Company (in their capacity as such) than the Transactions (taking into account any legal, regulatory, timing, financing and other aspects of such Acquisition Proposal",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 40548,
+          "end": 40815,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E12",
+          "statement": "Acquisition Proposal includes acquisitions of assets equal to 20% or more of consolidated assets, revenues or earnings",
+          "quote": "any (a) acquisition or license of assets of the Company equal to 20% or more of the Company\u2019s consolidated assets or to which 20% or more of the Company\u2019s revenues or earnings on a consolidated basis are attributable",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 9301,
+          "end": 9517,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E13",
+          "statement": "Acquisition Proposal includes issuance or acquisition of 20% or more of outstanding Shares or voting power",
+          "quote": "the issuance or acquisition of 20% or more of the outstanding Shares or total voting power of the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 9780,
+          "end": 9885,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E14",
+          "statement": "Willful Breach is a deliberate act or failure to act that is in itself a material breach",
+          "quote": "Willful Breach\u201d means a deliberate act or a deliberate failure to act (including a failure to cure) by the Company, Parent or Purchaser, as the case may be, which act or failure to act constitutes in and of itself a material breach",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 42641,
+          "end": 42872,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E15",
+          "statement": "Change in Circumstance is a material event occurring after the Agreement Date not known or reasonably foreseeable to the Company Board at signing",
+          "quote": "any material event or development or material change in circumstances with respect to the Company occurring or arising after the Agreement Date that was (a) not known or reasonably foreseeable to the Company Board as of the Agreement Date",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 12625,
+          "end": 12863,
+          "section_ref": "Section 1.1"
+        },
+        {
+          "id": "E16",
+          "statement": "No-shop: the Company shall not solicit or facilitate Acquisition Proposals during the Pre-Closing Period",
+          "quote": "the Company shall not, and shall not authorize its Representatives to, and shall direct its Representatives not to, directly or indirectly, (i) solicit, initiate or knowingly facilitate or encourage (including by way of furnishing non-public information) the making of an Acquisition Proposal",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 170233,
+          "end": 170525,
+          "section_ref": "Section 6.3(a)"
+        },
+        {
+          "id": "E17",
+          "statement": "Violations of the no-shop by a director or officer are deemed breaches by the Company",
+          "quote": "any violation of the restrictions set forth in this Section 6.3(a) by a director or officer of the Company shall be deemed to be a breach of this Section 6.3(a) by the Company",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 172658,
+          "end": 172833,
+          "section_ref": "Section 6.3(a)"
+        },
+        {
+          "id": "E18",
+          "statement": "Company may provide information and negotiate regarding an unsolicited Acquisition Proposal that constitutes or could reasonably be expected to lead to a Superior Offer",
+          "quote": "which Acquisition Proposal was made on or after the Agreement Date and did not result from any material breach of this Section 6.3, and the Company Board determines in good faith, after consultation with its financial advisors and outside legal counsel, that such Acquisition Proposal constitutes or could reasonably be expected to lead to a Superior Offer",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 173119,
+          "end": 173475,
+          "section_ref": "Section 6.3(b)"
+        },
+        {
+          "id": "E19",
+          "statement": "The Parties are entitled to specific performance to enforce the Agreement",
+          "quote": "the Parties shall be entitled to an injunction or injunctions, specific performance, or other equitable relief, to prevent breaches of this Agreement and to enforce specifically the terms and provisions hereof",
+          "document_id": "4ce9f78e78d7422081d1ba4d954078e6",
+          "start": 233665,
+          "end": 233874,
+          "section_ref": "Section 10.5(b)"
+        }
+      ],
+      "fact_ids": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ],
+      "answers": [
+        {
+          "question_id": "q9b2ba32e",
+          "question": "\"Financial point of view\" is the sole consideration",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q1b0a1dec",
+          "question": "Acquisition Proposal Timing",
+          "options": [
+            "Same Acquisition Proposal - Must sign during Tail Period (no closing requirement)"
+          ]
+        },
+        {
+          "question_id": "q67f3002f",
+          "question": "Acquisition Proposal required to be publicly disclosed",
+          "options": [
+            "\u201cPublicly disclosed\u201d requirement applies to Acquisition Proposal + Outside Date Trigger"
+          ]
+        },
+        {
+          "question_id": "qba095565",
+          "question": "Acquisition Proposal required to be publicly disclosed",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q0f00b894",
+          "question": "Acquisition Proposal required to be still pending",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qeb210282",
+          "question": "Additional matching rights period for modifications (COR)",
+          "options": [
+            "2 business days or less"
+          ]
+        },
+        {
+          "question_id": "q7155f1be",
+          "question": "Additional matching rights period for modifications (FTR)",
+          "options": [
+            "2 business days or less"
+          ]
+        },
+        {
+          "question_id": "q6de2db4b",
+          "question": "Breach of Meeting Covenant required to be willful, material and/or intentional",
+          "options": []
+        },
+        {
+          "question_id": "q59303d72",
+          "question": "Breach of No Shop required to be willful, material and/or intentional",
+          "options": []
+        },
+        {
+          "question_id": "q4c7e8301",
+          "question": "COR permitted in response to Intervening Event",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "qa2b1ca3a",
+          "question": "COR permitted with board fiduciary determination only",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q17db6b7b",
+          "question": "COR standard (board determination only)-answer",
+          "options": [
+            "\"Reasonably likely/expected breach\" of fiduciary duties"
+          ]
+        },
+        {
+          "question_id": "q8341ea54",
+          "question": "COR standard (intervening event)",
+          "options": [
+            "\"Reasonably likely/expected breach\" of fiduciary duties"
+          ]
+        },
+        {
+          "question_id": "qcdae7f5c",
+          "question": "COR standard (superior offer)",
+          "options": [
+            "\"Reasonably likely/expected breach\" of fiduciary duties"
+          ]
+        },
+        {
+          "question_id": "qe64ddd16",
+          "question": "Definition contains a materiality standard (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q0268bea5",
+          "question": "Definition contains knowledge requirement - answer",
+          "options": [
+            "Not known and not reasonably foreseeable at signing"
+          ]
+        },
+        {
+          "question_id": "q647dc3c2",
+          "question": "Definition includes asset deals",
+          "options": [
+            "Less than 50%"
+          ]
+        },
+        {
+          "question_id": "q698c849f",
+          "question": "Definition includes stock deals",
+          "options": [
+            "Less than 50%"
+          ]
+        },
+        {
+          "question_id": "q3e7b9e2e",
+          "question": "FTR Triggers",
+          "options": [
+            "Superior Offer, Intervening Event"
+          ]
+        },
+        {
+          "question_id": "q5f4564df",
+          "question": "Fiduciary exception:  Board determination standard",
+          "options": [
+            "\"Reasonably likely/expected breach\" of fiduciary duties"
+          ]
+        },
+        {
+          "question_id": "q9b1fc4c8",
+          "question": "Fiduciary exception: Board determination trigger (no shop)",
+          "options": [
+            "Acquisition Proposal only"
+          ]
+        },
+        {
+          "question_id": "q5287935b",
+          "question": "Initial matching rights period (COR)",
+          "options": [
+            "4 business days"
+          ]
+        },
+        {
+          "question_id": "q06550810",
+          "question": "Initial matching rights period (FTR)",
+          "options": [
+            "4 business days"
+          ]
+        },
+        {
+          "question_id": "q9ecbca6f",
+          "question": "Intervening Event - Required to Occur After Signing - answer",
+          "options": [
+            "Must occur or arise after signing"
+          ]
+        },
+        {
+          "question_id": "q0bae4ff6",
+          "question": "Knowledge persons include Target management (intervening event)",
+          "options": [
+            "No"
+          ]
+        },
+        {
+          "question_id": "q74a7d83f",
+          "question": "Liability for breaches of no-shop by Target Representatives (Y/N)",
+          "options": [
+            "Yes"
+          ]
+        },
+        {
+          "question_id": "q973ab4a9",
+          "question": "Liability standard for no-shop breach by Target Non-D&O Representatives",
+          "options": []
+        },
+        {
+          "question_id": "q63b63e3b",
+          "question": "Limitations on FTR Exercise",
+          "options": [
+            "Material breach of no-shop resulting in a Superior Offer"
+          ]
+        },
+        {
+          "question_id": "q48f66b20",
+          "question": "Number of additional matching rights periods for modifications (COR)",
+          "options": [
+            "Continuous matching right"
+          ]
+        },
+        {
+          "question_id": "qf3be2cf6",
+          "question": "Number of additional matching rights periods for modifications (FTR)",
+          "options": [
+            "Continuous matching right"
+          ]
+        },
+        {
+          "question_id": "qcf7f46ee",
+          "question": "Specific Performance",
+          "options": [
+            "\"entitled to\" specific performance"
+          ]
+        },
+        {
+          "question_id": "q46c57768",
+          "question": "Tail Period Length",
+          "options": [
+            "within 12 months"
+          ]
+        }
+      ],
+      "certified": true,
+      "number": 6,
+      "review": null,
+      "triage": null
+    }
+  ],
+  "missing_documents": [
+    {
+      "item": "Company Disclosure Schedule",
+      "kind": "referenced_schedule",
+      "status": "omitted_from_public_filing",
+      "detail": "Referenced for 7 sections but not part of the filed agreement; public filings routinely omit schedules (Reg S-K Item 601(a)(5)). Sections: 4.4(d), 4.5, 4.8(a), 4.8(d), 4.9(a), 4.18(e), 6.2.",
+      "document": "contract_55.txt",
+      "references": [
+        "4.4(d)",
+        "4.5",
+        "4.8(a)",
+        "4.8(d)",
+        "4.9(a)",
+        "4.18(e)",
+        "6.2"
+      ],
+      "outreach_eligible": false,
+      "category": "deal_documents",
+      "category_name": "Deal documents and prior diligence",
+      "workstream": "legal"
+    },
+    {
+      "item": "Signed term sheet or letter of intent (exclusivity and due diligence timetable)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "deal_documents",
+      "category_name": "Deal documents and prior diligence",
+      "workstream": "legal"
+    },
+    {
+      "item": "Confidentiality agreement (NDA) and individual undertakings",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "deal_documents",
+      "category_name": "Deal documents and prior diligence",
+      "workstream": "legal"
+    },
+    {
+      "item": "Information memorandum and management presentation",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "deal_documents",
+      "category_name": "Deal documents and prior diligence",
+      "workstream": "legal"
+    },
+    {
+      "item": "Previous due diligence and vendor due diligence reports",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "deal_documents",
+      "category_name": "Deal documents and prior diligence",
+      "workstream": "legal"
+    },
+    {
+      "item": "Certificate of incorporation, memorandum and articles of association (or charter and bylaws)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Group and shareholding structure chart, list of subsidiaries and chain to the ultimate beneficial owner",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Statutory registers (members, directors, charges) and stock ledger",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Minutes of board, committee and shareholder meetings, and written resolutions",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Capitalization table including ESOPs, warrants and convertible instruments",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Share capital history and title to shares (allotment and transfer records, share certificates or demat/benpos statement)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Existing shareholders' agreements, side letters, subscription and joint venture agreements of the target",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "List of directors, officers and committees, and D&O protection arrangements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Related party transactions, intra-group and shared-services arrangements, and insider interests",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "corporate_secretarial",
+      "category_name": "Corporate and secretarial",
+      "workstream": "legal"
+    },
+    {
+      "item": "Loan and facility agreements, debt securities and lines of credit",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financing",
+      "category_name": "Financing arrangements",
+      "workstream": "legal"
+    },
+    {
+      "item": "Security documents (deeds of hypothecation, mortgage deeds) and details of charges created and satisfied",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financing",
+      "category_name": "Financing arrangements",
+      "workstream": "legal"
+    },
+    {
+      "item": "Guarantees given or received and letters of comfort",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financing",
+      "category_name": "Financing arrangements",
+      "workstream": "legal"
+    },
+    {
+      "item": "List of bank accounts and bank statements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financing",
+      "category_name": "Financing arrangements",
+      "workstream": "legal"
+    },
+    {
+      "item": "Schedule of material contracts above the agreed materiality threshold",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Top customer contracts with revenue by customer",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Key supplier, purchase and outsourcing contracts",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Distribution, dealer, agency and franchise agreements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Umbrella or master agreements with template purchase orders and statements of work",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Non-compete, exclusivity, most-favoured-nation and other restrictive agreements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Equipment and hire-purchase leases",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Powers of attorney granted by the target",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "material_contracts",
+      "category_name": "Material contracts",
+      "workstream": "legal"
+    },
+    {
+      "item": "Licences, permits, registrations and consents held, by location, with validity",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "regulatory",
+      "category_name": "Regulatory, licences and permits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Regulator inspection reports, notices, show-cause notices and correspondence",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "regulatory",
+      "category_name": "Regulatory, licences and permits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Compliance policies and manuals",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "regulatory",
+      "category_name": "Regulatory, licences and permits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Headcount by type, location and grade, including contract labour",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Standard-form and key employee employment contracts (non-compete, non-solicit, severance terms)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Employee handbook and HR policies, including the POSH policy",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Actuarial valuations of gratuity, pension and other retirement benefits",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "ESOP and stock option plans, grants and exercise records",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Retirement and welfare benefit plans (401(k), pension, health), trustee reports, IRS determination letters and Form 5500",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Union and collective bargaining agreements, and trade union details",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Independent contractor and consultant agreements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "employment",
+      "category_name": "Employment and benefits",
+      "workstream": "legal"
+    },
+    {
+      "item": "Schedule of registered and applied-for IP (patents, trademarks, copyrights, designs, domain names)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "intellectual_property",
+      "category_name": "Intellectual property",
+      "workstream": "legal"
+    },
+    {
+      "item": "Chain of IP assignment, including employee and consultant invention assignment agreements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "intellectual_property",
+      "category_name": "Intellectual property",
+      "workstream": "legal"
+    },
+    {
+      "item": "IP licences in and out, and royalty agreements",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "intellectual_property",
+      "category_name": "Intellectual property",
+      "workstream": "legal"
+    },
+    {
+      "item": "Schedule of owned and leased premises",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "real_estate",
+      "category_name": "Real estate",
+      "workstream": "legal"
+    },
+    {
+      "item": "Title documents for owned property, and title search or report",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "real_estate",
+      "category_name": "Real estate",
+      "workstream": "legal"
+    },
+    {
+      "item": "Leases and subleases of premises",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "real_estate",
+      "category_name": "Real estate",
+      "workstream": "legal"
+    },
+    {
+      "item": "Property valuations and appraisals",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "real_estate",
+      "category_name": "Real estate",
+      "workstream": "legal"
+    },
+    {
+      "item": "Schedule of pending and threatened litigation, arbitration and regulatory proceedings (nature, quantum, stage)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "litigation",
+      "category_name": "Litigation and disputes",
+      "workstream": "legal"
+    },
+    {
+      "item": "Independent litigation search report on the target and its promoters (courts, tribunals, enforcement agencies)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "litigation",
+      "category_name": "Litigation and disputes",
+      "workstream": "legal"
+    },
+    {
+      "item": "Settlement agreements, judgments, orders and injunctions",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "litigation",
+      "category_name": "Litigation and disputes",
+      "workstream": "legal"
+    },
+    {
+      "item": "Lien, judgment and UCC searches",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "litigation",
+      "category_name": "Litigation and disputes",
+      "workstream": "legal"
+    },
+    {
+      "item": "Environmental impact assessments, past environmental reports and site assessments",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "environment",
+      "category_name": "Environment, health and safety",
+      "workstream": "legal"
+    },
+    {
+      "item": "Privacy notices, consent records and data retention and deletion policy",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "data_protection_it",
+      "category_name": "Data protection, cyber and IT",
+      "workstream": "legal"
+    },
+    {
+      "item": "Data processing agreements with processors and vendors",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "data_protection_it",
+      "category_name": "Data protection, cyber and IT",
+      "workstream": "legal"
+    },
+    {
+      "item": "Information security policies, vulnerability and penetration test results and security audit reports",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "data_protection_it",
+      "category_name": "Data protection, cyber and IT",
+      "workstream": "legal"
+    },
+    {
+      "item": "Current insurance policies (cover, insurer, expiry), including D&O, key-person and product liability",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "insurance",
+      "category_name": "Insurance",
+      "workstream": "legal"
+    },
+    {
+      "item": "Claims history (approved and rejected) and loss runs",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "insurance",
+      "category_name": "Insurance",
+      "workstream": "legal"
+    },
+    {
+      "item": "Income tax returns for the look-back period",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "tax",
+      "category_name": "Tax",
+      "workstream": "tax"
+    },
+    {
+      "item": "Assessment orders, appeals and pending tax proceedings (status, amount, likelihood of an adverse claim)",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "tax",
+      "category_name": "Tax",
+      "workstream": "tax"
+    },
+    {
+      "item": "GST returns, customs and other indirect tax records, and disputed assessments",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "tax",
+      "category_name": "Tax",
+      "workstream": "tax"
+    },
+    {
+      "item": "Transfer pricing documentation and intra-group pricing policies",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "tax",
+      "category_name": "Tax",
+      "workstream": "tax"
+    },
+    {
+      "item": "Audited financial statements for the look-back period",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Latest management accounts and MIS, and monthly or quarterly results since the last audit",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Auditors' reports, management letters and internal audit reports",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Budgets, business plan and projections, with assumptions",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Ageing of receivables and schedules of debtors and creditors",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Fixed asset register and physical verification reports",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Accounting policies manual and chart of accounts",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "financial",
+      "category_name": "Financial and accounting",
+      "workstream": "financial"
+    },
+    {
+      "item": "Anti-bribery and anti-corruption policies and any third-party anti-corruption diligence",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "anti_corruption",
+      "category_name": "Anti-corruption and government dealings",
+      "workstream": "legal"
+    },
+    {
+      "item": "Organisation chart and list of key management",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "commercial",
+      "category_name": "Business and commercial inputs",
+      "workstream": "commercial"
+    },
+    {
+      "item": "Market and industry studies",
+      "kind": "checklist",
+      "status": "missing",
+      "detail": "No document of this class has been provided.",
+      "document": null,
+      "references": [],
+      "outreach_eligible": true,
+      "category": "commercial",
+      "category_name": "Business and commercial inputs",
+      "workstream": "commercial"
+    }
+  ],
+  "assumptions": [
+    "This report is an automated first-pass review prepared to support qualified counsel. It is not legal advice and does not replace a review of the full documents.",
+    "Findings cover only the documents listed under Scope & Documents Reviewed, as uploaded. Anything outside them, including schedules that were not provided, is not reflected.",
+    "Every quote is verbatim and has been checked against the uploaded text at the stated location. Extracted statements that could not be verified were discarded rather than shown.",
+    "Ratings: Red must be resolved before signing or needs price or contract protection; Amber needs negotiation or further diligence; Green is market or needs no action.",
+    "Every Executive Summary sentence cites the finding it relies on, and every figure in it appears in that finding. Sentences that failed this check were removed.",
+    "Market guidance was limited to the deal's jurisdiction (US) and general commentary.",
+    "1 uploaded document outside the due diligence scope was excluded: post_closing_integration.txt.",
+    "2 extracted statements and 0 deal-point answers were discarded because they could not be verified against the documents.",
+    "1 finding was produced while the primary review model was unavailable and has not passed its quality gate; review with particular care.",
+    "Schedules omitted from the public filing were not available (Company Disclosure Schedule); representations qualified by them could not be checked against them."
+  ]
+}

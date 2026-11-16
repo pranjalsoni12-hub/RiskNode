@@ -1,0 +1,195 @@
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:01,  3.32it/s]Fetching 5 files:  40%|████      | 2/5 [00:00<00:00,  4.40it/s]Fetching 5 files: 100%|██████████| 5/5 [00:08<00:00,  1.99s/it]Fetching 5 files: 100%|██████████| 5/5 [00:08<00:00,  1.71s/it]
+Fetching 18 files:   0%|          | 0/18 [00:00<?, ?it/s]Fetching 18 files:   6%|▌         | 1/18 [00:00<00:06,  2.54it/s]Fetching 18 files:  50%|█████     | 9/18 [00:00<00:00, 14.06it/s]Fetching 18 files:  94%|█████████▍| 17/18 [00:01<00:00, 17.60it/s]Fetching 18 files: 100%|██████████| 18/18 [00:01<00:00, 16.29it/s]
+MISTRAL_API_KEY not set; mistral left out of the chain
+CEREBRAS_API_KEY not set; cerebras left out of the chain
+2026/11/14 14:21:40 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 14:21:40 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.6.
+2026/11/14 14:21:40 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 14:21:51 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 14:21:51 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.8333333333333334.
+2026/11/14 14:21:51 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 14:22:47 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 14:22:47 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9375.
+2026/11/14 14:22:47 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 14:22:59 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 14:22:59 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9444444444444444.
+2026/11/14 14:22:59 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~63868 tokens) fits no available public-eligible provider: deploy: prompt (~63868 tokens) exceeds input budget 32000; gemini: prompt (~63868 tokens) exceeds input budget 32000; groq: prompt (~63868 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~63889 tokens) fits no available public-eligible provider: deploy: prompt (~63889 tokens) exceeds input budget 32000; gemini: prompt (~63889 tokens) exceeds input budget 32000; groq: prompt (~63889 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~64250 tokens) fits no available public-eligible provider: deploy: prompt (~64250 tokens) exceeds input budget 32000; gemini: prompt (~64250 tokens) exceeds input budget 32000; groq: prompt (~64250 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~64287 tokens) fits no available public-eligible provider: deploy: prompt (~64287 tokens) exceeds input budget 32000; gemini: prompt (~64287 tokens) exceeds input budget 32000; groq: prompt (~64287 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+{
+  "contract": "contract_55",
+  "analysis": "done",
+  "error": null,
+  "analysis_s": 220,
+  "shareholders_scope": "out_of_scope",
+  "points_left": 0,
+  "ratings": {
+    "Material Adverse Change": "Green",
+    "Indemnification & Baskets": "Green",
+    "Representations & Warranties": "Amber",
+    "Conditions Precedent": "Green",
+    "Interim Covenants": "Green",
+    "Deal Protection": "Green"
+  },
+  "summary_sentences": 7,
+  "summary_sentences_removed": 0,
+  "summary_generated": 0,
+  "raw_summary_passed": true,
+  "raw_summary_problems": [],
+  "checked_summary": [
+    {
+      "text": "The agreement presents an overall market-standard risk profile for the buyer, with no Red findings identified.",
+      "cites": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "The MAE definition is comprehensive and buyer-favorable, including disproportionate-impact carve-backs that limit the target's ability to shield company-specific deterioration.",
+      "cites": [
+        1
+      ]
+    },
+    {
+      "text": "Indemnification follows public-company market practice, with buyer protection resting on closing conditions, the termination fee, and specific performance rather than post-closing indemnity.",
+      "cites": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "text": "The closing condition set, including layered bring-down standards and the no-MAE condition, is market-standard with an outside date of December 4, 2021.",
+      "cites": [
+        4
+      ]
+    },
+    {
+      "text": "Interim covenants and the deal protection package (no-shop, fiduciary-out, matching rights, $76,000,000 termination fee with a 12-month tail) favor the buyer and reflect standard US practice.",
+      "cites": [
+        5,
+        6
+      ]
+    },
+    {
+      "text": "The single Amber item is that the IP Knowledge definition excludes freedom-to-operate opinions and clearance searches, and the data security rep is knowledge-qualified, materially limiting recovery for IP and cybersecurity breaches; we recommend negotiating to narrow or remove these qualifiers, confirming a pro-sandbagging provision, and, if the seller resists, seeking a specific indemnity or escrow for IP and cyber exposure.",
+      "cites": [
+        3
+      ]
+    },
+    {
+      "text": "No negotiation is required on the other dimensions; routine diligence should confirm the Article 4 fundamental reps, HSR timing against the End Date, whether RWI is contemplated, and the termination fee as a percentage of deal value.",
+      "cites": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "missing_documents": [
+    [
+      "Company Disclosure Schedule",
+      "omitted_from_public_filing"
+    ],
+    [
+      "Audited financial statements (last three fiscal years)",
+      "missing"
+    ],
+    [
+      "Capitalization table and share register",
+      "missing"
+    ],
+    [
+      "Charter documents (certificate of incorporation, bylaws or articles)",
+      "missing"
+    ],
+    [
+      "Material contracts and list of material contracts",
+      "missing"
+    ],
+    [
+      "Permits and licences",
+      "missing"
+    ],
+    [
+      "Intellectual property schedule (patents, trademarks, software)",
+      "missing"
+    ],
+    [
+      "Employee benefit plans and key employment agreements",
+      "missing"
+    ],
+    [
+      "Pending and threatened litigation summary",
+      "missing"
+    ],
+    [
+      "Insurance policies and loss runs",
+      "missing"
+    ],
+    [
+      "Real property deeds and leases",
+      "missing"
+    ],
+    [
+      "Tax returns (last three years)",
+      "missing"
+    ]
+  ],
+  "pdf_pages": 25,
+  "modules_opening_pages": 6,
+  "leaks": [],
+  "indemnification": "This appears to be a public-company deal structure: no representations or warranties survive the Effective Time (E1), the Company's representations are limited to Article 4 with all others disclaimed (E2), and remedies are limited to the Termination Fee as sole and exclusive remedy (E3), with an election between specific performance and the Termination Fee (E4) and no post-termination liability ex",
+  "checks": {
+    "analysis_done": true,
+    "matter_cleaned_up": true,
+    "six_sections_render": true,
+    "excluded_document_listed": true,
+    "every_summary_sentence_links": true,
+    "every_red_cited": true,
+    "summary_figures_supported": true,
+    "matrix_is_code_sort": true,
+    "pdf_each_module_opens_a_page": true,
+    "no_internal_leaks": true
+  }
+}

@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 4 exit contract_55 · Due Diligence Report</title>
+<style>:root {
+  --ink: #16181d;
+  --muted: #5b616e;
+  --line: #d9dce3;
+  --paper: #ffffff;
+  --wash: #f5f6f8;
+  --accent: #1f3a5f;
+  --red: #a4161a;    --red-bg: #fdecec;
+  --amber: #8a4b00;  --amber-bg: #fff4e0;
+  --green: #1b6b3a;  --green-bg: #e8f5ec;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--wash); }
+body {
+  margin: 0 auto; max-width: 960px; padding: 40px 48px 64px; background: var(--paper); color: var(--ink);
+  font: 15px/1.6 var(--sans); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
+h1 { font-size: 34px; margin: 4px 0 20px; }
+h2 { font-size: 23px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+h3 { font-size: 18px; margin: 24px 0 10px; }
+h4 { font: 600 11px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 20px 0 6px; }
+a { color: var(--accent); }
+p { margin: 0 0 10px; }
+
+.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.cover { padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0 0 20px; }
+.meta dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 2px 0 0; font-weight: 600; }
+.toc ol { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; counter-reset: toc; font-size: 14px; }
+.toc li { counter-increment: toc; }
+.toc li::before { content: counter(toc) ". "; color: var(--muted); }
+
+.section { margin: 0 0 44px; }
+.num { display: inline-block; min-width: 28px; color: var(--accent); }
+
+.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 0 0 12px; }
+.grid th { text-align: left; font: 600 11px/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+           border-bottom: 1px solid var(--ink); padding: 6px 10px 6px 0; }
+.grid td { vertical-align: top; border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; }
+.grid tr { break-inside: avoid; }
+.grid .n { width: 40px; white-space: nowrap; }
+.strong { font-weight: 600; }
+.sub { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+.matrix td:nth-child(2) { width: 150px; }
+.matrix td:nth-child(3) { width: 80px; }
+.matrix tr.row-red td:first-child { box-shadow: inset 3px 0 0 var(--red); padding-left: 8px; }
+.matrix tr.row-amber td:first-child { box-shadow: inset 3px 0 0 var(--amber); padding-left: 8px; }
+.matrix tr.row-green td:first-child { box-shadow: inset 3px 0 0 var(--green); padding-left: 8px; }
+.points td:first-child { width: 60%; }
+
+/* Ratings carry their name as text, so they never depend on colour alone. */
+.chip { display: inline-block; font: 700 11px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase;
+        padding: 4px 8px; border-radius: 3px; border: 1px solid; margin-right: 4px; white-space: nowrap; }
+.chip-red { color: var(--red); background: var(--red-bg); }
+.chip-amber { color: var(--amber); background: var(--amber-bg); }
+.chip-green { color: var(--green); background: var(--green-bg); }
+.badge { display: inline-block; font: 600 11px/1 var(--sans); padding: 4px 8px; border-radius: 3px; background: var(--wash);
+         border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.badge.review-verified { color: var(--green); border-color: currentColor; }
+.badge.review-overruled, .badge.review-flagged, .badge.caution { color: var(--amber); border-color: currentColor; }
+.badge.status-missing, .badge.status-expired { color: var(--red); border-color: currentColor; }
+
+.summary { font-family: var(--serif); font-size: 17px; line-height: 1.7; }
+.summary .sentence.generated { font-style: italic; }
+.cite { font: 600 11px/1 var(--sans); text-decoration: none; padding: 2px 4px; border-radius: 3px; background: var(--wash);
+        border: 1px solid var(--line); vertical-align: 2px; }
+
+.module { padding-top: 8px; }
+.module + .module { margin-top: 40px; border-top: 1px solid var(--line); }
+.module-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.module-head h3 { margin-bottom: 4px; }
+.fnum { color: var(--muted); font-family: var(--sans); font-size: 14px; margin-right: 10px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.callout { border-left: 3px solid var(--accent); background: var(--wash); padding: 10px 14px; margin: 12px 0; }
+.callout.overruled, .callout.flagged { border-color: var(--amber); background: var(--amber-bg); }
+.note { color: var(--muted); font-style: italic; }
+.facts { list-style: none; margin: 0; padding: 0; }
+.facts li { padding: 10px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.facts .eid { display: inline-block; min-width: 30px; font: 600 12px/1 var(--sans); color: var(--muted); }
+.facts .tag { font: 600 10px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--accent);
+              border: 1px solid currentColor; border-radius: 3px; padding: 2px 4px; margin-left: 4px; }
+.statement { margin: 0 0 6px; font-weight: 600; }
+blockquote { margin: 0 0 4px 30px; padding: 0 0 0 12px; border-left: 2px solid var(--line); font-family: var(--serif);
+             font-size: 14.5px; color: #2c3038; }
+.source { margin: 0 0 0 30px; font-size: 12px; color: var(--muted); }
+.badge.protection { color: var(--accent); border-color: currentColor; }
+.protections { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; }
+.protections div { display: contents; }
+.protections dt { font-weight: 600; }
+.protections dd { margin: 0; }
+.assumptions li { margin-bottom: 8px; }
+.requisitions td.n { width: 36px; color: var(--muted); }
+.requisitions td.status { white-space: nowrap; }
+.empty { color: var(--muted); font-style: italic; }
+.foot { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  body { padding: 24px 16px 48px; }
+  h1 { font-size: 27px; }
+  .grid { display: block; overflow-x: auto; }
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+  @bottom-left { content: "RiskNode · Not legal advice"; font: 8pt var(--sans); color: #5b616e; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt var(--sans); color: #5b616e; }
+}
+@media print {
+  html, body { background: #fff; }
+  body { max-width: none; padding: 0; font-size: 10.5pt; }
+  .toc, .foot { display: none; }
+  a { color: inherit; text-decoration: none; }
+  h2, h3, h4 { break-after: avoid; }
+  .cover { break-after: avoid; }
+  #modules { break-before: page; }
+  .module + .module { break-before: page; margin-top: 0; border-top: 0; }
+  #missing-documents { break-before: page; }
+  .summary { font-size: 12pt; }
+  blockquote { font-size: 10pt; }
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <p class="eyebrow">Tier 1 Due Diligence Report</p>
+  <h1>Phase 4 exit contract_55</h1>
+  <dl class="meta">
+    <div><dt>Date</dt><dd>14 November 2026</dd></div>
+    <div><dt>Format</dt><dd>Full report</dd></div>
+    <div><dt>Jurisdiction</dt><dd>US</dd></div>
+    <div><dt>Documents reviewed</dt><dd>1</dd></div>
+    <div><dt>Findings</dt><dd>
+<span class="chip chip-red">0 Red</span><span class="chip chip-amber">1 Amber</span><span class="chip chip-green">5 Green</span>    </dd></div>
+  </dl>
+  <nav class="toc" aria-label="Report sections">
+    <ol><li><a href="#scope">Scope &amp; Documents Reviewed</a></li><li><a href="#summary">Executive Summary</a></li><li><a href="#matrix">Priority Issues Matrix</a></li><li><a href="#modules">Module Breakdowns</a></li><li><a href="#missing-documents">Missing Documents Schedule</a></li><li><a href="#assumptions">Assumptions &amp; Limitations</a></li></ol>
+  </nav>
+</header>
+
+<main>
+<section id="scope" class="section">
+  <h2><span class="num">1</span>Scope &amp; Documents Reviewed</h2>
+  <table class="grid">
+    <thead><tr><th>Document</th><th>Type</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">contract_55.txt</td>
+          <td>Merger agreement</td>
+          <td>Public</td></tr>
+    </tbody>
+  </table>
+  <h3>Excluded from review</h3>
+  <table class="grid">
+    <thead><tr><th>Document</th><th>Type</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">post_closing_integration.txt</td><td>Post-closing document</td><td>RiskNode covers the due diligence phase only; transition services agreements and post-closing documents are excluded from analysis.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="summary" class="section">
+  <h2><span class="num">2</span>Executive Summary</h2>
+  <div class="summary">
+    <span class="sentence">No Red-rated findings were identified; the agreement is at or better than US market terms across all reviewed dimensions. <a class="cite" href="#finding-d06156bf31654ebf95d5c55d8318522f">F1</a> <a class="cite" href="#finding-21eb719e85e24478a661279a25c3482a">F2</a> <a class="cite" href="#finding-d4f4a29b7f6540fa9766890df70b2313">F4</a> <a class="cite" href="#finding-2ccccdad9e82410d9c1997395b219d46">F5</a> <a class="cite" href="#finding-8369c299066849c0937686d9824160f7">F6</a></span>
+    <span class="sentence">The MAE definition includes the full suite of standard exclusions with a disproportionate-impact carve-back preserving the buyer&#39;s walk right, though the carve-back does not extend to the pandemic/force majeure exclusion. <a class="cite" href="#finding-d06156bf31654ebf95d5c55d8318522f">F1</a></span>
+    <span class="sentence">The public-company structure relies on the Article 4 reps, closing conditions, and the $76,000,000 Termination Fee as sole and exclusive remedy, with Willful Breach liability preserved. <a class="cite" href="#finding-21eb719e85e24478a661279a25c3482a">F2</a></span>
+    <span class="sentence">The one Amber item: the IP Knowledge definition excuses freedom-to-operate and clearance searches, and the data security rep is knowledge-qualified, so the buyer should negotiate to narrow these, confirm a pro-sandbagging provision, and avoid sharing diligence findings with the seller. <a class="cite" href="#finding-32abcdffe2124051bb80c461bcba6b09">F3</a></span>
+    <span class="sentence">Closing conditions, interim covenants, and deal protections (including the no-shop, fiduciary outs, matching rights, and 12-month tail) are all market-standard with no negotiation required. <a class="cite" href="#finding-d4f4a29b7f6540fa9766890df70b2313">F4</a> <a class="cite" href="#finding-2ccccdad9e82410d9c1997395b219d46">F5</a> <a class="cite" href="#finding-8369c299066849c0937686d9824160f7">F6</a></span>
+    <span class="sentence">Routine diligence should confirm the End Date runway for HSR clearance, the Termination Fee as a percentage of value, and the scope of defined terms such as COVID-19 Measures. <a class="cite" href="#finding-d06156bf31654ebf95d5c55d8318522f">F1</a> <a class="cite" href="#finding-d4f4a29b7f6540fa9766890df70b2313">F4</a> <a class="cite" href="#finding-2ccccdad9e82410d9c1997395b219d46">F5</a> <a class="cite" href="#finding-8369c299066849c0937686d9824160f7">F6</a></span>
+  </div>
+</section>
+
+<section id="matrix" class="section">
+  <h2><span class="num">3</span>Priority Issues Matrix</h2>
+  <table class="grid matrix">
+    <thead><tr><th class="n">#</th><th>Dimension</th><th>Rating</th><th>Issue</th><th>Recommended action</th><th>Protection</th></tr></thead>
+    <tbody>
+      <tr id="matrix-32abcdffe2124051bb80c461bcba6b09" class="row-amber">
+        <td class="n"><a href="#finding-32abcdffe2124051bb80c461bcba6b09">F3</a></td>
+        <td class="strong">Representations &amp; Warranties</td>
+        <td><span class="chip chip-amber">Amber</span></td>
+        <td>The Knowledge definition (E1) is broadly market for a US deal: actual knowledge of executive officers with a duty of reasonable inquiry of direct reports, which is buyer-favorable relative to definitions limited to named individuals without inquiry.</td>
+        <td>Negotiate to remove or narrow the E2 carve-out so the IP Knowledge definition does not excuse FTO/clearance searches, and seek to remove the knowledge qualifier from the data security representation (E3) or convert it to a flat rep given the materiality of cybersecurity risk. Confirm the agreement contains a pro-sandbagging provision and that buyer diligence findings are not deemed &#39;Knowledge&#39; of the buyer; avoid sharing diligence findings with the seller. If the seller resists, seek specific indemnity or escrow coverage for IP and cybersecurity exposure.</td>
+        <td>Not triaged</td>
+      </tr>
+      <tr id="matrix-d06156bf31654ebf95d5c55d8318522f" class="row-green">
+        <td class="n"><a href="#finding-d06156bf31654ebf95d5c55d8318522f">F1</a></td>
+        <td class="strong">Material Adverse Change</td>
+        <td><span class="chip chip-green">Green</span></td>
+        <td>The agreement contains a comprehensive MAE definition with the full suite of standard US market exclusions: general economic/market/industry effects (E2), changes in law or GAAP (E3), war/terrorism/calamities (E4), pandemics and force majeure including COVID-19 (E5), stock price/credit rating changes (E6), failure to…</td>
+        <td>No pre-signing action required. As a refinement, the buyer may negotiate to extend the disproportionate-impact carve-back to the pandemic/force majeure exclusion (clause (v)) and confirm the MAE closing condition is not otherwise qualified, but the definition as drafted is at or better than US market terms.</td>
+        <td>Not triaged</td>
+      </tr>
+      <tr id="matrix-21eb719e85e24478a661279a25c3482a" class="row-green">
+        <td class="n"><a href="#finding-21eb719e85e24478a661279a25c3482a">F2</a></td>
+        <td class="strong">Indemnification &amp; Baskets</td>
+        <td><span class="chip chip-green">Green</span></td>
+        <td>This is a public-company deal structure: representations and warranties do not survive the Effective Time (E1), the Company&#39;s Article 4 representations are the sole representations (E4), and the $76,000,000 Termination Fee is the sole and exclusive remedy and deemed liquidated damages pre-closing (E2, E3), with…</td>
+        <td>No indemnification negotiation is required. Confirm the buyer&#39;s reliance is appropriately limited to the Article 4 representations, verify the accuracy of disclosure schedules against diligence findings before signing, and confirm the Willful Breach carve-out (E6) is retained. Consider whether representation and warranty insurance is desired, though it is not standard for public deals.</td>
+        <td>Not triaged</td>
+      </tr>
+      <tr id="matrix-d4f4a29b7f6540fa9766890df70b2313" class="row-green">
+        <td class="n"><a href="#finding-d4f4a29b7f6540fa9766890df70b2313">F4</a></td>
+        <td class="strong">Conditions Precedent</td>
+        <td><span class="chip chip-green">Green</span></td>
+        <td>The agreement contains a full set of market-standard closing conditions for a US tender offer: a layered bring-down (fundamental R&amp;Ws accurate in all material respects disregarding materiality qualifiers (E1); capitalization R&amp;Ws accurate except de minimis inaccuracies (E6); general R&amp;Ws accurate in all respects…</td>
+        <td>No negotiation required on the condition set. As routine diligence, confirm the End Date provides sufficient runway for HSR clearance and any other regulatory steps, and verify the MAE definition&#39;s carve-outs (e.g., market/industry effects) to preserve the practical value of the no-MAE condition.</td>
+        <td>Not triaged</td>
+      </tr>
+      <tr id="matrix-2ccccdad9e82410d9c1997395b219d46" class="row-green">
+        <td class="n"><a href="#finding-2ccccdad9e82410d9c1997395b219d46">F5</a></td>
+        <td class="strong">Interim Covenants</td>
+        <td><span class="chip chip-green">Green</span></td>
+        <td>The agreement contains a full set of interim operating covenants on market-standard terms.</td>
+        <td>No pre-signing action required. As routine diligence, confirm the defined terms &#39;COVID-19 Measures&#39; and &#39;Pre-Closing Period&#39; are not broader than expected, and verify there is no standalone &#39;consistent with past practice&#39; operating covenant elsewhere in Section 6.2 that could constrain the target beyond the commercially reasonable efforts standard.</td>
+        <td>Not triaged</td>
+      </tr>
+      <tr id="matrix-8369c299066849c0937686d9824160f7" class="row-green">
+        <td class="n"><a href="#finding-8369c299066849c0937686d9824160f7">F6</a></td>
+        <td class="strong">Deal Protection</td>
+        <td><span class="chip chip-green">Green</span></td>
+        <td>The agreement contains a full, market-standard set of deal protections for a US public-company acquisition: a customary no-shop with officer/director breach attribution (E16, E17), a window-shop carve-out for unsolicited Superior Offers (E18), fiduciary outs for both Superior Offers and intervening Changes in…</td>
+        <td>No negotiation required. As routine diligence, confirm the Termination Fee as a percentage of equity/enterprise value is within market range and verify there is no go-shop or naked-no-vote fee waiver issue; otherwise accept the deal protection package as drafted.</td>
+        <td>Not triaged</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="modules" class="section">
+  <h2><span class="num">4</span>Module Breakdowns</h2>
+  <article id="finding-d06156bf31654ebf95d5c55d8318522f" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F1</span>Material Adverse Change</h3>
+      <div class="badges">
+        <span class="chip chip-green">Green</span>
+      </div>
+    </header>
+    <h4>Assessment</h4>
+    <p>The agreement contains a comprehensive MAE definition with the full suite of standard US market exclusions: general economic/market/industry effects (E2), changes in law or GAAP (E3), war/terrorism/calamities (E4), pandemics and force majeure including COVID-19 (E5), stock price/credit rating changes (E6), failure to meet projections (E7), announcement/pendency effects (E8), and buyer-directed actions (E9). Critically for the buyer, the carve-back in E10 applies a materially-disproportionate-impact modifier to clauses (i) through (iv) relative to similar-sized industry peers, preserving the buyer&#39;s walk right where an excluded event hits the target disproportionately. This structure tracks prevailing US market practice per the ABA deal point trends reflected in the reference guidance. Note the carve-back does not extend to the pandemic/force majeure exclusion (clause (v)), which is a common but slightly buyer-unfavorable drafting choice; it is a minor point rather than a gating risk.</p>
+    <div class="callout action"><strong>Recommended action:</strong> No pre-signing action required. As a refinement, the buyer may negotiate to extend the disproportionate-impact carve-back to the pandemic/force majeure exclusion (clause (v)) and confirm the MAE closing condition is not otherwise qualified, but the definition as drafted is at or better than US market terms.</div>
+    <h4>Key terms</h4>
+    <ol class="facts">
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E1" class="relied">
+        <p class="statement"><span class="eid">E1</span>Material Adverse Effect is defined as any Effect that has had or would reasonably be expected to have a material adverse effect on the business, assets, financial condition, or results of operations of the Company. <span class="tag">Relied on</span></p>
+        <blockquote>“Material Adverse Effect” means any Effect which, individually or in the aggregate, has had, or would reasonably be expected to have, a material adverse effect on the business, assets, financial condition or results of operations of the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E2" class="relied">
+        <p class="statement"><span class="eid">E2</span>Effects generally affecting the US or foreign economies, financial or securities markets, political/legislative/regulatory conditions, or the Target&#39;s industries are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(i) any Effect generally affecting the U.S. or foreign economies, financial or securities markets, or political, legislative, or regulatory conditions, or the industries in which the Company operates”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E3" class="relied">
+        <p class="statement"><span class="eid">E3</span>Effects arising out of or relating to changes in Law or GAAP (or interpretations thereof) are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(iii) any Effect arising out of or otherwise relating to any change (or proposed change) in, or any compliance with or action taken for the purpose of complying with, any Law or GAAP (or interpretations of any Law or GAAP)”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E4" class="relied">
+        <p class="statement"><span class="eid">E4</span>Effects arising out of or relating to acts of terrorism, war, cyberterrorism, or calamities are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(iv) any Effect arising out of or otherwise relating to any act of terrorism, cyberterrorism (whether or not or sponsored by a Governmental Body), outbreak of hostilities, acts of war, trade war, national or international calamity or any other similar event (or the escalation of any of the foregoing)”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E5" class="relied">
+        <p class="statement"><span class="eid">E5</span>Acts of God, natural disasters, force majeure events, health emergencies, pandemics (including COVID-19), and related governmental responses are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(v) any acts of God, natural disasters, force majeure events, weather or environmental events or health emergencies, including pandemics (including COVID-19) or epidemics (or the escalation of any of the foregoing) and any governmental or industry responses thereto, including any COVID-19 Measures”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E6" class="relied">
+        <p class="statement"><span class="eid">E6</span>Changes in market price/trading volume of Target&#39;s stock or credit ratings are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(vi) any change in the market price or trading volume of the Company’s stock or change in the Company’s credit ratings”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E7" class="relied">
+        <p class="statement"><span class="eid">E7</span>Failure of the Company to meet internal or analysts&#39; expectations, projections, or estimates is excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(vii) the failure of the Company to meet internal or analysts’ expectations, projections, forecasts, guidance or estimates, including the results of operations of the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E8" class="relied">
+        <p class="statement"><span class="eid">E8</span>Effects resulting from the negotiation, execution, announcement, pendency or performance of the agreement and transactions are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(viii) any Effect or other matter resulting from the negotiation, execution, announcement, pendency or performance of this Agreement and the Transactions”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E9" class="relied">
+        <p class="statement"><span class="eid">E9</span>Effects arising from actions taken at Parent&#39;s direction/approval, actions required by the agreement, or omissions prohibited by the agreement are excluded from MAE. <span class="tag">Relied on</span></p>
+        <blockquote>“(ix) any Effect arising out of or otherwise directly relating to any action taken by the Company at the written direction or approval of Parent or any action specifically required to be taken by the Company, or the failure of the Company to take any action that the Company is specifically prohibited from taking by the terms of this Agreement”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-d06156bf31654ebf95d5c55d8318522f-E10" class="relied">
+        <p class="statement"><span class="eid">E10</span>The exclusions in clauses (i) through (iv) are subject to a materially disproportionate impact modifier relative to similar-sized industry peers. <span class="tag">Relied on</span></p>
+        <blockquote>“provided, however, that in the cases of clauses (i) through (iv), such exclusion shall only be applicable to the extent such matter does not have a materially disproportionate Effect on the Company relative to other companies in the industries in which the Company operates that are of a similar size to the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+    </ol>
+    <h4>Deal points</h4>
+    <table class="grid points">
+      <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>&#34;Ability to consummate&#34; concept is subject to MAE carveouts</td><td>No</td></tr>
+        <tr><td>A/P/C application to</td><td>announcement; consummation; pendency</td></tr>
+        <tr><td>Action prohibited/omission required by the agreement</td><td>Yes</td></tr>
+        <tr><td>Actions required under transaction agreement</td><td>Yes</td></tr>
+        <tr><td>Actions taken by Buyer</td><td>No</td></tr>
+        <tr><td>Actions taken with consent or approval of Buyer</td><td>Yes</td></tr>
+        <tr><td>Announcement, pendency or consummation of deal (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Change in Target&#39;s industry: subject to &#34;disproportionate impact&#34; modifier</td><td>Yes</td></tr>
+        <tr><td>Change in law (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Change in law:  subject to &#34;disproportionate impact&#34; modifier</td><td>Yes</td></tr>
+        <tr><td>Changes in GAAP or other accounting principles (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Changes in GAAP or other accounting principles:  subject to &#34;disproportionate impact&#34; modifier</td><td>Yes</td></tr>
+        <tr><td>Changes in Target&#39;s industry (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Changes in market price/trading volume of Target&#39;s securities or credit rating (Y/N)</td><td>Yes</td></tr>
+        <tr><td>FLS (MAE) Standard</td><td>&#34;Would&#34; (reasonably) be expected to</td></tr>
+        <tr><td>FLS (MAE) applies to</td><td>business and operation of Target</td></tr>
+        <tr><td>Failure to meet projections (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Failure to meet projections: subject to &#34;disproportionate impact&#34; modifier</td><td>No</td></tr>
+        <tr><td>General economic and financial conditions (Y/N)</td><td>Yes</td></tr>
+        <tr><td>General economic and financial conditions: subject to &#34;disproportionate impact&#34; modifier</td><td>Yes</td></tr>
+        <tr><td>General political and/or social conditions (Y/N)</td><td>Yes</td></tr>
+        <tr><td>General political and/or social conditions:  subject to &#34;disproportionate impact&#34; modifier</td><td>Yes</td></tr>
+        <tr><td>MAE Forward looking standard (Y/N)</td><td>Yes</td></tr>
+        <tr><td>MAE applies to Target and subsidiaries (MAE)</td><td>No</td></tr>
+        <tr><td>MAE definition includes adverse impact on Target&#39;s ability to consummate (Y/N)</td><td>No</td></tr>
+        <tr><td>MAE definition includes reference to Target &#34;prospects&#34; (Y/N)</td><td>No</td></tr>
+        <tr><td>Matters listed on disclosure schedules</td><td>No</td></tr>
+        <tr><td>Pandemic or other public health event</td><td>Yes</td></tr>
+        <tr><td>Pandemic or other public health event:  subject to &#34;disproportionate impact&#34; modifier</td><td>No</td></tr>
+        <tr><td>Pandemic or other public health event: Specific reference to COVID-19</td><td>Yes</td></tr>
+        <tr><td>Pandemic or other public health event: specific reference to pandemic-related governmental responses or measures</td><td>Yes</td></tr>
+        <tr><td>Relational language (MAE carveout)</td><td>&#34;Arising from/out of&#34;; &#34;Relating to&#34;; &#34;Resulting from&#34;</td></tr>
+        <tr><td>Relational language (MAE carveout)</td><td>Yes</td></tr>
+        <tr><td>Relational language (MAE) applies to</td><td>Some MAE carveouts</td></tr>
+        <tr><td>Target stockholder proceedings</td><td>No</td></tr>
+        <tr><td>Target&#39;s securities or credit rating: subject to &#34;disproportionate impact&#34; modifier</td><td>No</td></tr>
+        <tr><td>W/N/A/F applies to</td><td>&#34;act of God&#34;; Natural disaster; War or terrorism; force majeure</td></tr>
+        <tr><td>W/N/A/F subject to &#34;disproportionate impact&#34;</td><td>War or terrorism</td></tr>
+        <tr><td>War, terrorism, natural disasters, &#34;acts of God&#34; or force majeure</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </article>
+  <article id="finding-21eb719e85e24478a661279a25c3482a" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F2</span>Indemnification &amp; Baskets</h3>
+      <div class="badges">
+        <span class="chip chip-green">Green</span>
+      </div>
+    </header>
+    <h4>Assessment</h4>
+    <p>This is a public-company deal structure: representations and warranties do not survive the Effective Time (E1), the Company&#39;s Article 4 representations are the sole representations (E4), and the $76,000,000 Termination Fee is the sole and exclusive remedy and deemed liquidated damages pre-closing (E2, E3), with post-termination liability preserved only for Willful Breach (E5, E6). For a public target, the absence of post-closing indemnity, baskets, caps, and survival periods is standard market practice and should not be rated Red or Amber. The buyer&#39;s protection comes from the Article 4 reps, closing conditions, and the termination-fee framework rather than post-closing indemnification.</p>
+    <div class="callout action"><strong>Recommended action:</strong> No indemnification negotiation is required. Confirm the buyer&#39;s reliance is appropriately limited to the Article 4 representations, verify the accuracy of disclosure schedules against diligence findings before signing, and confirm the Willful Breach carve-out (E6) is retained. Consider whether representation and warranty insurance is desired, though it is not standard for public deals.</div>
+    <h4>Key terms</h4>
+    <ol class="facts">
+      <li id="finding-21eb719e85e24478a661279a25c3482a-E1" class="relied">
+        <p class="statement"><span class="eid">E1</span>No representations, warranties, covenants or agreements survive the Effective Time, except covenants that by their terms apply post-Effective Time and Article 10 (Section 10.3 No Survival). <span class="tag">Relied on</span></p>
+        <blockquote>“None of the representations, warranties, covenants and agreements in this Agreement or in any certificate, instrument or document delivered pursuant to this Agreement, including any rights arising out of any breach of such representations, warranties, covenants and agreements, will survive the Effective Time, except for (a) those covenants and agreements contained herein that by their terms expressly apply or are to be performed in whole or in part after the Effective Time and (b) this Article 10”</blockquote>
+        <p class="source">contract_55.txt · Section 10.3</p>
+      </li>
+      <li id="finding-21eb719e85e24478a661279a25c3482a-E2" class="relied">
+        <p class="statement"><span class="eid">E2</span>Payment of the Termination Fee is the sole and exclusive remedy of Parent Related Parties against Company Related Parties where the Termination Fee is payable, and specific performance and the Termination Fee cannot both be obtained. <span class="tag">Relied on</span></p>
+        <blockquote>“Parent’s right to receive payment from the Company of the Termination Fee pursuant to Section 9.3(b) shall be the sole and exclusive remedy of the Parent Related Parties against the Company and any of its former, current or future officers, directors, partners, stockholders, optionholders, managers, members, Affiliates or Representatives”</blockquote>
+        <p class="source">contract_55.txt · Section 9.3(c)</p>
+      </li>
+      <li id="finding-21eb719e85e24478a661279a25c3482a-E3" class="relied">
+        <p class="statement"><span class="eid">E3</span>Receipt of the Termination Fee ($76,000,000) is deemed liquidated damages, and no Parent Related Party may bring claims against the Company Related Parties arising out of the Agreement or Transactions. <span class="tag">Relied on</span></p>
+        <blockquote>“the receipt of the Termination Fee shall be deemed to be liquidated damages for any and all losses or damages suffered or incurred by Parent, Purchaser”</blockquote>
+        <p class="source">contract_55.txt · Section 9.3(b)</p>
+      </li>
+      <li id="finding-21eb719e85e24478a661279a25c3482a-E4" class="relied">
+        <p class="statement"><span class="eid">E4</span>Parent and Purchaser rely solely on the Article 4 representations and warranties; all other representations are disclaimed. <span class="tag">Relied on</span></p>
+        <blockquote>“Such representations and warranties by the Company constitute the sole and exclusive representations and warranties of the Company in connection with the Transactions, and each of Parent and Purchaser understands, acknowledges and agrees that all other representations and warranties of any kind or nature whether express, implied or statutory are specifically disclaimed by the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 5.10(a)</p>
+      </li>
+      <li id="finding-21eb719e85e24478a661279a25c3482a-E5" class="relied">
+        <p class="statement"><span class="eid">E5</span>On termination, the Agreement is of no further force and no liability remains, except surviving Sections (2.1(d), 2.2(b), 9.2, 9.3, Article 10), the Non-Disclosure Agreement, and liability for Willful Breach. <span class="tag">Relied on</span></p>
+        <blockquote>“this Agreement shall be of no further force or effect and there shall be no liability on the part of Parent, Purchaser or the Company or their respective directors, officers and Affiliates following any such termination”</blockquote>
+        <p class="source">contract_55.txt · Section 9.2</p>
+      </li>
+      <li id="finding-21eb719e85e24478a661279a25c3482a-E6" class="relied">
+        <p class="statement"><span class="eid">E6</span>Termination does not relieve any Party from claims, liability or damages for Willful Breach prior to termination. <span class="tag">Relied on</span></p>
+        <blockquote>“the termination of this Agreement shall not relieve any Party from any claim, liability or damages to the other in respect of any Willful Breach of this Agreement prior to such termination”</blockquote>
+        <p class="source">contract_55.txt · Section 9.2</p>
+      </li>
+    </ol>
+  </article>
+  <article id="finding-32abcdffe2124051bb80c461bcba6b09" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F3</span>Representations &amp; Warranties</h3>
+      <div class="badges">
+        <span class="chip chip-amber">Amber</span>
+<span class="badge caution">Outside quality gate</span>      </div>
+    </header>
+    <h4>Assessment</h4>
+    <p>The Knowledge definition (E1) is broadly market for a US deal: actual knowledge of executive officers with a duty of reasonable inquiry of direct reports, which is buyer-favorable relative to definitions limited to named individuals without inquiry. However, two seller-favorable qualifications reduce the value of key reps: (1) E2 expressly excludes any obligation to obtain freedom-to-operate opinions or registered IP clearance searches from the IP Knowledge definition, weakening the effective scope of IP-related knowledge-qualified reps; and (2) E3 knowledge-qualifies the data security rep (no material breaches since 2019), a sensitive area where a knowledge qualifier materially limits recovery for breaches unknown to executives. E4&#39;s knowledge qualifier on threatened Parent litigation is conventional and low risk. Guidance confirms knowledge qualifiers are heavily negotiated deal points in US private deals (ABA Deal Point Studies; &#39;Whose Knowledge?/What Is Knowledge?&#39;), and that buyers should resist seller attempts to narrow knowledge or use diligence findings to limit warranty claims (anti-sandbagging risk).</p>
+    <div class="callout action"><strong>Recommended action:</strong> Negotiate to remove or narrow the E2 carve-out so the IP Knowledge definition does not excuse FTO/clearance searches, and seek to remove the knowledge qualifier from the data security representation (E3) or convert it to a flat rep given the materiality of cybersecurity risk. Confirm the agreement contains a pro-sandbagging provision and that buyer diligence findings are not deemed &#39;Knowledge&#39; of the buyer; avoid sharing diligence findings with the seller. If the seller resists, seek specific indemnity or escrow coverage for IP and cybersecurity exposure.</div>
+    <h4>Key terms</h4>
+    <ol class="facts">
+      <li id="finding-32abcdffe2124051bb80c461bcba6b09-E1" class="relied">
+        <p class="statement"><span class="eid">E1</span>Knowledge is defined as actual knowledge of executive officers after reasonable inquiry of their direct reports <span class="tag">Relied on</span></p>
+        <blockquote>“Knowledge” with respect to an Entity means with respect to any matter in question the actual knowledge of such Entity’s executive officers after reasonable inquiry of their direct reports”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1 Definitions</p>
+      </li>
+      <li id="finding-32abcdffe2124051bb80c461bcba6b09-E2" class="relied">
+        <p class="statement"><span class="eid">E2</span>Knowledge definition excludes freedom-to-operate opinions and IP clearance searches <span class="tag">Relied on</span></p>
+        <blockquote>“With respect to Intellectual Property Rights, Knowledge does not require that any of such Entity’s executive officers conduct or have conducted or obtain or have obtained any freedom-to-operate opinions or similar opinions of counsel or any Registered IP clearance searches”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1 Definitions</p>
+      </li>
+      <li id="finding-32abcdffe2124051bb80c461bcba6b09-E3" class="relied">
+        <p class="statement"><span class="eid">E3</span>Data security representation is qualified by the Company&#39;s Knowledge <span class="tag">Relied on</span></p>
+        <blockquote>“To the Company’s Knowledge, since January 1, 2019, there have been no material unauthorized intrusions or other material security breaches”</blockquote>
+        <p class="source">contract_55.txt · Section 4.14</p>
+      </li>
+      <li id="finding-32abcdffe2124051bb80c461bcba6b09-E4" class="relied">
+        <p class="statement"><span class="eid">E4</span>Parent litigation representation uses a Knowledge qualifier for threatened proceedings <span class="tag">Relied on</span></p>
+        <blockquote>“there is no Legal Proceeding pending (or, to the Knowledge of Parent, threatened) against Parent or Purchaser”</blockquote>
+        <p class="source">contract_55.txt · Section 5.6</p>
+      </li>
+    </ol>
+    <h4>Deal points</h4>
+    <table class="grid points">
+      <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Constructive Knowledge</td><td>Based on investigation or inquiry</td></tr>
+        <tr><td>Knowledge Definition limited to one or more identified persons-Answer (Y/</td><td>Yes</td></tr>
+        <tr><td>Knowledge Definition</td><td>Actual knowledge</td></tr>
+      </tbody>
+    </table>
+  </article>
+  <article id="finding-d4f4a29b7f6540fa9766890df70b2313" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F4</span>Conditions Precedent</h3>
+      <div class="badges">
+        <span class="chip chip-green">Green</span>
+      </div>
+    </header>
+    <h4>Assessment</h4>
+    <p>The agreement contains a full set of market-standard closing conditions for a US tender offer: a layered bring-down (fundamental R&amp;Ws accurate in all material respects disregarding materiality qualifiers (E1); capitalization R&amp;Ws accurate except de minimis inaccuracies (E6); general R&amp;Ws accurate in all respects subject to an MAE back-door (E2)), a covenant compliance condition at &#39;in all material respects&#39; (E3), a no-MAE condition (E4), HSR expiration/termination (E5), a no-legal-restraints condition (E8), and an outside date of December 4, 2021 (E7). Litigation is addressed as a knowledge-qualified representation (E9) rather than a closing condition, which is consistent with market practice. The double-materiality avoidance in the bring-downs and the MAE back-door for general R&amp;Ws align with the US guidance on standard conditions (§§ 2:12.3–2:12.5). No gaps requiring pre-signing resolution were identified.</p>
+    <div class="callout action"><strong>Recommended action:</strong> No negotiation required on the condition set. As routine diligence, confirm the End Date provides sufficient runway for HSR clearance and any other regulatory steps, and verify the MAE definition&#39;s carve-outs (e.g., market/industry effects) to preserve the practical value of the no-MAE condition.</div>
+    <h4>Key terms</h4>
+    <ol class="facts">
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E1" class="relied">
+        <p class="statement"><span class="eid">E1</span>Fundamental target R&amp;Ws (Organization, Subsidiaries, Authority, Capitalization (other), Merger Approval, Brokers) must be accurate in all material respects at the Offer Acceptance Time, disregarding materiality qualifiers <span class="tag">Relied on</span></p>
+        <blockquote>“the representations and warranties of the Company set forth in Section 4.1 (Due Organization; Subsidiaries; Etc.) Section 4.3 (Authority; Binding Nature of Agreement), Section 4.4(b) and (c) (Capitalization, Etc.) (other than the first sentence of Section 4.4(c)), Section 4.24 (Merger Approval) and Section 4.26 (Brokers and Other Advisors) of the Agreement shall have been accurate (disregarding for this purpose all “Material Adverse Effect” and “materiality” qualifications contained in such representations and warranties) in all material respects at and as of the Offer Acceptance Time”</blockquote>
+        <p class="source">contract_55.txt · Annex I(b)(ii)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E2" class="relied">
+        <p class="statement"><span class="eid">E2</span>General target R&amp;Ws must be accurate in all respects at the Offer Acceptance Time, disregarding materiality qualifiers, except failures without a Material Adverse Effect <span class="tag">Relied on</span></p>
+        <blockquote>“all of the other representations and warranties of the Company set forth in the Agreement (other than those referred to in clauses (b)(i), (b)(ii) or (b)(iii) above) shall have been accurate (disregarding for this purpose all “Material Adverse Effect” and “materiality” qualifications contained in such representations and warranties) in all respects at and as of the Offer Acceptance Time as if made on and as of such time”</blockquote>
+        <p class="source">contract_55.txt · Annex I(b)(iv)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E3" class="relied">
+        <p class="statement"><span class="eid">E3</span>Target covenant closing condition requires compliance with all covenants in all material respects <span class="tag">Relied on</span></p>
+        <blockquote>“the Company shall have complied with or performed in all material respects all of the Company’s covenants and agreements it is required to comply with or perform at or prior to the Offer Acceptance Time”</blockquote>
+        <p class="source">contract_55.txt · Annex I(c)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E4" class="relied">
+        <p class="statement"><span class="eid">E4</span>No-MAE closing condition: no Material Adverse Effect since the Agreement Date continuing at the Offer Acceptance Time <span class="tag">Relied on</span></p>
+        <blockquote>“since the Agreement Date, there shall not have been any Material Adverse Effect that shall be continuing as of the Offer Acceptance Time”</blockquote>
+        <p class="source">contract_55.txt · Annex I(d)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E5" class="relied">
+        <p class="statement"><span class="eid">E5</span>HSR Act waiting period expiration/termination is a closing condition <span class="tag">Relied on</span></p>
+        <blockquote>“the waiting period (or any extension thereof) applicable to the Offer under the HSR Act shall have expired or been terminated”</blockquote>
+        <p class="source">contract_55.txt · Annex I(e)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E6" class="relied">
+        <p class="statement"><span class="eid">E6</span>Capitalization R&amp;Ws (Section 4.4(a) and first sentence of 4.4(c)) must be accurate in all respects except de minimis inaccuracies at the Offer Acceptance Time <span class="tag">Relied on</span></p>
+        <blockquote>“the representations and warranties of the Company set forth in Section 4.4(a) and the first sentence of Section 4.4(c) (Capitalization, Etc.) of the Agreement shall have been accurate in all respects except for any de minimis inaccuracies at and as of the Offer Acceptance Time”</blockquote>
+        <p class="source">contract_55.txt · Annex I(b)(i)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E7" class="relied">
+        <p class="statement"><span class="eid">E7</span>Outside date (End Date) is December 4, 2021 <span class="tag">Relied on</span></p>
+        <blockquote>“if the Offer Acceptance Time shall not have occurred on or before midnight, Eastern Time, on December 4, 2021 (the “End Date”)”</blockquote>
+        <p class="source">contract_55.txt · Section 9.1(b)(i)</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E8" class="relied">
+        <p class="statement"><span class="eid">E8</span>Merger closing condition is limited to no legal restraints (orders/laws); no litigation-based closing condition appears <span class="tag">Relied on</span></p>
+        <blockquote>“There shall not have been issued by any court of competent jurisdiction and remain in effect any temporary, preliminary or permanent Order preventing the consummation of the Merger, nor shall any Law (other than any Antitrust Law) have or Order promulgated, entered, enforced, enacted, issued or deemed applicable to the Merger by any Governmental Body which directly or indirectly prohibits, or makes illegal the consummation of the Merger”</blockquote>
+        <p class="source">contract_55.txt · Section 8.1</p>
+      </li>
+      <li id="finding-d4f4a29b7f6540fa9766890df70b2313-E9" class="relied">
+        <p class="statement"><span class="eid">E9</span>Litigation is addressed only as a representation (pending or threatened, knowledge-qualified), not as a closing condition <span class="tag">Relied on</span></p>
+        <blockquote>“As of the Agreement Date, there is no Legal Proceeding pending (or, to the Knowledge of the Company, threatened) against the Company that would, individually or in the aggregate, reasonably be expected to have a Material Adverse Effect or prevent, materially delay or materially impair the ability of the Company to consummate the Transactions”</blockquote>
+        <p class="source">contract_55.txt · Section 4.11</p>
+      </li>
+    </ol>
+    <h4>Deal points</h4>
+    <table class="grid points">
+      <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Absence of Litigation Closing Condition: Governmental v. Non-Governmental</td><td>Not addressed</td></tr>
+        <tr><td>Absence of Litigation Closing Condition: Pending v. Threatened v. Threatened in Writing</td><td>Not addressed</td></tr>
+        <tr><td>Accuracy of Fundamental Target R&amp;Ws</td><td>Approval; Authority; Brokers&#39; Fee; Capitalization-Other; Organization; Subsidiaries</td></tr>
+        <tr><td>Accuracy of Fundamental Target R&amp;Ws: Bringdown Standard</td><td>Accurate in all material respects</td></tr>
+        <tr><td>Accuracy of Target &#34;General&#34; R&amp;W: Bringdown Standard Answer</td><td>Each R&amp;W accurate at MAE standard</td></tr>
+        <tr><td>Accuracy of Target &#34;General&#34; R&amp;W: Bringdown Timing Answer</td><td>At Closing Only</td></tr>
+        <tr><td>Accuracy of Target Capitalization R&amp;W (outstanding shares): Bringdown Standard Answer</td><td>Accurate in all respects with de minimis exception</td></tr>
+        <tr><td>Compliance with Target Covenant Closing Condition</td><td>Hybrid/Other Standard</td></tr>
+        <tr><td>Materiality/MAE Scrape applies to</td><td>General R&amp;Ws; fundamental/Special R&amp;Ws</td></tr>
+      </tbody>
+    </table>
+  </article>
+  <article id="finding-2ccccdad9e82410d9c1997395b219d46" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F5</span>Interim Covenants</h3>
+      <div class="badges">
+        <span class="chip chip-green">Green</span>
+      </div>
+    </header>
+    <h4>Assessment</h4>
+    <p>The agreement contains a full set of interim operating covenants on market-standard terms. The ordinary course covenant (E1, E6) uses a commercially reasonable efforts standard with Parent consent that may not be unreasonably withheld, conditioned or delayed, and the negative covenants (E2) similarly require consent that cannot be unreasonably withheld, with a carve-out for actions required by COVID-19 Measures (E3). Section 6.2(c) (E8) expressly preserves the target&#39;s operational independence pre-closing, which protects the buyer&#39;s investment in an operating business rather than creating risk. The efforts standard for approvals is also market: commercially reasonable efforts generally (E4) escalating to reasonable best efforts for regulatory filings and investigations during the Pre-Closing Period (E5), which is the customary US formulation. No red-flag gaps (e.g., unilateral consent rights, &#39;consistent with past practice&#39; operating covenant, or hell-or-high-water efforts) were identified. The guidance is US M&amp;A treatise material confirming these are standard covenant structures; it does not suggest any heightened risk here.</p>
+    <div class="callout action"><strong>Recommended action:</strong> No pre-signing action required. As routine diligence, confirm the defined terms &#39;COVID-19 Measures&#39; and &#39;Pre-Closing Period&#39; are not broader than expected, and verify there is no standalone &#39;consistent with past practice&#39; operating covenant elsewhere in Section 6.2 that could constrain the target beyond the commercially reasonable efforts standard.</div>
+    <h4>Key terms</h4>
+    <ol class="facts">
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E1" class="relied">
+        <p class="statement"><span class="eid">E1</span>Ordinary course covenant requires Parent consent that may not be unreasonably withheld, conditioned or delayed <span class="tag">Relied on</span></p>
+        <blockquote>“(C) with the written consent of Parent (which consent shall not be unreasonably withheld, conditioned or delayed)”</blockquote>
+        <p class="source">contract_55.txt · Section 6.2(a)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E2" class="relied">
+        <p class="statement"><span class="eid">E2</span>Negative covenants allow deviations with Parent written consent not to be unreasonably withheld, conditioned or delayed <span class="tag">Relied on</span></p>
+        <blockquote>“(iii) with the written consent of Parent (which consent shall not be unreasonably withheld, conditioned or delayed)”</blockquote>
+        <p class="source">contract_55.txt · Section 6.2(b)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E3" class="relied">
+        <p class="statement"><span class="eid">E3</span>Negative interim covenants carve out actions required pursuant to COVID-19 Measures <span class="tag">Relied on</span></p>
+        <blockquote>“(ii) any action required to be taken, or omitted to be taken, pursuant to COVID-19 Measures”</blockquote>
+        <p class="source">contract_55.txt · Section 6.2(b)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E4" class="relied">
+        <p class="statement"><span class="eid">E4</span>General antitrust efforts standard is commercially reasonable efforts <span class="tag">Relied on</span></p>
+        <blockquote>“each of the Parties shall use their respective commercially reasonable efforts to take, or cause to be taken, all actions, to file, or cause to be filed, all documents”</blockquote>
+        <p class="source">contract_55.txt · Section 7.2(a)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E5" class="relied">
+        <p class="statement"><span class="eid">E5</span>During the Pre-Closing Period the parties use reasonable best efforts in connection with regulatory filings and investigations <span class="tag">Relied on</span></p>
+        <blockquote>“each of the Company and Parent (on its and Purchaser’s behalf) shall use its reasonable best efforts to (i) cooperate in all respects and consult with each other in connection with any filing or submission in connection with any investigation or other inquiry”</blockquote>
+        <p class="source">contract_55.txt · Section 7.2(d)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E6" class="relied">
+        <p class="statement"><span class="eid">E6</span>Ordinary course covenant uses commercially reasonable efforts standard <span class="tag">Relied on</span></p>
+        <blockquote>“the Company shall use its commercially reasonable efforts to (i) conduct in all material respects its business and operations in the ordinary course”</blockquote>
+        <p class="source">contract_55.txt · Section 6.2(a)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E7" class="">
+        <p class="statement"><span class="eid">E7</span>Consistent with past practice appears in the interim-period representation, not the operation covenant</p>
+        <blockquote>“the Company has operated in all material respects in the ordinary course of business consistent with past practice”</blockquote>
+        <p class="source">contract_55.txt · Section 4.7(b)</p>
+      </li>
+      <li id="finding-2ccccdad9e82410d9c1997395b219d46-E8" class="relied">
+        <p class="statement"><span class="eid">E8</span>Nothing gives Parent the right to control or direct the Company&#39;s operations pre-closing <span class="tag">Relied on</span></p>
+        <blockquote>“nothing contained herein shall give to Parent or Purchaser, directly or indirectly, rights to control or direct the operations of the Company prior to the Effective Time”</blockquote>
+        <p class="source">contract_55.txt · Section 6.2(c)</p>
+      </li>
+    </ol>
+    <h4>Deal points</h4>
+    <table class="grid points">
+      <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Application of Buyer consent requirement (negative interim covenant)</td><td>Applies only to specified negative covenants</td></tr>
+        <tr><td>Buyer consent requirement (negative interim covenant)</td><td>Consent may not be unreasonably withheld, conditioned or delayed</td></tr>
+        <tr><td>Buyer consent requirement (ordinary course)</td><td>Consent may not be unreasonably withheld, conditioned or delayed</td></tr>
+        <tr><td>General Antitrust Efforts Standard</td><td>Reasonable best efforts</td></tr>
+        <tr><td>Includes &#34;consistent with past practice&#34;</td><td>No</td></tr>
+        <tr><td>Negative Interim Covenant includes carveout for pandemic responses</td><td>Yes</td></tr>
+        <tr><td>Ordinary Course Covenant includes carve-out for Pandemic responses</td><td>Yes</td></tr>
+        <tr><td>Ordinary course efforts standard</td><td>Commercially reasonable efforts</td></tr>
+      </tbody>
+    </table>
+  </article>
+  <article id="finding-8369c299066849c0937686d9824160f7" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F6</span>Deal Protection</h3>
+      <div class="badges">
+        <span class="chip chip-green">Green</span>
+      </div>
+    </header>
+    <h4>Assessment</h4>
+    <p>The agreement contains a full, market-standard set of deal protections for a US public-company acquisition: a customary no-shop with officer/director breach attribution (E16, E17), a window-shop carve-out for unsolicited Superior Offers (E18), fiduciary outs for both Superior Offers and intervening Changes in Circumstance (E2, E4), matching/notice rights with 4- and 5-business-day notice periods (E3, E5), a Superior Offer termination right conditioned on payment of a $76,000,000 Termination Fee (E6, E9), a 12-month tail (E7), a sole-remedy fee provision (E8), and mutual specific performance with an either/or election against the fee (E10, E19). The Superior Offer standard is financial with qualitative factors (E11), and the Acquisition Proposal thresholds (20% of assets/revenues/earnings or shares/voting power) are conventional (E12, E13). The Willful Breach definition (E14) and Change in Circumstance definition (E15) are standard. No reverse termination fee is indicated, but none appears required on these facts. Overall the package reflects market terms and does not create elevated buyer risk.</p>
+    <div class="callout action"><strong>Recommended action:</strong> No negotiation required. As routine diligence, confirm the Termination Fee as a percentage of equity/enterprise value is within market range and verify there is no go-shop or naked-no-vote fee waiver issue; otherwise accept the deal protection package as drafted.</div>
+    <h4>Key terms</h4>
+    <ol class="facts">
+      <li id="finding-8369c299066849c0937686d9824160f7-E1" class="relied">
+        <p class="statement"><span class="eid">E1</span>Company Adverse Change Recommendation includes withdrawing or adversely modifying the Company Board Recommendation or recommending an Acquisition Proposal <span class="tag">Relied on</span></p>
+        <blockquote>“withdraw (or modify, amend or qualify in a manner adverse to Parent or Purchaser), or publicly propose to withdraw (or modify, amend or qualify in a manner adverse to Parent or Purchaser), the Company Board Recommendation”</blockquote>
+        <p class="source">contract_55.txt · Section 7.1(a)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E2" class="relied">
+        <p class="statement"><span class="eid">E2</span>For a Superior Offer, the Company Board may make an Adverse Change Recommendation or terminate if failure to do so would reasonably be expected to breach fiduciary duties <span class="tag">Relied on</span></p>
+        <blockquote>“the Company Board determines in good faith, after consultation with the Company’s outside legal counsel, that the failure to do so would reasonably be expected to constitute a breach of the fiduciary duties of the Company Board under applicable Law”</blockquote>
+        <p class="source">contract_55.txt · Section 7.1(b)(i)(A)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E3" class="relied">
+        <p class="statement"><span class="eid">E3</span>Determination Notice must be given at least 4 Business Days before a Company Adverse Change Recommendation or termination for a Superior Offer <span class="tag">Relied on</span></p>
+        <blockquote>“the Company shall have given Parent prior written notice of its intention to make a Company Adverse Change Recommendation or terminate this Agreement pursuant to Section 9.1(d)(i) at least four (4) Business Days prior”</blockquote>
+        <p class="source">contract_55.txt · Section 7.1(b)(i)(B)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E4" class="relied">
+        <p class="statement"><span class="eid">E4</span>The Board may make a Company Adverse Change Recommendation in response to a Change in Circumstance <span class="tag">Relied on</span></p>
+        <blockquote>“other than in connection with an Acquisition Proposal, the Company Board may make a Company Adverse Change Recommendation in response to a Change in Circumstance”</blockquote>
+        <p class="source">contract_55.txt · Section 7.1(b)(ii)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E5" class="relied">
+        <p class="statement"><span class="eid">E5</span>For a Change in Circumstance, the Determination Notice must be given at least 5 Business Days prior <span class="tag">Relied on</span></p>
+        <blockquote>“the Company shall have given Parent a Determination Notice at least five (5) Business Days prior to making any such Company Adverse Change Recommendation”</blockquote>
+        <p class="source">contract_55.txt · Section 7.1(b)(ii)(B)-(C)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E6" class="relied">
+        <p class="statement"><span class="eid">E6</span>The Company may terminate to enter into a Specified Agreement for a Superior Offer upon paying the Termination Fee <span class="tag">Relied on</span></p>
+        <blockquote>“the Company Board has determined that an Acquisition Proposal constitutes a Superior Offer, (B) the Company has complied with its obligations set forth in Section 7.1(b)(i), (C) the Company, substantially concurrently with such termination, pays to Parent the Termination Fee”</blockquote>
+        <p class="source">contract_55.txt · Section 9.1(d)(i)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E7" class="relied">
+        <p class="statement"><span class="eid">E7</span>Tail period: Termination Fee payable if within 12 months of termination the Company signs or consummates an Acquisition Proposal <span class="tag">Relied on</span></p>
+        <blockquote>“within twelve (12) months of such termination, the Company enters into a Specified Agreement with respect to an Acquisition Proposal or the Company shall have consummated an Acquisition Proposal”</blockquote>
+        <p class="source">contract_55.txt · Section 9.3(b)(iii)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E8" class="relied">
+        <p class="statement"><span class="eid">E8</span>The Termination Fee is the sole and exclusive remedy where it becomes due and payable <span class="tag">Relied on</span></p>
+        <blockquote>“Parent’s right to receive payment from the Company of the Termination Fee pursuant to Section 9.3(b) shall be the sole and exclusive remedy of the Parent Related Parties against the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 9.3(c)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E9" class="relied">
+        <p class="statement"><span class="eid">E9</span>Termination Fee is $76,000,000 <span class="tag">Relied on</span></p>
+        <blockquote>“Termination Fee” means a cash amount equal to $76,000,000”</blockquote>
+        <p class="source">contract_55.txt · Section 9.3(b)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E10" class="relied">
+        <p class="statement"><span class="eid">E10</span>Parent may seek specific performance or the Termination Fee but not both <span class="tag">Relied on</span></p>
+        <blockquote>“Parent or Purchaser may seek specific performance to cause the Company to consummate the Transactions in accordance with Section 10.5(b) or the payment of the Termination Fee pursuant to Section 9.3(b), but in no event shall Parent or Purchaser be entitled to both”</blockquote>
+        <p class="source">contract_55.txt · Section 9.3(c)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E11" class="relied">
+        <p class="statement"><span class="eid">E11</span>Superior Offer is determined from a financial point of view taking into account legal, regulatory, timing, financing and other aspects <span class="tag">Relied on</span></p>
+        <blockquote>“would, if consummated, be more favorable, from a financial point of view, to the stockholders of the Company (in their capacity as such) than the Transactions (taking into account any legal, regulatory, timing, financing and other aspects of such Acquisition Proposal”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E12" class="relied">
+        <p class="statement"><span class="eid">E12</span>Acquisition Proposal includes acquisitions of assets equal to 20% or more of consolidated assets, revenues or earnings <span class="tag">Relied on</span></p>
+        <blockquote>“any (a) acquisition or license of assets of the Company equal to 20% or more of the Company’s consolidated assets or to which 20% or more of the Company’s revenues or earnings on a consolidated basis are attributable”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E13" class="relied">
+        <p class="statement"><span class="eid">E13</span>Acquisition Proposal includes issuance or acquisition of 20% or more of outstanding Shares or voting power <span class="tag">Relied on</span></p>
+        <blockquote>“the issuance or acquisition of 20% or more of the outstanding Shares or total voting power of the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E14" class="relied">
+        <p class="statement"><span class="eid">E14</span>Willful Breach is a deliberate act or failure to act that is in itself a material breach <span class="tag">Relied on</span></p>
+        <blockquote>“Willful Breach” means a deliberate act or a deliberate failure to act (including a failure to cure) by the Company, Parent or Purchaser, as the case may be, which act or failure to act constitutes in and of itself a material breach”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E15" class="relied">
+        <p class="statement"><span class="eid">E15</span>Change in Circumstance is a material event occurring after the Agreement Date not known or reasonably foreseeable to the Company Board at signing <span class="tag">Relied on</span></p>
+        <blockquote>“any material event or development or material change in circumstances with respect to the Company occurring or arising after the Agreement Date that was (a) not known or reasonably foreseeable to the Company Board as of the Agreement Date”</blockquote>
+        <p class="source">contract_55.txt · Section 1.1</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E16" class="relied">
+        <p class="statement"><span class="eid">E16</span>No-shop: the Company shall not solicit or facilitate Acquisition Proposals during the Pre-Closing Period <span class="tag">Relied on</span></p>
+        <blockquote>“the Company shall not, and shall not authorize its Representatives to, and shall direct its Representatives not to, directly or indirectly, (i) solicit, initiate or knowingly facilitate or encourage (including by way of furnishing non-public information) the making of an Acquisition Proposal”</blockquote>
+        <p class="source">contract_55.txt · Section 6.3(a)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E17" class="relied">
+        <p class="statement"><span class="eid">E17</span>Violations of the no-shop by a director or officer are deemed breaches by the Company <span class="tag">Relied on</span></p>
+        <blockquote>“any violation of the restrictions set forth in this Section 6.3(a) by a director or officer of the Company shall be deemed to be a breach of this Section 6.3(a) by the Company”</blockquote>
+        <p class="source">contract_55.txt · Section 6.3(a)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E18" class="relied">
+        <p class="statement"><span class="eid">E18</span>Company may provide information and negotiate regarding an unsolicited Acquisition Proposal that constitutes or could reasonably be expected to lead to a Superior Offer <span class="tag">Relied on</span></p>
+        <blockquote>“which Acquisition Proposal was made on or after the Agreement Date and did not result from any material breach of this Section 6.3, and the Company Board determines in good faith, after consultation with its financial advisors and outside legal counsel, that such Acquisition Proposal constitutes or could reasonably be expected to lead to a Superior Offer”</blockquote>
+        <p class="source">contract_55.txt · Section 6.3(b)</p>
+      </li>
+      <li id="finding-8369c299066849c0937686d9824160f7-E19" class="relied">
+        <p class="statement"><span class="eid">E19</span>The Parties are entitled to specific performance to enforce the Agreement <span class="tag">Relied on</span></p>
+        <blockquote>“the Parties shall be entitled to an injunction or injunctions, specific performance, or other equitable relief, to prevent breaches of this Agreement and to enforce specifically the terms and provisions hereof”</blockquote>
+        <p class="source">contract_55.txt · Section 10.5(b)</p>
+      </li>
+    </ol>
+    <h4>Deal points</h4>
+    <table class="grid points">
+      <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>&#34;Financial point of view&#34; is the sole consideration</td><td>No</td></tr>
+        <tr><td>Acquisition Proposal Timing</td><td>Same Acquisition Proposal - Must sign during Tail Period (no closing requirement)</td></tr>
+        <tr><td>Acquisition Proposal required to be publicly disclosed</td><td>“Publicly disclosed” requirement applies to Acquisition Proposal + Outside Date Trigger</td></tr>
+        <tr><td>Acquisition Proposal required to be publicly disclosed</td><td>Yes</td></tr>
+        <tr><td>Acquisition Proposal required to be still pending</td><td>Yes</td></tr>
+        <tr><td>Additional matching rights period for modifications (COR)</td><td>2 business days or less</td></tr>
+        <tr><td>Additional matching rights period for modifications (FTR)</td><td>2 business days or less</td></tr>
+        <tr><td>Breach of Meeting Covenant required to be willful, material and/or intentional</td><td>Not addressed</td></tr>
+        <tr><td>Breach of No Shop required to be willful, material and/or intentional</td><td>Not addressed</td></tr>
+        <tr><td>COR permitted in response to Intervening Event</td><td>Yes</td></tr>
+        <tr><td>COR permitted with board fiduciary determination only</td><td>No</td></tr>
+        <tr><td>COR standard (board determination only)-answer</td><td>&#34;Reasonably likely/expected breach&#34; of fiduciary duties</td></tr>
+        <tr><td>COR standard (intervening event)</td><td>&#34;Reasonably likely/expected breach&#34; of fiduciary duties</td></tr>
+        <tr><td>COR standard (superior offer)</td><td>&#34;Reasonably likely/expected breach&#34; of fiduciary duties</td></tr>
+        <tr><td>Definition contains a materiality standard (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Definition contains knowledge requirement - answer</td><td>Not known and not reasonably foreseeable at signing</td></tr>
+        <tr><td>Definition includes asset deals</td><td>Less than 50%</td></tr>
+        <tr><td>Definition includes stock deals</td><td>Less than 50%</td></tr>
+        <tr><td>FTR Triggers</td><td>Superior Offer, Intervening Event</td></tr>
+        <tr><td>Fiduciary exception:  Board determination standard</td><td>&#34;Reasonably likely/expected breach&#34; of fiduciary duties</td></tr>
+        <tr><td>Fiduciary exception: Board determination trigger (no shop)</td><td>Acquisition Proposal only</td></tr>
+        <tr><td>Initial matching rights period (COR)</td><td>4 business days</td></tr>
+        <tr><td>Initial matching rights period (FTR)</td><td>4 business days</td></tr>
+        <tr><td>Intervening Event - Required to Occur After Signing - answer</td><td>Must occur or arise after signing</td></tr>
+        <tr><td>Knowledge persons include Target management (intervening event)</td><td>No</td></tr>
+        <tr><td>Liability for breaches of no-shop by Target Representatives (Y/N)</td><td>Yes</td></tr>
+        <tr><td>Liability standard for no-shop breach by Target Non-D&amp;O Representatives</td><td>Not addressed</td></tr>
+        <tr><td>Limitations on FTR Exercise</td><td>Material breach of no-shop resulting in a Superior Offer</td></tr>
+        <tr><td>Number of additional matching rights periods for modifications (COR)</td><td>Continuous matching right</td></tr>
+        <tr><td>Number of additional matching rights periods for modifications (FTR)</td><td>Continuous matching right</td></tr>
+        <tr><td>Specific Performance</td><td>&#34;entitled to&#34; specific performance</td></tr>
+        <tr><td>Tail Period Length</td><td>within 12 months</td></tr>
+      </tbody>
+    </table>
+  </article>
+</section>
+
+<section id="missing-documents" class="section">
+  <h2><span class="num">5</span>Missing Documents Schedule</h2>
+  <h3>Deal documents and prior diligence</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Company Disclosure Schedule<span class="sub">Referenced in contract_55.txt</span></td>
+        <td><span class="badge status-omitted_from_public_filing">Omitted from public filing</span></td>
+        <td>Referenced for 7 sections but not part of the filed agreement; public filings routinely omit schedules (Reg S-K Item 601(a)(5)). Sections: 4.4(d), 4.5, 4.8(a), 4.8(d), 4.9(a), 4.18(e), 6.2.</td>
+      </tr>
+      <tr>
+        <td class="strong">Signed term sheet or letter of intent (exclusivity and due diligence timetable)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Confidentiality agreement (NDA) and individual undertakings</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Information memorandum and management presentation</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Previous due diligence and vendor due diligence reports</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Corporate and secretarial</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Certificate of incorporation, memorandum and articles of association (or charter and bylaws)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Group and shareholding structure chart, list of subsidiaries and chain to the ultimate beneficial owner</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Statutory registers (members, directors, charges) and stock ledger</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Minutes of board, committee and shareholder meetings, and written resolutions</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Capitalization table including ESOPs, warrants and convertible instruments</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Share capital history and title to shares (allotment and transfer records, share certificates or demat/benpos statement)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Existing shareholders&#39; agreements, side letters, subscription and joint venture agreements of the target</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">List of directors, officers and committees, and D&amp;O protection arrangements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Related party transactions, intra-group and shared-services arrangements, and insider interests</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Financing arrangements</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Loan and facility agreements, debt securities and lines of credit</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Security documents (deeds of hypothecation, mortgage deeds) and details of charges created and satisfied</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Guarantees given or received and letters of comfort</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">List of bank accounts and bank statements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Material contracts</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Schedule of material contracts above the agreed materiality threshold</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Top customer contracts with revenue by customer</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Key supplier, purchase and outsourcing contracts</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Distribution, dealer, agency and franchise agreements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Umbrella or master agreements with template purchase orders and statements of work</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Non-compete, exclusivity, most-favoured-nation and other restrictive agreements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Equipment and hire-purchase leases</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Powers of attorney granted by the target</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Regulatory, licences and permits</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Licences, permits, registrations and consents held, by location, with validity</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Regulator inspection reports, notices, show-cause notices and correspondence</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Compliance policies and manuals</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Employment and benefits</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Headcount by type, location and grade, including contract labour</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Standard-form and key employee employment contracts (non-compete, non-solicit, severance terms)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Employee handbook and HR policies, including the POSH policy</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Actuarial valuations of gratuity, pension and other retirement benefits</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">ESOP and stock option plans, grants and exercise records</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Retirement and welfare benefit plans (401(k), pension, health), trustee reports, IRS determination letters and Form 5500</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Union and collective bargaining agreements, and trade union details</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Independent contractor and consultant agreements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Intellectual property</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Schedule of registered and applied-for IP (patents, trademarks, copyrights, designs, domain names)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Chain of IP assignment, including employee and consultant invention assignment agreements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">IP licences in and out, and royalty agreements</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Real estate</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Schedule of owned and leased premises</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Title documents for owned property, and title search or report</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Leases and subleases of premises</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Property valuations and appraisals</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Litigation and disputes</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Schedule of pending and threatened litigation, arbitration and regulatory proceedings (nature, quantum, stage)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Independent litigation search report on the target and its promoters (courts, tribunals, enforcement agencies)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Settlement agreements, judgments, orders and injunctions</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Lien, judgment and UCC searches</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Environment, health and safety</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Environmental impact assessments, past environmental reports and site assessments</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Data protection, cyber and IT</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Privacy notices, consent records and data retention and deletion policy</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Data processing agreements with processors and vendors</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Information security policies, vulnerability and penetration test results and security audit reports</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Insurance</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Current insurance policies (cover, insurer, expiry), including D&amp;O, key-person and product liability</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Claims history (approved and rejected) and loss runs</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Tax</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Income tax returns for the look-back period</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Assessment orders, appeals and pending tax proceedings (status, amount, likelihood of an adverse claim)</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">GST returns, customs and other indirect tax records, and disputed assessments</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Transfer pricing documentation and intra-group pricing policies</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Financial and accounting</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Audited financial statements for the look-back period</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Latest management accounts and MIS, and monthly or quarterly results since the last audit</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Auditors&#39; reports, management letters and internal audit reports</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Budgets, business plan and projections, with assumptions</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Ageing of receivables and schedules of debtors and creditors</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Fixed asset register and physical verification reports</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Accounting policies manual and chart of accounts</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Anti-corruption and government dealings</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Anti-bribery and anti-corruption policies and any third-party anti-corruption diligence</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>Business and commercial inputs</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="strong">Organisation chart and list of key management</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+      <tr>
+        <td class="strong">Market and industry studies</td>
+        <td><span class="badge status-missing">Missing</span></td>
+        <td>No document of this class has been provided.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="assumptions" class="section">
+  <h2><span class="num">6</span>Assumptions &amp; Limitations</h2>
+  <ol class="assumptions"><li>This report is an automated first-pass review prepared to support qualified counsel. It is not legal advice and does not replace a review of the full documents.</li><li>Findings cover only the documents listed under Scope &amp; Documents Reviewed, as uploaded. Anything outside them, including schedules that were not provided, is not reflected.</li><li>Every quote is verbatim and has been checked against the uploaded text at the stated location. Extracted statements that could not be verified were discarded rather than shown.</li><li>Ratings: Red must be resolved before signing or needs price or contract protection; Amber needs negotiation or further diligence; Green is market or needs no action.</li><li>Every Executive Summary sentence cites the finding it relies on, and every figure in it appears in that finding. Sentences that failed this check were removed.</li><li>Market guidance was limited to the deal&#39;s jurisdiction (US) and general commentary.</li><li>1 uploaded document outside the due diligence scope was excluded: post_closing_integration.txt.</li><li>2 extracted statements and 0 deal-point answers were discarded because they could not be verified against the documents.</li><li>1 finding was produced while the primary review model was unavailable and has not passed its quality gate; review with particular care.</li><li>Schedules omitted from the public filing were not available (Company Disclosure Schedule); representations qualified by them could not be checked against them.</li></ol>
+</section>
+</main>
+
+<footer class="foot">RiskNode · Phase 4 exit contract_55 · 14 November 2026 · Not legal advice</footer>
+</body>
+</html>

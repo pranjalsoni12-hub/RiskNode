@@ -1,0 +1,12 @@
+# Maps MAUD categories to RiskNode risk dimensions. Rows in unmapped categories are left out of
+# every split. MAUD has no indemnification questions, so no category maps to
+# indemnification_and_baskets; that dimension's accuracy gate stays advisory until an
+# attorney-reviewed seed set exists (architecture.md section 15).
+categories:
+  Material Adverse Effect: material_adverse_change
+  Conditions to Closing: conditions_precedent
+  Operating and Efforts Covenant: interim_covenants
+  Deal Protection and Related Provisions: deal_protection
+  Remedies: deal_protection
+  Knowledge: representations_and_warranties
+  General Information: null   # type of consideration; not a risk dimension

@@ -1,0 +1,604 @@
+/Users/pranjalsoni/Desktop/RIsk Node/RiskNode_Workspace/backend/retrieval/collections.py:69: UserWarning: Payload indexes have no effect in the local Qdrant, except text indexes with `scoring`, which enable text queries. Please use server Qdrant if you need payload indexes.
+  client.create_payload_index(
+2026/11/13 22:28:01 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:28:01 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9411764705882353.
+2026/11/13 22:28:01 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~61346 tokens) fits no available public-eligible provider: deploy: prompt (~61346 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_104 conditions_precedent: 9 answers, 8 facts, 0 dropped, 3 calls
+contract_104 deal_protection: 32 answers, 15 facts, 0 dropped, 1 calls
+2026/11/13 22:28:49 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:28:49 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9230769230769231.
+2026/11/13 22:28:49 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:28:59 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:28:59 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9333333333333333.
+2026/11/13 22:28:59 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63868 tokens) fits no available public-eligible provider: deploy: prompt (~63868 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~63902 tokens) fits no available public-eligible provider: deploy: prompt (~63902 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_104 interim_covenants: 8 answers, 6 facts, 1 dropped, 4 calls
+contract_104 material_adverse_change: 39 answers, 14 facts, 0 dropped, 1 calls
+contract_104 representations_and_warranties: 3 answers, 3 facts, 0 dropped, 1 calls
+contract_117 conditions_precedent: 9 answers, 7 facts, 0 dropped, 1 calls
+contract_117 deal_protection: 31 answers, 22 facts, 0 dropped, 2 calls
+contract_117 interim_covenants: 8 answers, 9 facts, 0 dropped, 1 calls
+2026/11/13 22:31:22 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:31:22 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9607843137254902.
+2026/11/13 22:31:22 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64649 tokens) fits no available public-eligible provider: deploy: prompt (~64649 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_117 material_adverse_change: 39 answers, 14 facts, 0 dropped, 3 calls
+contract_117 representations_and_warranties: 3 answers, 1 facts, 0 dropped, 1 calls
+2026/11/13 22:32:19 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:32:19 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9375.
+2026/11/13 22:32:19 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:32:38 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:32:38 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9411764705882353.
+2026/11/13 22:32:38 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63795 tokens) fits no available public-eligible provider: deploy: prompt (~63795 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~63815 tokens) fits no available public-eligible provider: deploy: prompt (~63815 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_118 conditions_precedent: 9 answers, 7 facts, 1 dropped, 4 calls
+contract_118 deal_protection: 32 answers, 12 facts, 0 dropped, 1 calls
+contract_118 interim_covenants: 8 answers, 5 facts, 0 dropped, 1 calls
+contract_118 material_adverse_change: 39 answers, 12 facts, 0 dropped, 1 calls
+contract_118 representations_and_warranties: 3 answers, 1 facts, 0 dropped, 1 calls
+contract_129 conditions_precedent: 9 answers, 8 facts, 0 dropped, 1 calls
+2026/11/13 22:35:18 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:35:18 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9534883720930233.
+2026/11/13 22:35:18 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64515 tokens) fits no available public-eligible provider: deploy: prompt (~64515 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_129 deal_protection: 32 answers, 13 facts, 0 dropped, 3 calls
+contract_129 interim_covenants: 8 answers, 8 facts, 0 dropped, 1 calls
+contract_129 material_adverse_change: 39 answers, 12 facts, 0 dropped, 2 calls
+contract_129 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+contract_131 conditions_precedent: 9 answers, 9 facts, 0 dropped, 1 calls
+2026/11/13 22:42:55 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:42:55 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9534883720930233.
+2026/11/13 22:42:55 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:43:19 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:43:19 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9772727272727273.
+2026/11/13 22:43:19 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64561 tokens) fits no available public-eligible provider: deploy: prompt (~64561 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64578 tokens) fits no available public-eligible provider: deploy: prompt (~64578 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_131 deal_protection: 31 answers, 12 facts, 0 dropped, 4 calls
+contract_131 interim_covenants: 8 answers, 9 facts, 0 dropped, 1 calls
+2026/11/13 22:45:07 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:45:07 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.98.
+2026/11/13 22:45:07 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:46:11 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:46:11 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9583333333333334.
+2026/11/13 22:46:11 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64816 tokens) fits no available public-eligible provider: deploy: prompt (~64816 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64781 tokens) fits no available public-eligible provider: deploy: prompt (~64781 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_131 material_adverse_change: 38 answers, 12 facts, 0 dropped, 4 calls
+contract_131 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+contract_140 conditions_precedent: 9 answers, 7 facts, 0 dropped, 1 calls
+contract_140 deal_protection: 32 answers, 13 facts, 0 dropped, 2 calls
+contract_140 interim_covenants: 8 answers, 7 facts, 0 dropped, 1 calls
+2026/11/13 22:49:17 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:49:17 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.94.
+2026/11/13 22:49:17 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64853 tokens) fits no available public-eligible provider: deploy: prompt (~64853 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_140 material_adverse_change: 39 answers, 12 facts, 0 dropped, 4 calls
+contract_140 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+2026/11/13 22:50:36 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:50:36 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9375.
+2026/11/13 22:50:36 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:50:51 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:50:51 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.8823529411764706.
+2026/11/13 22:50:51 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64177 tokens) fits no available public-eligible provider: deploy: prompt (~64177 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64192 tokens) fits no available public-eligible provider: deploy: prompt (~64192 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_148 conditions_precedent: 9 answers, 6 facts, 1 dropped, 4 calls
+contract_148 deal_protection: 32 answers, 13 facts, 0 dropped, 1 calls
+contract_148 interim_covenants: 8 answers, 6 facts, 0 dropped, 1 calls
+2026/11/13 22:52:37 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:52:37 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9807692307692307.
+2026/11/13 22:52:37 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~65014 tokens) fits no available public-eligible provider: deploy: prompt (~65014 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_148 material_adverse_change: 39 answers, 18 facts, 0 dropped, 3 calls
+contract_148 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+contract_16 conditions_precedent: 9 answers, 8 facts, 0 dropped, 1 calls
+contract_16 deal_protection: 32 answers, 14 facts, 0 dropped, 2 calls
+contract_16 interim_covenants: 8 answers, 5 facts, 0 dropped, 1 calls
+contract_16 material_adverse_change: 39 answers, 17 facts, 0 dropped, 1 calls
+contract_16 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+contract_26 conditions_precedent: 9 answers, 8 facts, 0 dropped, 1 calls
+2026/11/13 22:56:52 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:56:52 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.98.
+2026/11/13 22:56:52 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~57936 tokens) fits no available public-eligible provider: deploy: prompt (~57936 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_26 deal_protection: 32 answers, 20 facts, 0 dropped, 3 calls
+2026/11/13 22:57:56 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:57:56 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9285714285714286.
+2026/11/13 22:57:56 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63914 tokens) fits no available public-eligible provider: deploy: prompt (~63914 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_26 interim_covenants: 8 answers, 5 facts, 0 dropped, 3 calls
+2026/11/13 22:58:50 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:58:50 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9607843137254902.
+2026/11/13 22:58:50 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:59:17 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:59:17 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9803921568627451.
+2026/11/13 22:59:17 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~65042 tokens) fits no available public-eligible provider: deploy: prompt (~65042 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~65042 tokens) fits no available public-eligible provider: deploy: prompt (~65042 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_26 material_adverse_change: 38 answers, 16 facts, 1 dropped, 4 calls
+contract_26 representations_and_warranties: 3 answers, 4 facts, 0 dropped, 1 calls
+contract_34 conditions_precedent: 9 answers, 7 facts, 0 dropped, 1 calls
+contract_34 deal_protection: 32 answers, 15 facts, 0 dropped, 2 calls
+contract_34 interim_covenants: 8 answers, 6 facts, 0 dropped, 1 calls
+contract_34 material_adverse_change: 39 answers, 18 facts, 0 dropped, 2 calls
+LLM provider deploy failed with ServerError; cascading: server (openai-chat, HTTP 500, request 61739601-884c-4aa8-98bf-31ec1c186031)
+contract_34 representations_and_warranties: 3 answers, 4 facts, 0 dropped, 1 calls
+2026/11/13 23:04:21 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:04:21 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.8823529411764706.
+2026/11/13 23:04:21 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:04:33 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:04:33 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9444444444444444.
+2026/11/13 23:04:33 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63984 tokens) fits no available public-eligible provider: deploy: prompt (~63984 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64001 tokens) fits no available public-eligible provider: deploy: prompt (~64001 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_40 conditions_precedent: 9 answers, 8 facts, 0 dropped, 4 calls
+contract_40 deal_protection: 32 answers, 20 facts, 0 dropped, 1 calls
+contract_40 interim_covenants: 8 answers, 5 facts, 0 dropped, 1 calls
+contract_40 material_adverse_change: 39 answers, 8 facts, 0 dropped, 1 calls
+contract_40 representations_and_warranties: 3 answers, 3 facts, 0 dropped, 1 calls
+2026/11/13 23:06:36 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:06:36 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.875.
+2026/11/13 23:06:36 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:06:47 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:06:47 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.8235294117647058.
+2026/11/13 23:06:47 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64045 tokens) fits no available public-eligible provider: deploy: prompt (~64045 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64066 tokens) fits no available public-eligible provider: deploy: prompt (~64066 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_45 conditions_precedent: 9 answers, 6 facts, 2 dropped, 4 calls
+contract_45 deal_protection: 32 answers, 17 facts, 0 dropped, 1 calls
+contract_45 interim_covenants: 8 answers, 7 facts, 0 dropped, 1 calls
+2026/11/13 23:09:16 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:09:16 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9807692307692307.
+2026/11/13 23:09:16 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:09:33 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:09:33 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9791666666666666.
+2026/11/13 23:09:33 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~65023 tokens) fits no available public-eligible provider: deploy: prompt (~65023 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64955 tokens) fits no available public-eligible provider: deploy: prompt (~64955 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_45 material_adverse_change: 39 answers, 13 facts, 0 dropped, 4 calls
+contract_45 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+contract_46 conditions_precedent: 9 answers, 10 facts, 0 dropped, 2 calls
+2026/11/13 23:11:28 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:11:28 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9777777777777777.
+2026/11/13 23:11:28 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:11:51 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:11:51 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9782608695652174.
+2026/11/13 23:11:51 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~62908 tokens) fits no available public-eligible provider: deploy: prompt (~62908 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~62925 tokens) fits no available public-eligible provider: deploy: prompt (~62925 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_46 deal_protection: 32 answers, 13 facts, 1 dropped, 4 calls
+contract_46 interim_covenants: 8 answers, 7 facts, 0 dropped, 1 calls
+contract_46 material_adverse_change: 39 answers, 8 facts, 0 dropped, 1 calls
+contract_46 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+2026/11/13 23:13:12 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:13:12 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9411764705882353.
+2026/11/13 23:13:12 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:14:16 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:14:16 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9333333333333333.
+2026/11/13 23:14:16 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63938 tokens) fits no available public-eligible provider: deploy: prompt (~63938 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~63904 tokens) fits no available public-eligible provider: deploy: prompt (~63904 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_51 conditions_precedent: 9 answers, 7 facts, 1 dropped, 5 calls
+contract_51 deal_protection: 32 answers, 16 facts, 0 dropped, 2 calls
+contract_51 interim_covenants: 8 answers, 6 facts, 0 dropped, 1 calls
+contract_51 material_adverse_change: 39 answers, 9 facts, 0 dropped, 1 calls
+contract_51 representations_and_warranties: 3 answers, 5 facts, 0 dropped, 1 calls
+contract_54 conditions_precedent: 9 answers, 5 facts, 0 dropped, 1 calls
+contract_54 deal_protection: 32 answers, 18 facts, 0 dropped, 1 calls
+2026/11/13 23:17:19 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:17:19 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9285714285714286.
+2026/11/13 23:17:19 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63921 tokens) fits no available public-eligible provider: deploy: prompt (~63921 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_54 interim_covenants: 8 answers, 7 facts, 0 dropped, 3 calls
+contract_54 material_adverse_change: 39 answers, 12 facts, 0 dropped, 2 calls
+contract_54 representations_and_warranties: 3 answers, 1 facts, 0 dropped, 1 calls
+contract_55 conditions_precedent: 9 answers, 8 facts, 0 dropped, 2 calls
+contract_55 deal_protection: 32 answers, 13 facts, 0 dropped, 1 calls
+contract_55 interim_covenants: 8 answers, 6 facts, 0 dropped, 1 calls
+contract_55 material_adverse_change: 39 answers, 11 facts, 0 dropped, 2 calls
+contract_55 representations_and_warranties: 3 answers, 4 facts, 0 dropped, 1 calls
+2026/11/13 23:21:24 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:21:24 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.875.
+2026/11/13 23:21:24 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:21:46 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:21:46 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9444444444444444.
+2026/11/13 23:21:46 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~63908 tokens) fits no available public-eligible provider: deploy: prompt (~63908 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~63945 tokens) fits no available public-eligible provider: deploy: prompt (~63945 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_56 conditions_precedent: 9 answers, 8 facts, 1 dropped, 4 calls
+2026/11/13 23:25:35 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:25:35 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9545454545454546.
+2026/11/13 23:25:35 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:26:46 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:26:46 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9545454545454546.
+2026/11/13 23:26:46 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64590 tokens) fits no available public-eligible provider: deploy: prompt (~64590 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64590 tokens) fits no available public-eligible provider: deploy: prompt (~64590 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_56 deal_protection: 31 answers, 14 facts, 0 dropped, 4 calls
+2026/11/13 23:28:26 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:28:26 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9411764705882353.
+2026/11/13 23:28:26 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:28:40 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:28:40 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9411764705882353.
+2026/11/13 23:28:40 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64047 tokens) fits no available public-eligible provider: deploy: prompt (~64047 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64047 tokens) fits no available public-eligible provider: deploy: prompt (~64047 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_56 interim_covenants: 8 answers, 9 facts, 1 dropped, 4 calls
+contract_56 material_adverse_change: 39 answers, 14 facts, 0 dropped, 1 calls
+contract_56 representations_and_warranties: 3 answers, 1 facts, 0 dropped, 1 calls
+contract_69 conditions_precedent: 9 answers, 7 facts, 0 dropped, 2 calls
+2026/11/13 23:31:33 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:31:33 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.975609756097561.
+2026/11/13 23:31:33 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:32:23 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:32:23 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9591836734693877.
+2026/11/13 23:32:23 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64733 tokens) fits no available public-eligible provider: deploy: prompt (~64733 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64889 tokens) fits no available public-eligible provider: deploy: prompt (~64889 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_69 deal_protection: 32 answers, 16 facts, 0 dropped, 4 calls
+contract_69 interim_covenants: 8 answers, 7 facts, 0 dropped, 1 calls
+2026/11/13 23:33:58 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:33:58 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9649122807017544.
+2026/11/13 23:33:58 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 23:34:46 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:34:46 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9.
+2026/11/13 23:34:46 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~65021 tokens) fits no available public-eligible provider: deploy: prompt (~65021 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/deploy-pinned] Prompt (~64898 tokens) fits no available public-eligible provider: deploy: prompt (~64898 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_69 material_adverse_change: 38 answers, 17 facts, 0 dropped, 4 calls
+contract_69 representations_and_warranties: 3 answers, 1 facts, 0 dropped, 1 calls
+contract_89 conditions_precedent: 9 answers, 8 facts, 0 dropped, 2 calls
+contract_89 deal_protection: 32 answers, 15 facts, 0 dropped, 1 calls
+contract_89 interim_covenants: 8 answers, 5 facts, 0 dropped, 1 calls
+contract_89 material_adverse_change: 39 answers, 17 facts, 0 dropped, 1 calls
+contract_89 representations_and_warranties: 3 answers, 1 facts, 0 dropped, 1 calls
+contract_94 conditions_precedent: 9 answers, 11 facts, 0 dropped, 2 calls
+contract_94 deal_protection: 32 answers, 10 facts, 0 dropped, 1 calls
+contract_94 interim_covenants: 8 answers, 5 facts, 0 dropped, 1 calls
+2026/11/13 23:39:07 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 23:39:07 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9583333333333334.
+2026/11/13 23:39:07 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/deploy-pinned] Prompt (~64861 tokens) fits no available public-eligible provider: deploy: prompt (~64861 tokens) exceeds input budget 32000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+contract_94 material_adverse_change: 39 answers, 11 facts, 0 dropped, 3 calls
+contract_94 representations_and_warranties: 3 answers, 2 facts, 0 dropped, 1 calls
+
+val: 100/100 (contract, dimension) units on deploy
+dimension                        questions      P      R     F1  exact
+conditions_precedent                   138  0.825  0.635  0.718  0.623
+deal_protection                        536  0.777  0.636  0.700  0.619
+interim_covenants                      160  0.844  0.844  0.844  0.844
+material_adverse_change                780  0.914  0.917  0.915  0.895
+representations_and_warranties          46  0.848  0.848  0.848  0.848
+macro F1 0.8049; dropped facts 10, dropped answers 4

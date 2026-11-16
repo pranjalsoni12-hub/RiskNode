@@ -1,0 +1,50 @@
+{
+  "contract": "contract_55",
+  "analysis": "failed",
+  "error": "The analysis failed.",
+  "indexed_s": 17,
+  "analysis_s": 268,
+  "chunks": 363,
+  "doc_type": "merger_agreement",
+  "groq": {
+    "runs": [
+      {
+        "calls": 2,
+        "facts": 1,
+        "answers": 32,
+        "dropped_facts": 0,
+        "input_budget": 5000
+      },
+      {
+        "calls": 2,
+        "facts": 1,
+        "answers": 32,
+        "dropped_facts": 0,
+        "input_budget": 5000
+      }
+    ],
+    "requests": 4,
+    "max_prompt_tokens": 4746,
+    "max_tokens_sent": [
+      2500
+    ],
+    "seconds_between_requests": [
+      60.0,
+      60.0,
+      60.0
+    ],
+    "provider_errors": []
+  },
+  "points_left": 0,
+  "checks": {
+    "analysis_done": false,
+    "six_findings": false,
+    "all_stored_quotes_verify": false,
+    "maud_dims_with_clause_have_quotes": true,
+    "served_by_recorded": false,
+    "matter_cleaned_up": true,
+    "groq_prompts_within_5000": true,
+    "groq_max_tokens_clamped": true,
+    "groq_zero_429s": true
+  }
+}

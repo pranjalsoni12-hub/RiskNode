@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* RiskNode dark theme. Text tokens hold >= 4.5:1 on every surface and UI tokens >= 3:1
+   (scripts/check_contrast.mjs). Ratings always carry their word, never colour alone.
+   Edges by role: `line` for cards, tables, tabs and dividers (decorative); `line-strong` for
+   the boundary of anything you type into or press, so controls stay identifiable at 3:1. */
+@theme {
+  --color-canvas: #0b0d10;
+  --color-surface: #12151a;
+  --color-raised: #191d24;
+  --color-raised-hover: #1f242c;
+  --color-line: #262b33;
+  --color-line-strong: #6b7380;
+  --color-line-hover: #a1a7b0;
+  --color-ink: #ecedee;
+  --color-muted: #a1a7b0;
+  --color-accent: #8ab4f8;
+  --color-accent-strong: #aecbfa;
+  --color-on-accent: #0b0d10;
+  --color-red: #f87171;
+  --color-red-bg: #2a1416;
+  --color-amber: #fbbf24;
+  --color-amber-bg: #2a2110;
+  --color-green: #34d399;
+  --color-green-bg: #0f241c;
+
+  --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.035), 0 1px 2px 0 rgb(0 0 0 / 0.45), 0 16px 40px -24px rgb(0 0 0 / 0.8);
+  --shadow-pop: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 24px 64px -16px rgb(0 0 0 / 0.85);
+}
+
+/* next/font sets these variables on <body>, so they must resolve where used, not on :root. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: #2c4a75;
+}
+
+@utility btn {
+  @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap
+    transition-[color,background-color,border-color,box-shadow,transform] duration-150 select-none
+    active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-on-accent shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] hover:bg-accent-strong;
+}
+@utility btn-secondary {
+  @apply btn border border-line-strong bg-raised text-ink hover:border-line-hover hover:bg-raised-hover;
+}
+@utility btn-danger {
+  @apply btn border border-red/70 bg-transparent text-red hover:bg-red-bg;
+}
+@utility btn-ghost {
+  @apply inline-flex items-center gap-1 rounded px-1 text-sm font-medium text-accent underline-offset-4 hover:text-accent-strong hover:underline;
+}
+@utility field {
+  @apply block min-h-9 w-full rounded-md border border-line-strong bg-raised px-3 py-1.5 text-sm text-ink transition-[border-color,box-shadow]
+    duration-150 placeholder:text-muted hover:border-line-hover focus-visible:border-accent
+    focus-visible:shadow-[0_0_0_3px_rgb(138_180_248/0.35)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility label {
+  @apply mb-1.5 block text-[0.7rem] font-semibold tracking-[0.08em] text-muted uppercase;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.16em] text-accent uppercase;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-surface shadow-card;
+}
+@utility card-header {
+  @apply flex flex-wrap items-center justify-between gap-3 border-b border-line bg-raised/40 px-5 py-3.5 first:rounded-t-xl last:rounded-b-xl last:border-b-0;
+}
+@utility panel {
+  @apply rounded-lg border border-line bg-raised;
+}
+@utility th {
+  @apply bg-raised/60 px-4 py-2.5 text-left text-[0.7rem] font-semibold tracking-[0.08em] text-muted uppercase;
+}
+
+/* Native selects get a consistent chevron (the arrow is decorative; the select keeps its role). */
+select.field {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a1a7b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 1rem;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

@@ -1,0 +1,15 @@
+# The Dockerfile copies an allowlist; this keeps the rest out of the build context entirely.
+**/.env
+**/.env.*
+.venv/
+var/
+datasets/frozen/
+tests/
+spikes/*
+!spikes/__init__.py
+!spikes/_common.py
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+Dockerfile
+.dockerignore

@@ -1,0 +1,29 @@
+# Runtime dependencies, pinned to the versions verified on this machine. The Docker image installs
+# them with constraints.txt, which pins everything they pull in. Dev tools: requirements-dev.txt.
+# GEPA is experimental in DSPy 3, so dspy and gepa move together and only after the regression
+# suite passes on the new pair.
+dspy==3.4.1
+gepa==0.1.4
+litellm==1.106.6
+fastapi==0.135.3
+uvicorn==0.44.0
+python-multipart==0.0.32             # FastAPI form uploads
+jinja2==3.1.6                        # report and requisition HTML
+pydantic==2.12.5
+pyyaml==6.0.3
+httpx==0.28.1
+qdrant-client==1.20.0                # matches the Qdrant Cloud server (1.20.0)
+langfuse==4.18.0
+apscheduler==3.11.2
+llama-parse==0.6.94
+pymupdf==1.27.2.2
+fastembed==0.9.1
+psycopg[binary]==3.3.6               # Neon Postgres when DATABASE_URL is set
+psycopg-pool==3.3.3
+
+# Phase 6 observability. Not installed yet, so not in the image: each is pinned (here and in
+# constraints.txt) once Phase 6 verifies it.
+# openinference-instrumentation-dspy
+# opentelemetry-sdk
+# opentelemetry-exporter-otlp-proto-http
+# mlflow

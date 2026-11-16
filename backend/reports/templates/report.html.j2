@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ report.matter_name }} · Due Diligence Report</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<header class="cover">
+  <p class="eyebrow">Tier 1 Due Diligence Report</p>
+  <h1>{{ report.matter_name }}</h1>
+  <dl class="meta">
+    <div><dt>Date</dt><dd>{{ date }}</dd></div>
+    <div><dt>Format</dt><dd>{{ formats[report.format] }}</dd></div>
+    <div><dt>Jurisdiction</dt><dd>{{ report.jurisdiction }}</dd></div>
+    <div><dt>Documents reviewed</dt><dd>{{ report.documents_reviewed | length }}</dd></div>
+    <div><dt>Findings</dt><dd>
+      {% for rating in ("Red", "Amber", "Green") %}<span class="chip chip-{{ rating | lower }}">{{ counts[rating] }} {{ rating }}</span>{% endfor %}
+    </dd></div>
+  </dl>
+  <nav class="toc" aria-label="Report sections">
+    <ol>{% for id, title in sections.items() %}<li><a href="#{{ id }}">{{ title }}</a></li>{% endfor %}</ol>
+  </nav>
+</header>
+
+<main>
+<section id="scope" class="section">
+  <h2><span class="num">1</span>{{ sections["scope"] }}</h2>
+  {% if report.documents_reviewed %}
+  <table class="grid">
+    <thead><tr><th>Document</th><th>Type</th><th>Source</th></tr></thead>
+    <tbody>
+    {% for d in report.documents_reviewed %}
+      <tr><td class="strong">{{ d.filename }}</td>
+          <td>{{ d.doc_type_label }}{% if not d.analysed %}<span class="sub">Diligence document; not part of the agreement analysis</span>{% endif %}</td>
+          <td>{{ "Public" if d.data_class == "public" else "Private data room" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">No in-scope documents were reviewed.</p>{% endif %}
+  {% if report.documents_excluded %}
+  <h3>Excluded from review</h3>
+  <table class="grid">
+    <thead><tr><th>Document</th><th>Type</th><th>Reason</th></tr></thead>
+    <tbody>
+    {% for d in report.documents_excluded %}
+      <tr><td class="strong">{{ d.filename }}</td><td>{{ doc_types.get(d.doc_type, d.doc_type) }}</td><td>{{ d.scope_reason }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+
+<section id="summary" class="section">
+  <h2><span class="num">2</span>{{ sections["summary"] }}</h2>
+  <div class="summary">
+  {% for s in report.executive_summary %}
+    <span class="sentence{{ ' generated' if s.generated }}">{{ s.text }}{% for fid in s.finding_ids %} {% if fid in module_ids %}<a class="cite" href="#finding-{{ fid }}">F{{ s.finding_numbers[loop.index0] }}</a>{% elif fid in matrix_ids %}<a class="cite" href="#matrix-{{ fid }}">F{{ s.finding_numbers[loop.index0] }}</a>{% else %}<span class="cite">F{{ s.finding_numbers[loop.index0] }}</span>{% endif %}{% endfor %}</span>
+  {% else %}
+    <span class="empty">No summary was produced.</span>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="matrix" class="section">
+  <h2><span class="num">3</span>{{ sections["matrix"] }}</h2>
+  <table class="grid matrix">
+    <thead><tr><th class="n">#</th><th>Dimension</th><th>Rating</th><th>Issue</th><th>Recommended action</th><th>Protection</th></tr></thead>
+    <tbody>
+    {% for r in report.matrix %}
+      <tr id="matrix-{{ r.finding_id }}" class="row-{{ r.rating | lower }}">
+        <td class="n">{% if r.finding_id in module_ids %}<a href="#finding-{{ r.finding_id }}">F{{ r.number }}</a>{% else %}F{{ r.number }}{% endif %}</td>
+        <td class="strong">{{ r.dimension_name }}</td>
+        <td><span class="chip chip-{{ r.rating | lower }}">{{ r.rating }}</span></td>
+        <td>{{ r.issue }}</td>
+        <td>{{ r.action }}</td>
+        <td>{{ protections[r.protection] if r.protection else "Not triaged" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if report.recommendations %}
+  <h3>Recommendations by protection</h3>
+  <dl class="protections">
+  {% for group in report.recommendations %}
+    <div><dt>{{ group.label }}</dt><dd>{% for fid in group.finding_ids %}<a href="#{{ 'finding' if fid in module_ids else 'matrix' }}-{{ fid }}">F{{ numbers[fid] }}</a>{{ ", " if not loop.last }}{% endfor %}</dd></div>
+  {% endfor %}
+  </dl>
+  {% endif %}
+</section>
+
+<section id="modules" class="section">
+  <h2><span class="num">4</span>{{ sections["modules"] }}</h2>
+  {% for m in report.modules %}
+  <article id="finding-{{ m.id }}" class="module">
+    <header class="module-head">
+      <h3><span class="fnum">F{{ m.number }}</span>{{ m.dimension_name }}</h3>
+      <div class="badges">
+        <span class="chip chip-{{ m.rating | lower }}">{{ m.rating }}</span>
+        {% if m.review %}<span class="badge review-{{ m.review.status }}">{{ m.review.status | capitalize }} by reviewer</span>{% endif %}
+        {% if m.triage %}<span class="badge protection">{{ protections[m.triage.protection] }}</span>{% endif %}
+        {% if m.triage and m.triage.include_in_disclosure %}<span class="badge">For the disclosure letter</span>{% endif %}
+        {% if not m.certified %}<span class="badge caution">Outside quality gate</span>{% endif %}
+      </div>
+    </header>
+    {% if m.triage and m.triage.note %}<p class="note">Triage note: {{ m.triage.note }}</p>{% endif %}
+    {% if m.review and m.review.status == "overruled" %}
+    <div class="callout overruled"><strong>Reviewer correction:</strong> {{ m.review.corrected_value }}{% if m.review.reason %} — {{ m.review.reason }}{% endif %}</div>
+    {% elif m.review and m.review.status == "flagged" and m.review.reason %}
+    <div class="callout flagged"><strong>Flagged:</strong> {{ m.review.reason }}</div>
+    {% endif %}
+    {% if not m.clause_found %}<p class="note">No clause addressing this dimension was found in the documents reviewed.</p>{% endif %}
+    <h4>Assessment</h4>
+    <p>{{ m.rationale }}</p>
+    <div class="callout action"><strong>Recommended action:</strong> {{ m.recommended_action }}</div>
+    {% if m.facts %}
+    <h4>Key terms</h4>
+    <ol class="facts">
+    {% for f in m.facts %}
+      <li id="finding-{{ m.id }}-{{ f.id }}" class="{{ 'relied' if f.id in m.fact_ids }}">
+        <p class="statement"><span class="eid">{{ f.id }}</span>{{ f.statement }}{% if f.id in m.fact_ids %} <span class="tag">Relied on</span>{% endif %}</p>
+        <blockquote>“{{ f.quote }}”</blockquote>
+        <p class="source">{{ documents.get(f.document_id, "Document") }}{% if f.section_ref %} · {{ f.section_ref }}{% endif %}</p>
+      </li>
+    {% endfor %}
+    </ol>
+    {% endif %}
+    {% if m.answers %}
+    <h4>Deal points</h4>
+    <table class="grid points">
+      <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+      <tbody>
+      {% for a in m.answers %}
+        <tr><td>{{ a.question or a.question_id }}</td><td>{{ a.options | join("; ") if a.options else "Not addressed" }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section id="missing-documents" class="section">
+  <h2><span class="num">5</span>{{ sections["missing-documents"] }}</h2>
+  {% if report.missing_documents %}
+  {% for domain, gaps in gap_groups %}
+  <h3>{{ domain }}</h3>
+  <table class="grid gaps">
+    <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for g in gaps %}
+      <tr>
+        <td class="strong">{{ g.item }}{% if g.document %}<span class="sub">{{ "Referenced in" if g.kind == "referenced_schedule" else "Provided:" }} {{ g.document }}</span>{% endif %}</td>
+        <td><span class="badge status-{{ g.status }}">{{ gap_status[g.status] }}</span></td>
+        <td>{{ g.detail }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+  {% else %}<p class="empty">No missing documents were detected.</p>{% endif %}
+</section>
+
+<section id="assumptions" class="section">
+  <h2><span class="num">6</span>{{ sections["assumptions"] }}</h2>
+  <ol class="assumptions">{% for line in report.assumptions %}<li>{{ line }}</li>{% endfor %}</ol>
+</section>
+</main>
+
+<footer class="foot">RiskNode · {{ report.matter_name }} · {{ date }} · Not legal advice</footer>
+</body>
+</html>

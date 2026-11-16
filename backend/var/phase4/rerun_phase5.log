@@ -1,0 +1,408 @@
+MISTRAL_API_KEY not set; mistral left out of the chain
+CEREBRAS_API_KEY not set; cerebras left out of the chain
+2026/11/14 18:51:15 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 18:51:15 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.6.
+2026/11/14 18:51:15 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 18:51:25 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 18:51:25 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.8571428571428571.
+2026/11/14 18:51:25 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 18:52:10 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 18:52:10 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9285714285714286.
+2026/11/14 18:52:10 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 18:52:21 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 18:52:21 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9230769230769231.
+2026/11/14 18:52:21 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~63868 tokens) fits no available public-eligible provider: deploy: prompt (~63868 tokens) exceeds input budget 32000; gemini: prompt (~63868 tokens) exceeds input budget 32000; groq: prompt (~63868 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~63906 tokens) fits no available public-eligible provider: deploy: prompt (~63906 tokens) exceeds input budget 32000; gemini: prompt (~63906 tokens) exceeds input budget 32000; groq: prompt (~63906 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~63902 tokens) fits no available public-eligible provider: deploy: prompt (~63902 tokens) exceeds input budget 32000; gemini: prompt (~63902 tokens) exceeds input budget 32000; groq: prompt (~63902 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~63885 tokens) fits no available public-eligible provider: deploy: prompt (~63885 tokens) exceeds input budget 32000; gemini: prompt (~63885 tokens) exceeds input budget 32000; groq: prompt (~63885 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+{
+  "contract": "contract_55",
+  "analysis": "done",
+  "error": null,
+  "analysis_s": 228,
+  "excluded_scope": "out_of_scope",
+  "points_left": 0,
+  "ratings": {
+    "Material Adverse Change": "Green",
+    "Indemnification & Baskets": "Green",
+    "Representations & Warranties": "Amber",
+    "Conditions Precedent": "Green",
+    "Interim Covenants": "Green",
+    "Deal Protection": "Green"
+  },
+  "summary_sentences": 6,
+  "summary_sentences_removed": 0,
+  "summary_generated": 0,
+  "raw_summary_passed": true,
+  "raw_summary_problems": [],
+  "checked_summary": [
+    {
+      "text": "No Red-rated findings were identified; the agreement is at or better than US market terms across all reviewed dimensions.",
+      "cites": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "The MAE definition includes the full suite of standard exclusions with a disproportionate-impact carve-back preserving the buyer's walk right, though the carve-back does not extend to the pandemic/force majeure exclusion.",
+      "cites": [
+        1
+      ]
+    },
+    {
+      "text": "The public-company structure relies on the Article 4 reps, closing conditions, and the $76,000,000 Termination Fee as sole and exclusive remedy, with Willful Breach liability preserved.",
+      "cites": [
+        2
+      ]
+    },
+    {
+      "text": "The one Amber item: the IP Knowledge definition excuses freedom-to-operate and clearance searches, and the data security rep is knowledge-qualified, so the buyer should negotiate to narrow these, confirm a pro-sandbagging provision, and avoid sharing diligence findings with the seller.",
+      "cites": [
+        3
+      ]
+    },
+    {
+      "text": "Closing conditions, interim covenants, and deal protections (including the no-shop, fiduciary outs, matching rights, and 12-month tail) are all market-standard with no negotiation required.",
+      "cites": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "Routine diligence should confirm the End Date runway for HSR clearance, the Termination Fee as a percentage of value, and the scope of defined terms such as COVID-19 Measures.",
+      "cites": [
+        1,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "missing_documents": [
+    [
+      "Company Disclosure Schedule",
+      "omitted_from_public_filing"
+    ],
+    [
+      "Signed term sheet or letter of intent (exclusivity and due diligence timetable)",
+      "missing"
+    ],
+    [
+      "Confidentiality agreement (NDA) and individual undertakings",
+      "missing"
+    ],
+    [
+      "Information memorandum and management presentation",
+      "missing"
+    ],
+    [
+      "Previous due diligence and vendor due diligence reports",
+      "missing"
+    ],
+    [
+      "Certificate of incorporation, memorandum and articles of association (or charter and bylaws)",
+      "missing"
+    ],
+    [
+      "Group and shareholding structure chart, list of subsidiaries and chain to the ultimate beneficial owner",
+      "missing"
+    ],
+    [
+      "Statutory registers (members, directors, charges) and stock ledger",
+      "missing"
+    ],
+    [
+      "Minutes of board, committee and shareholder meetings, and written resolutions",
+      "missing"
+    ],
+    [
+      "Capitalization table including ESOPs, warrants and convertible instruments",
+      "missing"
+    ],
+    [
+      "Share capital history and title to shares (allotment and transfer records, share certificates or demat/benpos statement)",
+      "missing"
+    ],
+    [
+      "Existing shareholders' agreements, side letters, subscription and joint venture agreements of the target",
+      "missing"
+    ],
+    [
+      "List of directors, officers and committees, and D&O protection arrangements",
+      "missing"
+    ],
+    [
+      "Related party transactions, intra-group and shared-services arrangements, and insider interests",
+      "missing"
+    ],
+    [
+      "Loan and facility agreements, debt securities and lines of credit",
+      "missing"
+    ],
+    [
+      "Security documents (deeds of hypothecation, mortgage deeds) and details of charges created and satisfied",
+      "missing"
+    ],
+    [
+      "Guarantees given or received and letters of comfort",
+      "missing"
+    ],
+    [
+      "List of bank accounts and bank statements",
+      "missing"
+    ],
+    [
+      "Schedule of material contracts above the agreed materiality threshold",
+      "missing"
+    ],
+    [
+      "Top customer contracts with revenue by customer",
+      "missing"
+    ],
+    [
+      "Key supplier, purchase and outsourcing contracts",
+      "missing"
+    ],
+    [
+      "Distribution, dealer, agency and franchise agreements",
+      "missing"
+    ],
+    [
+      "Umbrella or master agreements with template purchase orders and statements of work",
+      "missing"
+    ],
+    [
+      "Non-compete, exclusivity, most-favoured-nation and other restrictive agreements",
+      "missing"
+    ],
+    [
+      "Equipment and hire-purchase leases",
+      "missing"
+    ],
+    [
+      "Powers of attorney granted by the target",
+      "missing"
+    ],
+    [
+      "Licences, permits, registrations and consents held, by location, with validity",
+      "missing"
+    ],
+    [
+      "Regulator inspection reports, notices, show-cause notices and correspondence",
+      "missing"
+    ],
+    [
+      "Compliance policies and manuals",
+      "missing"
+    ],
+    [
+      "Headcount by type, location and grade, including contract labour",
+      "missing"
+    ],
+    [
+      "Standard-form and key employee employment contracts (non-compete, non-solicit, severance terms)",
+      "missing"
+    ],
+    [
+      "Employee handbook and HR policies, including the POSH policy",
+      "missing"
+    ],
+    [
+      "Actuarial valuations of gratuity, pension and other retirement benefits",
+      "missing"
+    ],
+    [
+      "ESOP and stock option plans, grants and exercise records",
+      "missing"
+    ],
+    [
+      "Retirement and welfare benefit plans (401(k), pension, health), trustee reports, IRS determination letters and Form 5500",
+      "missing"
+    ],
+    [
+      "Union and collective bargaining agreements, and trade union details",
+      "missing"
+    ],
+    [
+      "Independent contractor and consultant agreements",
+      "missing"
+    ],
+    [
+      "Schedule of registered and applied-for IP (patents, trademarks, copyrights, designs, domain names)",
+      "missing"
+    ],
+    [
+      "Chain of IP assignment, including employee and consultant invention assignment agreements",
+      "missing"
+    ],
+    [
+      "IP licences in and out, and royalty agreements",
+      "missing"
+    ],
+    [
+      "Schedule of owned and leased premises",
+      "missing"
+    ],
+    [
+      "Title documents for owned property, and title search or report",
+      "missing"
+    ],
+    [
+      "Leases and subleases of premises",
+      "missing"
+    ],
+    [
+      "Property valuations and appraisals",
+      "missing"
+    ],
+    [
+      "Schedule of pending and threatened litigation, arbitration and regulatory proceedings (nature, quantum, stage)",
+      "missing"
+    ],
+    [
+      "Independent litigation search report on the target and its promoters (courts, tribunals, enforcement agencies)",
+      "missing"
+    ],
+    [
+      "Settlement agreements, judgments, orders and injunctions",
+      "missing"
+    ],
+    [
+      "Lien, judgment and UCC searches",
+      "missing"
+    ],
+    [
+      "Environmental impact assessments, past environmental reports and site assessments",
+      "missing"
+    ],
+    [
+      "Privacy notices, consent records and data retention and deletion policy",
+      "missing"
+    ],
+    [
+      "Data processing agreements with processors and vendors",
+      "missing"
+    ],
+    [
+      "Information security policies, vulnerability and penetration test results and security audit reports",
+      "missing"
+    ],
+    [
+      "Current insurance policies (cover, insurer, expiry), including D&O, key-person and product liability",
+      "missing"
+    ],
+    [
+      "Claims history (approved and rejected) and loss runs",
+      "missing"
+    ],
+    [
+      "Income tax returns for the look-back period",
+      "missing"
+    ],
+    [
+      "Assessment orders, appeals and pending tax proceedings (status, amount, likelihood of an adverse claim)",
+      "missing"
+    ],
+    [
+      "GST returns, customs and other indirect tax records, and disputed assessments",
+      "missing"
+    ],
+    [
+      "Transfer pricing documentation and intra-group pricing policies",
+      "missing"
+    ],
+    [
+      "Audited financial statements for the look-back period",
+      "missing"
+    ],
+    [
+      "Latest management accounts and MIS, and monthly or quarterly results since the last audit",
+      "missing"
+    ],
+    [
+      "Auditors' reports, management letters and internal audit reports",
+      "missing"
+    ],
+    [
+      "Budgets, business plan and projections, with assumptions",
+      "missing"
+    ],
+    [
+      "Ageing of receivables and schedules of debtors and creditors",
+      "missing"
+    ],
+    [
+      "Fixed asset register and physical verification reports",
+      "missing"
+    ],
+    [
+      "Accounting policies manual and chart of accounts",
+      "missing"
+    ],
+    [
+      "Anti-bribery and anti-corruption policies and any third-party anti-corruption diligence",
+      "missing"
+    ],
+    [
+      "Organisation chart and list of key management",
+      "missing"
+    ],
+    [
+      "Market and industry studies",
+      "missing"
+    ]
+  ],
+  "pdf_pages": 34,
+  "modules_opening_pages": 6,
+  "leaks": [],
+  "indemnification": "This is a public-company deal structure: representations and warranties do not survive the Effective Time (E1), the Company's Article 4 representations are the sole representations (E4), and the $76,000,000 Termination Fee is the sole and exclusive remedy and deemed liquidated damages pre-closing (E2, E3), with post-termination liability preserved only for Willful Breach (E5, E6). For a public tar",
+  "checks": {
+    "analysis_done": true,
+    "matter_cleaned_up": true,
+    "six_sections_render": true,
+    "excluded_document_listed": true,
+    "every_summary_sentence_links": true,
+    "every_red_cited": true,
+    "summary_figures_supported": true,
+    "matrix_is_code_sort": true,
+    "pdf_each_module_opens_a_page": true,
+    "no_internal_leaks": true
+  }
+}

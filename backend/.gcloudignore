@@ -1,0 +1,16 @@
+# `gcloud builds submit` uploads this directory to a Cloud Storage bucket before Docker sees
+# .dockerignore, so the upload itself must leave out secrets, local data and the sealed splits.
+.gcloudignore
+.git/
+**/.env
+**/.env.*
+.venv/
+var/
+datasets/frozen/
+tests/
+spikes/*
+!spikes/__init__.py
+!spikes/_common.py
+**/__pycache__/
+**/*.pyc
+.pytest_cache/

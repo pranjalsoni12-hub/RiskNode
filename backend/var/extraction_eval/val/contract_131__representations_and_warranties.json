@@ -1,0 +1,1 @@
+{"answers": [{"question_id": "q37f4defc", "options": ["Based on role"]}, {"question_id": "qc27a1dbd", "options": ["Yes"]}, {"question_id": "q0f23d021", "options": ["Actual knowledge"]}], "facts": 2, "dropped_facts": 0, "dropped_answers": 0, "calls": 1, "input_budget": 32000, "passages": 28, "served_by": ["deploy/zai-org/glm-5.3-flash"]}

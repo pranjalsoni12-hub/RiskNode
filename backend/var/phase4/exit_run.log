@@ -1,0 +1,148 @@
+MISTRAL_API_KEY not set; mistral left out of the chain
+CEREBRAS_API_KEY not set; cerebras left out of the chain
+2026/11/14 00:21:38 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 00:21:38 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.5.
+2026/11/14 00:21:38 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/14 00:21:45 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/14 00:21:45 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.75.
+2026/11/14 00:21:45 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~63799 tokens) fits no available public-eligible provider: deploy: prompt (~63799 tokens) exceeds input budget 32000; gemini: daily request limit reached (49/20); groq: prompt (~63799 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~63800 tokens) fits no available public-eligible provider: deploy: prompt (~63800 tokens) exceeds input budget 32000; gemini: daily request limit reached (49/20); groq: prompt (~63800 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+{
+  "contract": "contract_55",
+  "analysis": "done",
+  "error": null,
+  "analysis_s": 62,
+  "shareholders_scope": "out_of_scope",
+  "points_left": 0,
+  "ratings": {
+    "Material Adverse Change": "Green",
+    "Indemnification & Baskets": "Red",
+    "Representations & Warranties": "Amber",
+    "Conditions Precedent": "Green",
+    "Interim Covenants": "Green",
+    "Deal Protection": "Green"
+  },
+  "summary_sentences": 5,
+  "summary_sentences_removed": 0,
+  "summary_generated": 0,
+  "raw_summary_passed": true,
+  "raw_summary_problems": [],
+  "checked_summary": [
+    {
+      "text": "This transaction presents one gating issue requiring pre-signing resolution: the agreement contains no post-closing indemnification mechanism, basket, cap, or escrow, and all representations and warranties fail to survive the Effective Time, leaving the Termination Fee as the sole and exclusive remedy and the buyer with essentially no recourse for unknown liabilities discovered after closing.",
+      "cites": [
+        2
+      ]
+    },
+    {
+      "text": "We recommend negotiating survival periods for fundamental reps, an escrow or holdback, and/or representation and warranty insurance, and confirming the scope of the Willful Breach carve-out.",
+      "cites": [
+        2
+      ]
+    },
+    {
+      "text": "A second, non-fatal concern is the use of knowledge qualifiers on key risk reps \u2014 notably the data security rep, qualified by a narrow knowledge group limited to executive officers after reasonable inquiry of direct reports \u2014 plus an express carve-out of freedom-to-operate/IP clearance searches, which should be narrowed or supplemented with targeted IT and IP diligence and possibly a specific indemnity.",
+      "cites": [
+        3
+      ]
+    },
+    {
+      "text": "All other reviewed dimensions are market-standard: the MAE definition is heavily carve-out-laden with a disproportionate-impact modifier on key carve-outs; closing conditions are properly tiered with no litigation-based condition, consistent with tender offer practice; interim operating covenants use appropriate efforts standards with reasonableness qualifiers on Parent consent and customary COVID-19 carve-outs; and the deal protection package (no-shop with fiduciary-out, matching rights, 12-month tail, $76M termination fee, specific performance) is conventional, subject only to confirming the fee's proportionality to equity value.",
+      "cites": [
+        1,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "In short, the deal is market-standard overall, but the buyer should not sign without addressing the absence of post-closing indemnification protection.",
+      "cites": [
+        2
+      ]
+    }
+  ],
+  "missing_documents": [
+    [
+      "Company Disclosure Schedule",
+      "omitted_from_public_filing"
+    ],
+    [
+      "Audited financial statements (last three fiscal years)",
+      "missing"
+    ],
+    [
+      "Capitalization table and share register",
+      "missing"
+    ],
+    [
+      "Charter documents (certificate of incorporation, bylaws or articles)",
+      "missing"
+    ],
+    [
+      "Material contracts and list of material contracts",
+      "missing"
+    ],
+    [
+      "Permits and licences",
+      "missing"
+    ],
+    [
+      "Intellectual property schedule (patents, trademarks, software)",
+      "missing"
+    ],
+    [
+      "Employee benefit plans and key employment agreements",
+      "missing"
+    ],
+    [
+      "Pending and threatened litigation summary",
+      "missing"
+    ],
+    [
+      "Insurance policies and loss runs",
+      "missing"
+    ],
+    [
+      "Real property deeds and leases",
+      "missing"
+    ],
+    [
+      "Tax returns (last three years)",
+      "missing"
+    ]
+  ],
+  "pdf_pages": 25,
+  "modules_opening_pages": 6,
+  "leaks": [],
+  "indemnification": "The agreement contains no post-closing indemnification mechanism, basket, cap, or escrow for breaches of representations and warranties. Section 10.3 (E1) expressly provides that none of the representations, warranties, covenants and agreements survive the Effective Time, eliminating any post-closing warranty claim. Sections 9.3(b)-(c) (E2, E3, E4) make the Termination Fee the sole and exclusive r",
+  "checks": {
+    "analysis_done": true,
+    "matter_cleaned_up": true,
+    "six_sections_render": true,
+    "excluded_document_listed": true,
+    "every_summary_sentence_links": true,
+    "every_red_cited": true,
+    "summary_figures_supported": true,
+    "matrix_is_code_sort": true,
+    "pdf_each_module_opens_a_page": true,
+    "no_internal_leaks": true
+  }
+}

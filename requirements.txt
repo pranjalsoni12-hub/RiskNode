@@ -1,0 +1,1 @@
+dspy-ai\npsycopg2-binary\nllama-parse\nsentence-transformers\nlangfuse\n

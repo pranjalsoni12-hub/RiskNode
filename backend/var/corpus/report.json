@@ -1,0 +1,199 @@
+{
+  "sources": {
+    "514386942-Mergers-Acquisitions-and-Tender-Offer-Law-and-Strategies-2018_parsed.md": {
+      "parents": 110,
+      "chunks": 1832
+    },
+    "599d6ed835390_parsed.md": {
+      "parents": 13,
+      "chunks": 14
+    },
+    "877918232-M-A-Law-in-India_parsed.md": {
+      "parents": 47,
+      "chunks": 172
+    },
+    "CLE on Due Diligence-28Sep2022 (Part 1) (2)_parsed.md": {
+      "parents": 3,
+      "chunks": 7
+    },
+    "CLE on Due Diligence-29Sept2022 (Part 2) (2)_parsed.md": {
+      "parents": 4,
+      "chunks": 13
+    },
+    "Corporate M&A 2026 - India _ Global Practice Guides _ Chambers and Partners1_parsed.md": {
+      "parents": 8,
+      "chunks": 35
+    },
+    "Corporate M&A 2026 - India _ Global Practice Guides _ Chambers and Partners_parsed.md": {
+      "parents": 55,
+      "chunks": 97
+    },
+    "Due Diligence_icai_chapter16_parsed.md": {
+      "parents": 9,
+      "chunks": 41
+    },
+    "Due_Diligence_icai_parsed.md": {
+      "parents": 4,
+      "chunks": 16
+    },
+    "How to Conduct Legal Due Diligence for M&A in India_parsed.md": {
+      "parents": 19,
+      "chunks": 27
+    },
+    "Khaitan_Buyer_Due_Diligence_Slides_parsed.md": {
+      "parents": 4,
+      "chunks": 12
+    },
+    "Khaitan_Buyer_Due_Diligence_Transcript.md": {
+      "parents": 12,
+      "chunks": 95
+    },
+    "Khaitan_Materiality_MAC_Clause_Slides_parsed.md": {
+      "parents": 1,
+      "chunks": 3
+    },
+    "Khaitan_Materiality_MAC_Clause_Transcript.md": {
+      "parents": 1,
+      "chunks": 4
+    },
+    "Khaitan_SPA_Structure_Slides_parsed.md": {
+      "parents": 4,
+      "chunks": 12
+    },
+    "Khaitan_SPA_Structure_Transcript.md": {
+      "parents": 12,
+      "chunks": 93
+    },
+    "Khaitan_Seller_Due_Diligence_Slides_parsed.md": {
+      "parents": 10,
+      "chunks": 25
+    },
+    "Khaitan_Seller_Due_Diligence_Transcript.md": {
+      "parents": 14,
+      "chunks": 105
+    },
+    "Khaitan_Tax_Issues_Slides_parsed.md": {
+      "parents": 4,
+      "chunks": 19
+    },
+    "Khaitan_Tax_Issues_Transcript.md": {
+      "parents": 11,
+      "chunks": 85
+    },
+    "Khaitan_Term_Sheet_Slides_parsed.md": {
+      "parents": 5,
+      "chunks": 25
+    },
+    "Khaitan_Term_Sheet_Transcript.md": {
+      "parents": 11,
+      "chunks": 86
+    },
+    "Khaitan_Warranties_Indemnities_Slides_parsed.md": {
+      "parents": 3,
+      "chunks": 15
+    },
+    "Khaitan_Warranties_Indemnities_Transcript.md": {
+      "parents": 11,
+      "chunks": 82
+    },
+    "Legal Due Diligence in M&A India_ Complete Guide (2026)_parsed.md": {
+      "parents": 16,
+      "chunks": 43
+    },
+    "Roedl_Brochure_MA_India_parsed.md": {
+      "parents": 26,
+      "chunks": 46
+    },
+    "comprehensive-legal-guide-mergers-amalgamations-india_parsed.md": {
+      "parents": 21,
+      "chunks": 74
+    },
+    "ilide.info-aaa-20-key-due-diligence-activities-in-a-merger-and-acquisition-transaction-pr_dc38f58b679b32c2399ffedb0a6e2189_parsed.md": {
+      "parents": 19,
+      "chunks": 44
+    },
+    "ilide.info-baran-dogan-due-diligence-process-in-mergers-acquisitions-transactions-and-integ-pr_f8995c22f5bc6cc64010e0add030732c_parsed.md": {
+      "parents": 47,
+      "chunks": 150
+    },
+    "ilide.info-chapter-3-due-diligence-pr_c5b14df21ced5c4780a841b7973415a7_parsed.md": {
+      "parents": 84,
+      "chunks": 172
+    },
+    "ilide.info-document-pr_1298b5998706792c58ddd4b3ed70f197_parsed.md": {
+      "parents": 12,
+      "chunks": 26
+    },
+    "ilide.info-due-diligence-for-private-mergers-and-acquisitions-pr_eff8a3435b541e0100666c00fa099740_parsed.md": {
+      "parents": 33,
+      "chunks": 53
+    },
+    "ilide.info-due-diligence-the-critical-stage-in-m-a-peter-howson-pr_c728f96f9b96291ebf02e298d5457303.pdf": {
+      "parents": 155,
+      "chunks": 1066
+    },
+    "ilide.info-financial-due-diligence-pr_fe20be9b53b9317434bc6b3f0a63ba7f_parsed.md": {
+      "parents": 6,
+      "chunks": 6
+    },
+    "ilide.info-m-a-bundle-pr_35ced5867c38cb3457eaa77334c273cc_parsed.md": {
+      "parents": 11,
+      "chunks": 36
+    },
+    "ilide.info-mergers-final-pr_e53c9726c98920c6ed3f938383271fcb_parsed.md": {
+      "parents": 26,
+      "chunks": 80
+    }
+  },
+  "excluded": [
+    {
+      "path": "Parsed_Markdown_Knowledge/Create your free account_parsed.md",
+      "reason": "Legal500 account sign-up page, not reference material"
+    },
+    {
+      "path": "M&A reference /Extracted_MA_Contracts",
+      "reason": "contracts (and 8-K cover documents), not reference material; uploaded as matter documents instead"
+    }
+  ],
+  "totals": {
+    "parents": 831,
+    "chunks": 4711,
+    "duplicate_chunks_skipped": 0
+  },
+  "benchmark": {
+    "snippets": 168,
+    "matched": 167,
+    "added": 1
+  },
+  "jurisdiction": {
+    "US": 1929,
+    "IN": 1444,
+    "general": 1338
+  },
+  "doc_type": {
+    "book": 3069,
+    "practice_note": 53,
+    "article": 140,
+    "practice_guide": 293,
+    "slides": 247,
+    "thesis": 322,
+    "transcript": 550,
+    "handbook": 36,
+    "benchmark_snippet": 1
+  },
+  "dimension_tags": {
+    "conditions_precedent": 171,
+    "deal_protection": 97,
+    "representations_and_warranties": 86,
+    "material_adverse_change": 40,
+    "interim_covenants": 24,
+    "indemnification_and_baskets": 320
+  },
+  "untagged_dimension_chunks": 4062,
+  "max_chunk_tokens": 256,
+  "vectors": 4711,
+  "exit_checks": {
+    "passed": true,
+    "failures": []
+  }
+}

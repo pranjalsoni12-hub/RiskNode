@@ -1,0 +1,51 @@
+{
+  "raw": "No Red-rated findings were identified; the agreement is at or better than US market terms across all reviewed dimensions [F1, F2, F4, F5, F6]. The MAE definition includes the full suite of standard exclusions with a disproportionate-impact carve-back preserving the buyer's walk right, though the carve-back does not extend to the pandemic/force majeure exclusion [F1]. The public-company structure relies on the Article 4 reps, closing conditions, and the $76,000,000 Termination Fee as sole and exclusive remedy, with Willful Breach liability preserved [F2]. The one Amber item: the IP Knowledge definition excuses freedom-to-operate and clearance searches, and the data security rep is knowledge-qualified, so the buyer should negotiate to narrow these, confirm a pro-sandbagging provision, and avoid sharing diligence findings with the seller [F3]. Closing conditions, interim covenants, and deal protections (including the no-shop, fiduciary outs, matching rights, and 12-month tail) are all market-standard with no negotiation required [F4, F5, F6]. Routine diligence should confirm the End Date runway for HSR clearance, the Termination Fee as a percentage of value, and the scope of defined terms such as COVID-19 Measures [F1, F4, F5, F6].",
+  "raw_problems": [],
+  "checked": [
+    {
+      "text": "No Red-rated findings were identified; the agreement is at or better than US market terms across all reviewed dimensions.",
+      "cites": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "The MAE definition includes the full suite of standard exclusions with a disproportionate-impact carve-back preserving the buyer's walk right, though the carve-back does not extend to the pandemic/force majeure exclusion.",
+      "cites": [
+        1
+      ]
+    },
+    {
+      "text": "The public-company structure relies on the Article 4 reps, closing conditions, and the $76,000,000 Termination Fee as sole and exclusive remedy, with Willful Breach liability preserved.",
+      "cites": [
+        2
+      ]
+    },
+    {
+      "text": "The one Amber item: the IP Knowledge definition excuses freedom-to-operate and clearance searches, and the data security rep is knowledge-qualified, so the buyer should negotiate to narrow these, confirm a pro-sandbagging provision, and avoid sharing diligence findings with the seller.",
+      "cites": [
+        3
+      ]
+    },
+    {
+      "text": "Closing conditions, interim covenants, and deal protections (including the no-shop, fiduciary outs, matching rights, and 12-month tail) are all market-standard with no negotiation required.",
+      "cites": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "text": "Routine diligence should confirm the End Date runway for HSR clearance, the Termination Fee as a percentage of value, and the scope of defined terms such as COVID-19 Measures.",
+      "cites": [
+        1,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,677 @@
+# Standard due diligence checklist, v2 (architecture.md section 7).
+# DRAFT for review by a qualified lawyer before outreach uses it.
+#
+# Built only from the reference materials in "M&A reference /" (keys below), plus the Indian
+# forms the reviewer added (key REVIEWER). Domains follow the Khaitan legal DD report chapters
+# (KH-CLE1/2), plus the tax, financial, FEMA, competition, data-protection, anti-corruption and
+# commercial streams the other sources add. As Howson advises, it is one integrated list tagged
+# by the workstream that owns each item.
+#
+# Item fields:
+#   jurisdictions  [IN, US] by default
+#   deal_types     share_purchase | asset_transfer | merger_scheme | public_tender (default: all)
+#   condition      listed_target | foreign_investment | regulated_sector | manufacturing |
+#                  government_business | export_unit: applies only when the matter profile sets it
+#   lookback       years, or "inception" (share title goes back to day zero: KH-BUY)
+#   detect         title (default): doc_types, or title patterns on documents classified `unknown`;
+#                  manual: never reported missing automatically (a matching upload still counts)
+#   expires        also check for a past expiry date
+#   rep            US disclosure-schedule representation it supports (THOMPSON section 2:10.6)
+#   stage          diligence (default) | pre_signing | pre_closing
+#   sources        keys below
+#
+# Transaction agreements never satisfy other items by pattern: their tables of contents name
+# every diligence topic.
+
+version: 2
+sources:
+  KH-BUY: Khaitan, Buyer Due Diligence (transcript and slides)
+  KH-SEL: Khaitan, Seller Due Diligence (transcript)
+  KH-TAX: Khaitan, Tax Issues (transcript and slides)
+  KH-TS: Khaitan, Term Sheet (transcript and slides)
+  KH-WI: Khaitan, Warranties and Indemnities (transcript and slides)
+  KH-SPA: Khaitan, SPA Structure (transcript and slides)
+  KH-CLE1: Khaitan, CLE on Due Diligence Part 1 (28 Sep 2022)
+  KH-CLE2: Khaitan, CLE on Due Diligence Part 2 (29 Sep 2022)
+  NIL: Nilaya Legal, Legal Due Diligence in M&A India, Complete Guide (2026)
+  SMV: How to Conduct Legal Due Diligence for M&A in India
+  ICAI: ICAI, Due Diligence (incl. chapter 16)
+  CH: Chambers Global Practice Guides, Corporate M&A 2026 India
+  ROEDL: Roedl & Partner, M&A in India brochure
+  TG: TaxGuru, Comprehensive legal guide to mergers and amalgamations in India
+  MAL: M&A Law in India
+  BK: B. Krishnamoorthy, financial due diligence slides
+  PEB: Financial due diligence checklist (carousel)
+  BING: G. Bing, Due Diligence Planning Questions
+  HOWSON: P. Howson, Due Diligence, The Critical Stage in M&A (Appendix A2 information request list, A5 legal checklist)
+  SAMPLE: Sample due diligence report, Annexure 1 (documents to be obtained) and Annexure 3
+  ISSUES: Bloomberg sample M&A due diligence issues report
+  FINDD: Financial due diligence notes (Indian practice)
+  AAA20: 20 key due diligence activities in an M&A transaction
+  PL: Practical Law, Due diligence for private mergers and acquisitions
+  CH3: Chapter 3, Due Diligence
+  UMBREX: Umbrex commercial due diligence playbook
+  MF: Mergers (ilide "mergers-final"), LOI and due diligence phases
+  IJLSI: Law journal article on due diligence (ilide "document")
+  THOMPSON: Thompson, M&A and Tender Offer Law and Strategies (2018), table of contents only
+  REVIEWER: Added on the reviewer's instruction (D4); not named in the reference materials
+
+categories:
+  - id: deal_documents
+    name: Deal documents and prior diligence
+    workstream: legal
+    items:
+      - id: transaction_agreement
+        name: Transaction agreement (merger agreement or scheme, share purchase, asset or business transfer)
+        doc_types: [merger_agreement, share_purchase_agreement, asset_purchase_agreement]
+        sources: [KH-SPA, THOMPSON]
+      - id: disclosure_schedule
+        name: Disclosure letter or disclosure schedules
+        doc_types: [disclosure_schedule]
+        sources: [KH-WI, KH-CLE1, AAA20, HOWSON, THOMPSON]
+      - id: updated_disclosure_letter
+        name: Updated disclosure letter at closing
+        stage: pre_closing
+        detect: manual
+        sources: [KH-WI, THOMPSON]
+      - id: term_sheet
+        name: Signed term sheet or letter of intent (exclusivity and due diligence timetable)
+        patterns: ['\bterm\s+sheet\b', '\bletter\s+of\s+intent\b', '\bheads\s+of\s+terms\b', '\bmemorandum\s+of\s+understanding\b']
+        stage: pre_signing
+        sources: [KH-TS, ROEDL, MF, UMBREX]
+      - id: confidentiality_agreement
+        name: Confidentiality agreement (NDA) and individual undertakings
+        patterns: ['\b(?:non-?disclosure|confidentiality)\s+(?:agreement|undertaking)\b']
+        stage: pre_signing
+        sources: [KH-TS, KH-SEL, NIL, HOWSON]
+      - id: information_memorandum
+        name: Information memorandum and management presentation
+        patterns: ['\binformation\s+memorandum\b', '\bmanagement\s+presentation\b']
+        sources: [KH-BUY, HOWSON]
+      - id: prior_dd_reports
+        name: Previous due diligence and vendor due diligence reports
+        patterns: ['\b(?:vendor\s+)?due\s+diligence\s+report\b']
+        sources: [KH-BUY, KH-SEL]
+      - id: past_transactions
+        name: Agreements for acquisitions, disposals and joint ventures in the look-back period
+        lookback: 6
+        detect: manual
+        sources: [HOWSON, AAA20, KH-CLE2]
+      - id: broker_engagements
+        name: Investment banker, broker and finder engagement letters
+        detect: manual
+        rep: Brokers or Finders
+        sources: [SAMPLE, THOMPSON]
+
+  - id: corporate_secretarial
+    name: Corporate and secretarial
+    workstream: legal
+    items:
+      - id: charter_documents
+        name: Certificate of incorporation, memorandum and articles of association (or charter and bylaws)
+        patterns: ['\bcertificate\s+of\s+incorporation\b', '\bmemorandum\s+of\s+association\b', '\barticles\s+of\s+(?:incorporation|association)\b', '\bby-?laws\b']
+        rep: Organization, Standing and Power
+        sources: [KH-CLE2, NIL, TG, BING, SAMPLE, HOWSON]
+      - id: group_structure
+        name: Group and shareholding structure chart, list of subsidiaries and chain to the ultimate beneficial owner
+        patterns: ['\b(?:group|shareholding|corporate)\s+structure\b', '\blist\s+of\s+subsidiaries\b']
+        rep: Subsidiaries
+        sources: [KH-CLE2, HOWSON, SAMPLE]
+      - id: statutory_registers
+        name: Statutory registers (members, directors, charges) and stock ledger
+        patterns: ['\bregister\s+of\s+(?:members|directors|charges)\b', '\bstatutory\s+registers?\b', '\bstock\s+ledger\b']
+        sources: [KH-BUY, KH-CLE2, NIL, SAMPLE]
+      - id: minutes
+        name: Minutes of board, committee and shareholder meetings, and written resolutions
+        lookback: 5
+        patterns: ['\bminutes\s+of\s+(?:the\s+)?(?:meeting|board|annual|extraordinary|general)\b', '\bboard\s+resolutions?\b']
+        sources: [KH-CLE2, NIL, BING, AAA20, SAMPLE]
+      - id: roc_filings
+        name: Registrar of Companies filings, including annual returns (MGT-7), financial statements filed (AOC-4), charge filings (CHG-1), MGT-14 resolution filings and share capital filings
+        jurisdictions: [IN]
+        patterns: ['\bannual\s+return\b', '\bform\s+mgt-?(?:7|14)\b', '\bform\s+aoc-?4\b', '\bform\s+chg-?1\b', '\bregistrar\s+of\s+companies\b']
+        sources: [KH-BUY, SMV, FINDD, REVIEWER]
+      - id: capitalization_table
+        name: Capitalization table including ESOPs, warrants and convertible instruments
+        lookback: inception
+        patterns: ['\bcap(?:itali[sz]ation)?\s+table\b', '\bshareholding\s+pattern\b']
+        rep: Capital Structure
+        sources: [KH-CLE2, BING, SAMPLE, AAA20]
+      - id: share_title
+        name: Share capital history and title to shares (allotment and transfer records, share certificates or demat/benpos statement)
+        lookback: inception
+        patterns: ['\bshare\s+certificates?\b', '\bbenpos\b', '\bbeneficiary\s+position\b', '\bshare\s+capital\s+history\b']
+        rep: Capital Structure
+        sources: [KH-BUY, KH-CLE2, NIL, KH-WI]
+      - id: shareholder_agreements
+        name: Existing shareholders' agreements, side letters, subscription and joint venture agreements of the target
+        doc_types: [shareholders_agreement, investor_rights_agreement]
+        patterns: ['\b(?:securities|share)\s+subscription\s+agreement\b', '\bjoint\s+venture\s+agreement\b', '\bside\s+letter\b']
+        sources: [KH-CLE2, HOWSON, SAMPLE, AAA20]
+      - id: share_encumbrances
+        name: Pledges and encumbrances over shares; buy-back, buy-sell, pre-emption and first-refusal arrangements
+        detect: manual
+        rep: Capital Structure
+        sources: [HOWSON, BING, SAMPLE, AAA20, KH-WI]
+      - id: directors_officers
+        name: List of directors, officers and committees, and D&O protection arrangements
+        patterns: ['\blist\s+of\s+directors\b', '\bdirectors\s+and\s+officers\b']
+        sources: [BING, SAMPLE, HOWSON]
+      - id: related_party_transactions
+        name: Related party transactions, intra-group and shared-services arrangements, and insider interests
+        patterns: ['\brelated\s+party\s+transactions?\b', '\bintra-?group\s+(?:agreement|arrangement|services)\b']
+        rep: Affiliated Transactions
+        sources: [KH-CLE2, CH, AAA20, BING, KH-TS]
+      - id: public_company_filings
+        name: Public company disclosures (SEC filings, or SEBI and stock exchange disclosures, quarterly results and shareholding patterns)
+        condition: listed_target
+        detect: manual
+        rep: SEC Documents
+        sources: [KH-BUY, CH, BING]
+
+  - id: financing
+    name: Financing arrangements
+    workstream: legal
+    items:
+      - id: facility_agreements
+        name: Loan and facility agreements, debt securities and lines of credit
+        patterns: ['\b(?:facility|loan|credit)\s+agreement\b', '\bdebenture\s+trust\s+deed\b', '\bsanction\s+letter\b']
+        sources: [KH-CLE2, KH-SPA, BING, HOWSON, FINDD]
+      - id: security_documents
+        name: Security documents (deeds of hypothecation, mortgage deeds) and details of charges created and satisfied
+        patterns: ['\bdeed\s+of\s+hypothecation\b', '\bmortgage\s+deed\b', '\b(?:details|particulars)\s+of\s+charges?\b']
+        sources: [KH-CLE2, NIL, HOWSON]
+      - id: guarantees_comfort
+        name: Guarantees given or received and letters of comfort
+        patterns: ['\bdeed\s+of\s+guarantee\b', '\bguarantee\s+agreement\b', '\bletters?\s+of\s+comfort\b']
+        sources: [KH-CLE2, ICAI, HOWSON, FINDD]
+      - id: intercompany_loans
+        name: Inter-company loans and evidence of their corporate-law compliance
+        detect: manual
+        sources: [KH-CLE2, HOWSON]
+      - id: lender_correspondence
+        name: Covenant compliance certificates, lender correspondence and lender no-default confirmations
+        detect: manual
+        sources: [HOWSON, FINDD, KH-SPA]
+      - id: bank_accounts
+        name: List of bank accounts and bank statements
+        patterns: ['\bbank\s+statements?\b', '\blist\s+of\s+bank\s+accounts\b']
+        rep: Bank Accounts
+        sources: [BING, IJLSI, THOMPSON]
+
+  - id: material_contracts
+    name: Material contracts
+    workstream: legal
+    items:
+      - id: material_contracts_schedule
+        name: Schedule of material contracts above the agreed materiality threshold
+        patterns: ['\b(?:schedule|list)\s+of\s+material\s+contracts\b', '\bmaterial\s+contracts\b']
+        rep: Material Agreements
+        sources: [KH-CLE2, PL, HOWSON, AAA20]
+      - id: top_customer_contracts
+        name: Top customer contracts with revenue by customer
+        patterns: ['\bcustomer\s+agreement\b', '\bmaster\s+services?\s+agreement\b']
+        rep: List of Customers and Suppliers
+        sources: [KH-BUY, AAA20, HOWSON, KH-SEL]
+      - id: supplier_contracts
+        name: Key supplier, purchase and outsourcing contracts
+        patterns: ['\bsupply\s+agreement\b', '\boutsourcing\s+agreement\b', '\bvendor\s+agreement\b']
+        rep: List of Customers and Suppliers
+        sources: [KH-CLE2, BING, HOWSON, SAMPLE]
+      - id: distribution_agreements
+        name: Distribution, dealer, agency and franchise agreements
+        patterns: ['\b(?:distribution|dealer(?:ship)?|agency|franchise)\s+agreement\b']
+        sources: [HOWSON, AAA20, NIL, SAMPLE]
+      - id: master_agreements
+        name: Umbrella or master agreements with template purchase orders and statements of work
+        patterns: ['\bstatement\s+of\s+work\b', '\bpurchase\s+order\s+terms\b']
+        sources: [KH-CLE2, KH-SEL]
+      - id: change_of_control_consents
+        name: Contracts needing counterparty consent on change of control or assignment, with consent status
+        detect: manual
+        rep: Authority, No Conflict and Required Consents
+        sources: [KH-SEL, KH-SPA, AAA20, PL, NIL]
+      - id: restrictive_agreements
+        name: Non-compete, exclusivity, most-favoured-nation and other restrictive agreements
+        patterns: ['\bnon-?compet(?:e|ition)\s+agreement\b', '\bexclusivity\s+agreement\b']
+        rep: No Restrictions on Business Activities
+        sources: [KH-CLE2, HOWSON, AAA20, PL]
+      - id: equipment_leases
+        name: Equipment and hire-purchase leases
+        patterns: ['\bequipment\s+lease\b', '\bhire\s+purchase\s+agreement\b']
+        sources: [AAA20, HOWSON, ISSUES]
+      - id: government_contracts
+        name: Government contracts
+        condition: government_business
+        detect: manual
+        sources: [ISSUES, BING]
+      - id: powers_of_attorney
+        name: Powers of attorney granted by the target
+        patterns: ['\bpower\s+of\s+attorney\b']
+        rep: No Power of Attorney
+        sources: [AAA20, SAMPLE, THOMPSON]
+      - id: contract_stamping
+        name: Stamping and execution status of material contracts
+        jurisdictions: [IN]
+        detect: manual
+        sources: [KH-SPA, KH-CLE2]
+
+  - id: regulatory
+    name: Regulatory, licences and permits
+    workstream: legal
+    items:
+      - id: permits_licences
+        name: Licences, permits, registrations and consents held, by location, with validity
+        patterns: ['\bpermit\b', '\blicen[cs]e\s+(?:no\.|number|certificate)\b', '\bregistration\s+certificate\b']
+        expires: true
+        rep: Compliance with Applicable Laws
+        sources: [KH-CLE2, KH-BUY, BING, HOWSON, SMV]
+      - id: sector_approvals
+        name: Sector-regulator approvals and change-of-control approvals or intimations (e.g. RBI for NBFCs, IRDAI, TRAI)
+        condition: regulated_sector
+        detect: manual
+        sources: [KH-SPA, CH, KH-CLE2]
+      - id: regulatory_correspondence
+        name: Regulator inspection reports, notices, show-cause notices and correspondence
+        patterns: ['\bshow\s+cause\s+notice\b', '\binspection\s+report\b']
+        rep: Compliance with Applicable Laws
+        sources: [AAA20, HOWSON, ICAI, ISSUES]
+      - id: compliance_manuals
+        name: Compliance policies and manuals
+        patterns: ['\bcompliance\s+(?:manual|policy)\b']
+        sources: [SAMPLE, HOWSON]
+      - id: export_unit_approvals
+        name: SEZ or STPI unit approvals and Softex filings
+        jurisdictions: [IN]
+        condition: export_unit
+        detect: manual
+        sources: [KH-BUY, CH3]
+
+  - id: foreign_investment
+    name: Foreign investment (FDI and FEMA)
+    workstream: legal
+    items:
+      - id: fema_filings
+        name: FC-GPR and FC-TRS filings for every issue and transfer involving a non-resident
+        jurisdictions: [IN]
+        condition: foreign_investment
+        lookback: inception
+        patterns: ['\bfc-?gpr\b', '\bfc-?trs\b']
+        sources: [KH-BUY, NIL]
+      - id: fema_valuations
+        name: Valuation reports for issues and transfers to or from non-residents
+        jurisdictions: [IN]
+        condition: foreign_investment
+        patterns: ['\bvaluation\s+report\b.{0,80}\bnon-?resident\b', '\bfair\s+market\s+value\s+certificate\b']
+        sources: [CH, KH-TAX]
+      - id: fdi_approvals
+        name: Sectoral cap and route analysis, government or RBI approvals, and any compounding applications
+        jurisdictions: [IN]
+        condition: foreign_investment
+        detect: manual
+        sources: [NIL, CH, MAL]
+      - id: overseas_subsidiary_filings
+        name: RBI filings for overseas subsidiaries and evidence that foreign receivables were realised on time
+        jurisdictions: [IN]
+        condition: foreign_investment
+        detect: manual
+        sources: [KH-BUY, KH-SEL]
+
+  - id: competition
+    name: Competition
+    workstream: legal
+    items:
+      - id: prior_antitrust_matters
+        name: Prior merger-control filings, competition inquiries and trade association memberships
+        detect: manual
+        sources: [AAA20, HOWSON, NIL]
+
+  - id: employment
+    name: Employment and benefits
+    workstream: legal
+    items:
+      - id: employee_census
+        name: Headcount by type, location and grade, including contract labour
+        patterns: ['\bemployee\s+census\b', '\bheadcount\b']
+        rep: Labor and Employment
+        sources: [KH-CLE2, BING, HOWSON]
+      - id: employment_contracts
+        name: Standard-form and key employee employment contracts (non-compete, non-solicit, severance terms)
+        patterns: ['\bemployment\s+(?:agreement|contract)\b', '\bappointment\s+letter\b']
+        rep: Labor and Employment
+        sources: [KH-CLE2, BING, HOWSON, AAA20, KH-SPA]
+      - id: hr_policies
+        name: Employee handbook and HR policies, including the POSH policy
+        patterns: ['\bemployee\s+handbook\b', '\bhr\s+polic(?:y|ies)\b', '\bposh\s+policy\b']
+        sources: [KH-CLE2, ISSUES, HOWSON, BING]
+      - id: labour_compliance
+        name: Labour law registrations, filings and returns (PF, ESI, Shops and Establishments, CLRA contractor licences, professional tax, bonus, gratuity)
+        jurisdictions: [IN]
+        patterns: ['\bprovident\s+fund\b', '\bshops\s+and\s+establishments?\b', '\bcontract\s+labou?r\b']
+        sources: [KH-CLE2, ICAI, NIL, FINDD]
+      - id: employment_registers
+        name: Employment registers and records
+        detect: manual
+        sources: [KH-BUY]
+      - id: retirement_benefit_valuations
+        name: Actuarial valuations of gratuity, pension and other retirement benefits
+        patterns: ['\bactuarial\s+(?:valuation|report)\b']
+        rep: Benefit Plans
+        sources: [ICAI, BING, HOWSON, AAA20]
+      - id: equity_plans
+        name: ESOP and stock option plans, grants and exercise records
+        patterns: ['\b(?:esop|employee\s+stock\s+option)\s+(?:plan|scheme)\b', '\bstock\s+option\s+plan\b']
+        rep: Benefit Plans
+        sources: [KH-BUY, BING, ICAI, SAMPLE]
+      - id: us_benefit_plans
+        name: Retirement and welfare benefit plans (401(k), pension, health), trustee reports, IRS determination letters and Form 5500
+        jurisdictions: [US]
+        patterns: ['\b401\s?\(k\)', '\bform\s+5500\b', '\bdetermination\s+letter\b', '\bbenefit\s+plans?\b']
+        rep: Benefit Plans
+        sources: [BING, AAA20]
+      - id: change_of_control_payments
+        name: Change-of-control payments, golden parachutes, retention and severance arrangements
+        detect: manual
+        rep: Benefit Plans
+        sources: [BING, AAA20, HOWSON]
+      - id: union_agreements
+        name: Union and collective bargaining agreements, and trade union details
+        patterns: ['\b(?:collective\s+bargaining|union)\s+agreement\b', '\bwage\s+settlement\b']
+        rep: Labor and Employment
+        sources: [KH-CLE2, BING, HOWSON, AAA20]
+      - id: contractor_agreements
+        name: Independent contractor and consultant agreements
+        patterns: ['\b(?:consultancy|consulting|independent\s+contractor)\s+agreement\b']
+        sources: [ISSUES, IJLSI, HOWSON]
+
+  - id: intellectual_property
+    name: Intellectual property
+    workstream: legal
+    items:
+      - id: ip_register
+        name: Schedule of registered and applied-for IP (patents, trademarks, copyrights, designs, domain names)
+        patterns: ['\bintellectual\s+property\s+(?:schedule|register|report)\b', '\bpatent\s+(?:schedule|portfolio)\b', '\btrade\s?mark\s+(?:schedule|register)\b']
+        rep: Intellectual Property
+        sources: [KH-CLE2, SMV, HOWSON, BING, SAMPLE]
+      - id: ip_assignments
+        name: Chain of IP assignment, including employee and consultant invention assignment agreements
+        patterns: ['\b(?:ip|intellectual\s+property|invention)\s+assignment\b', '\bdeed\s+of\s+assignment\b']
+        rep: Intellectual Property
+        sources: [KH-CLE2, NIL, AAA20]
+      - id: ip_licences
+        name: IP licences in and out, and royalty agreements
+        patterns: ['\b(?:trademark|patent|technology|software)\s+licen[cs]e\s+agreement\b', '\broyalty\s+agreement\b']
+        rep: Intellectual Property
+        sources: [KH-CLE2, HOWSON, BING]
+      - id: software_licences
+        name: Third-party and open-source software licences
+        detect: manual
+        sources: [KH-CLE2, AAA20, HOWSON]
+      - id: ip_disputes
+        name: Infringement claims, demand letters and oppositions, in either direction
+        detect: manual
+        sources: [AAA20, HOWSON]
+
+  - id: real_estate
+    name: Real estate
+    workstream: legal
+    items:
+      - id: property_schedule
+        name: Schedule of owned and leased premises
+        patterns: ['\bschedule\s+of\s+(?:properties|premises)\b', '\breal\s+property\s+schedule\b']
+        rep: Properties and Sufficiency of Assets
+        sources: [HOWSON, SAMPLE, BING]
+      - id: title_documents
+        name: Title documents for owned property, and title search or report
+        patterns: ['\btitle\s+(?:deed|report|search|commitment)\b', '\bsale\s+deed\b', '\bconveyance\s+deed\b']
+        rep: Properties and Sufficiency of Assets
+        sources: [NIL, FINDD, BING, KH-BUY]
+      - id: leases
+        name: Leases and subleases of premises
+        patterns: ['\blease\s+(?:agreement|deed)\b', '\bsub-?lease\b']
+        rep: Properties and Sufficiency of Assets
+        sources: [NIL, ICAI, KH-BUY, SAMPLE]
+      - id: land_use_permits
+        name: Land use permits, and the stamp duty and registration status of property documents
+        jurisdictions: [IN]
+        detect: manual
+        sources: [KH-CLE2, MAL]
+      - id: property_encumbrances
+        name: Encumbrance certificates, and mortgages, liens and encumbrances on property, including sub-registrar searches
+        patterns: ['\bencumbrance\s+certificate\b']
+        detect: manual
+        sources: [ICAI, KH-BUY, FINDD, BING, REVIEWER]
+      - id: property_valuations
+        name: Property valuations and appraisals
+        patterns: ['\bvaluation\s+(?:report|certificate)\b.{0,40}\b(?:land|property|building)\b', '\bappraisal\s+report\b']
+        sources: [HOWSON, BING, KH-TAX]
+
+  - id: litigation
+    name: Litigation and disputes
+    workstream: legal
+    items:
+      - id: litigation_schedule
+        name: Schedule of pending and threatened litigation, arbitration and regulatory proceedings (nature, quantum, stage)
+        patterns: ['\blitigation\s+(?:summary|schedule|report|memorandum)\b', '\blegal\s+proceedings\b']
+        rep: Litigation
+        sources: [KH-CLE2, NIL, BING, HOWSON, SAMPLE]
+      - id: litigation_search
+        name: Independent litigation search report on the target and its promoters (courts, tribunals, enforcement agencies)
+        patterns: ['\blitigation\s+search\b', '\bsearch\s+report\b']
+        sources: [KH-BUY, KH-CLE2]
+      - id: notices_demands
+        name: Notices, show-cause notices and demands received
+        detect: manual
+        sources: [NIL, ICAI, KH-CLE2]
+      - id: settlements_orders
+        name: Settlement agreements, judgments, orders and injunctions
+        lookback: 6
+        patterns: ['\bsettlement\s+agreement\b', '\bconsent\s+(?:order|decree)\b']
+        sources: [BING, SAMPLE, HOWSON]
+      - id: auditor_legal_letters
+        name: Letters from attorneys to the independent auditors, and legal expense by firm
+        jurisdictions: [US]
+        lookback: 3
+        detect: manual
+        sources: [BING]
+      - id: lien_judgment_searches
+        name: Lien, judgment and UCC searches
+        jurisdictions: [US]
+        patterns: ['\bucc\s+search\b', '\blien\s+search\b', '\bjudgment\s+search\b']
+        sources: [BING, ISSUES, FINDD]
+
+  - id: environment
+    name: Environment, health and safety
+    workstream: legal
+    items:
+      - id: environmental_consents
+        name: Consent to Establish and Consent to Operate (Air and Water Acts), hazardous waste, e-waste and groundwater permissions
+        jurisdictions: [IN]
+        condition: manufacturing
+        patterns: ['\bconsent\s+to\s+(?:establish|operate)\b', '\bhazardous\s+waste\b']
+        expires: true
+        rep: Environmental
+        sources: [KH-CLE2, KH-SEL, KH-BUY]
+      - id: environmental_reports
+        name: Environmental impact assessments, past environmental reports and site assessments
+        patterns: ['\benvironmental\s+impact\s+assessment\b', '\bphase\s+(?:i|1|ii|2)\s+environmental\b', '\benvironmental\s+(?:audit|report)\b']
+        rep: Environmental
+        sources: [KH-CLE2, BING, HOWSON]
+      - id: environmental_notices
+        name: Environmental notices, violations, prosecutions and regulator correspondence
+        detect: manual
+        rep: Environmental
+        sources: [HOWSON, BING]
+      - id: ehs_technical_dd
+        name: EHS survey and technical due diligence of plants
+        condition: manufacturing
+        patterns: ['\behs\s+(?:survey|audit|report)\b', '\btechnical\s+due\s+diligence\b']
+        sources: [KH-SEL, KH-TS]
+
+  - id: data_protection_it
+    name: Data protection, cyber and IT
+    workstream: legal
+    items:
+      - id: privacy_framework
+        name: Privacy notices, consent records and data retention and deletion policy
+        patterns: ['\bprivacy\s+(?:policy|notice)\b', '\bdata\s+retention\s+policy\b']
+        sources: [NIL, ISSUES]
+      - id: processor_agreements
+        name: Data processing agreements with processors and vendors
+        patterns: ['\bdata\s+processing\s+(?:agreement|addendum)\b']
+        sources: [NIL]
+      - id: breach_history
+        name: Data breach and cyber incident history, with regulator notifications made
+        detect: manual
+        sources: [KH-BUY, NIL, ISSUES]
+      - id: security_assessments
+        name: Information security policies, vulnerability and penetration test results and security audit reports
+        patterns: ['\b(?:information|cyber)\s+security\s+policy\b', '\bpenetration\s+test\b', '\bsecurity\s+audit\b']
+        sources: [CH3, ISSUES, BING]
+      - id: it_systems
+        name: IT systems list, owned versus licensed software, outsourcing and disaster recovery arrangements
+        detect: manual
+        sources: [BING, HOWSON, KH-SEL]
+
+  - id: insurance
+    name: Insurance
+    workstream: legal
+    items:
+      - id: insurance_policies
+        name: Current insurance policies (cover, insurer, expiry), including D&O, key-person and product liability
+        patterns: ['\binsurance\s+(?:policy|policies|schedule|certificate)\b', '\bcertificate\s+of\s+insurance\b']
+        expires: true
+        rep: Insurance
+        sources: [KH-CLE2, BING, HOWSON, AAA20, SAMPLE]
+      - id: insurance_claims
+        name: Claims history (approved and rejected) and loss runs
+        patterns: ['\bloss\s+runs?\b', '\bclaims?\s+history\b']
+        rep: Insurance
+        sources: [KH-CLE2, BING]
+
+  - id: tax
+    name: Tax
+    workstream: tax
+    items:
+      - id: tax_returns
+        name: Income tax returns for the look-back period
+        lookback: 5
+        patterns: ['\b(?:income\s+)?tax\s+returns?\b', '\bform\s+1120\b']
+        rep: Taxes
+        sources: [TG, PEB, AAA20, BING]
+      - id: tax_assessments
+        name: Assessment orders, appeals and pending tax proceedings (status, amount, likelihood of an adverse claim)
+        patterns: ['\bassessment\s+order\b', '\bnotice\s+of\s+(?:demand|assessment)\b']
+        rep: Taxes
+        sources: [ICAI, KH-TAX, SMV, KH-WI]
+      - id: indirect_tax
+        name: GST returns, customs and other indirect tax records, and disputed assessments
+        patterns: ['\bgst\b.{0,30}\breturns?\b', '\bgstr-?\d', '\bgoods\s+and\s+services\s+tax\b', '\bcustoms\s+duty\b']
+        rep: Taxes
+        sources: [SMV, ICAI, FINDD, REVIEWER]
+      - id: tax_audit_reports
+        name: Tax audit reports
+        jurisdictions: [IN]
+        patterns: ['\btax\s+audit\s+report\b', '\bform\s+3cd\b']
+        sources: [FINDD, ROEDL]
+      - id: transfer_pricing
+        name: Transfer pricing documentation and intra-group pricing policies
+        patterns: ['\btransfer\s+pricing\b']
+        sources: [ROEDL, BING, HOWSON, KH-TAX]
+      - id: withholding_tax
+        name: Withholding tax (TDS/TCS) compliance and PAN/TAN registrations
+        jurisdictions: [IN]
+        detect: manual
+        sources: [KH-TAX]
+      - id: tax_attributes
+        name: Tax losses and credits carried forward, and the effect of change of control on them
+        detect: manual
+        sources: [KH-SEL, ROEDL, AAA20, BING]
+      - id: tax_rulings
+        name: Tax rulings, clearances, incentives and statute-of-limitation waivers
+        detect: manual
+        sources: [BING, HOWSON, AAA20]
+      - id: transaction_tax_deliverables
+        name: Section 281 no-objection or CA certificate, valuations of land, business and shares, and tax opinion for a non-resident seller
+        jurisdictions: [IN]
+        stage: pre_closing
+        detect: manual
+        sources: [KH-TAX]
+
+  - id: financial
+    name: Financial and accounting
+    workstream: financial
+    items:
+      - id: financial_statements
+        name: Audited financial statements for the look-back period
+        lookback: 3
+        doc_types: [financial_statements]
+        rep: Financial Statements
+        sources: [KH-CLE2, PEB, BING, HOWSON, SAMPLE]
+      - id: management_accounts
+        name: Latest management accounts and MIS, and monthly or quarterly results since the last audit
+        patterns: ['\bmanagement\s+accounts\b', '\bmis\s+report\b', '\bquarterly\s+results\b']
+        sources: [HOWSON, KH-TS, FINDD, BING]
+      - id: auditor_reports
+        name: Auditors' reports, management letters and internal audit reports
+        patterns: ['\bmanagement\s+letter\b', '\binternal\s+audit\s+report\b', '\bauditors?[’'']?\s+report\b']
+        sources: [HOWSON, BING, SAMPLE]
+      - id: budgets_projections
+        name: Budgets, business plan and projections, with assumptions
+        patterns: ['\bbusiness\s+plan\b', '\bfinancial\s+projections\b', '\bannual\s+budget\b']
+        sources: [ICAI, BING, HOWSON, UMBREX]
+      - id: receivables_payables
+        name: Ageing of receivables and schedules of debtors and creditors
+        patterns: ['\bageing\s+(?:of\s+)?(?:receivables|debtors)\b', '\breceivables?\s+ageing\b']
+        rep: Receivables and Payables
+        sources: [BK, BING, IJLSI, HOWSON]
+      - id: contingent_liabilities
+        name: Contingent liabilities and off-balance-sheet commitments
+        detect: manual
+        rep: No Undisclosed Liabilities
+        sources: [KH-CLE2, HOWSON, BING, ICAI]
+      - id: capital_commitments
+        name: Capital commitments and capex budget
+        detect: manual
+        sources: [HOWSON, SAMPLE, BK]
+      - id: fixed_asset_register
+        name: Fixed asset register and physical verification reports
+        patterns: ['\bfixed\s+asset\s+register\b']
+        sources: [FINDD, HOWSON]
+      - id: accounting_policies
+        name: Accounting policies manual and chart of accounts
+        patterns: ['\baccounting\s+(?:policies|manual)\b', '\bchart\s+of\s+accounts\b']
+        sources: [BING, HOWSON, ICAI]
+
+  - id: anti_corruption
+    name: Anti-corruption and government dealings
+    workstream: legal
+    items:
+      - id: abc_compliance
+        name: Anti-bribery and anti-corruption policies and any third-party anti-corruption diligence
+        patterns: ['\banti-?(?:bribery|corruption)\s+polic(?:y|ies)\b', '\bfcpa\s+(?:policy|compliance)\b']
+        rep: Certain Business Practices
+        sources: [KH-SEL, BING, PL, THOMPSON]
+      - id: government_dealings
+        name: Government business, lobbying and political contributions
+        jurisdictions: [US]
+        detect: manual
+        sources: [BING]
+
+  - id: commercial
+    name: Business and commercial inputs
+    workstream: commercial
+    items:
+      - id: organisation_chart
+        name: Organisation chart and list of key management
+        patterns: ['\borgani[sz]ation(?:al)?\s+chart\b']
+        sources: [BING, HOWSON, SAMPLE]
+      - id: product_warranties
+        name: Product catalogues, written warranties and warranty claim history
+        detect: manual
+        rep: Product Returns and Warranties
+        sources: [BING, HOWSON, THOMPSON]
+      - id: market_studies
+        name: Market and industry studies
+        patterns: ['\bmarket\s+(?:study|survey|report)\b', '\bindustry\s+report\b']
+        sources: [KH-SEL, FINDD, CH3, UMBREX]

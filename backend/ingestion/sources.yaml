@@ -1,0 +1,170 @@
+# Reference corpus manifest for the persistent `reference_kb` collection.
+#
+# Paths are relative to DATA_ROOT. jurisdiction is IN, US or general; synthesis never cites a
+# source whose jurisdiction differs from the contract's as authority (system.md rule 9).
+# Jurisdictions come from a term-count heuristic plus source-level judgement where the text
+# rarely names its jurisdiction (Khaitan slides and talks, ICAI). Review before launch.
+#
+# kind: markdown | transcript | pdf | benchmark
+
+sources:
+  # --- United States -----------------------------------------------------------------------
+  - path: Parsed_Markdown_Knowledge/514386942-Mergers-Acquisitions-and-Tender-Offer-Law-and-Strategies-2018_parsed.md
+    kind: markdown
+    doc_type: book
+    jurisdiction: US
+  - path: Parsed_Markdown_Knowledge/ilide.info-due-diligence-for-private-mergers-and-acquisitions-pr_eff8a3435b541e0100666c00fa099740_parsed.md
+    kind: markdown
+    doc_type: practice_note   # Practical Law, USA (National/Federal)
+    jurisdiction: US
+  - path: Parsed_Markdown_Knowledge/ilide.info-aaa-20-key-due-diligence-activities-in-a-merger-and-acquisition-transaction-pr_dc38f58b679b32c2399ffedb0a6e2189_parsed.md
+    kind: markdown
+    doc_type: article         # Forbes, US practitioners
+    jurisdiction: US
+
+  # --- India -------------------------------------------------------------------------------
+  - path: Parsed_Markdown_Knowledge/877918232-M-A-Law-in-India_parsed.md
+    kind: markdown
+    doc_type: book
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Corporate M&A 2026 - India _ Global Practice Guides _ Chambers and Partners_parsed.md
+    kind: markdown
+    doc_type: practice_guide
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Corporate M&A 2026 - India _ Global Practice Guides _ Chambers and Partners1_parsed.md
+    kind: markdown
+    doc_type: practice_guide
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/How to Conduct Legal Due Diligence for M&A in India_parsed.md
+    kind: markdown
+    doc_type: article
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Legal Due Diligence in M&A India_ Complete Guide (2026)_parsed.md
+    kind: markdown
+    doc_type: article
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Roedl_Brochure_MA_India_parsed.md
+    kind: markdown
+    doc_type: practice_guide
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/comprehensive-legal-guide-mergers-amalgamations-india_parsed.md
+    kind: markdown
+    doc_type: practice_guide
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Due Diligence_icai_chapter16_parsed.md
+    kind: markdown
+    doc_type: practice_guide  # Institute of Chartered Accountants of India
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Due_Diligence_icai_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/599d6ed835390_parsed.md
+    kind: markdown
+    doc_type: slides          # Bankers' study circle, Chennai
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/ilide.info-chapter-3-due-diligence-pr_c5b14df21ced5c4780a841b7973415a7_parsed.md
+    kind: markdown
+    doc_type: thesis
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/ilide.info-document-pr_1298b5998706792c58ddd4b3ed70f197_parsed.md
+    kind: markdown
+    doc_type: article         # International Journal of Legal Science and Innovation
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/CLE on Due Diligence-28Sep2022 (Part 1) (2)_parsed.md
+    kind: markdown
+    doc_type: slides          # Khaitan & Co CLE
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/CLE on Due Diligence-29Sept2022 (Part 2) (2)_parsed.md
+    kind: markdown
+    doc_type: slides          # Khaitan & Co CLE
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_Buyer_Due_Diligence_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_Seller_Due_Diligence_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_SPA_Structure_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_Materiality_MAC_Clause_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_Tax_Issues_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_Term_Sheet_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: Parsed_Markdown_Knowledge/Khaitan_Warranties_Indemnities_Slides_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_Buyer_Due_Diligence_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_Seller_Due_Diligence_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_SPA_Structure_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_Materiality_MAC_Clause_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_Tax_Issues_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_Term_Sheet_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+  - path: "M&A reference /Khaitan Youtube Playlist reference/Khaitan_Warranties_Indemnities_Transcript.md"
+    kind: transcript
+    doc_type: transcript
+    jurisdiction: IN
+
+  # --- General (no single governing jurisdiction) ------------------------------------------
+  - path: "M&A reference /ilide.info-due-diligence-the-critical-stage-in-m-a-peter-howson-pr_c728f96f9b96291ebf02e298d5457303.pdf"
+    kind: pdf
+    doc_type: book            # Howson, UK-centred practice; extracted locally with PyMuPDF
+    jurisdiction: general
+  - path: Parsed_Markdown_Knowledge/ilide.info-baran-dogan-due-diligence-process-in-mergers-acquisitions-transactions-and-integ-pr_f8995c22f5bc6cc64010e0add030732c_parsed.md
+    kind: markdown
+    doc_type: thesis          # Tilburg LLM thesis
+    jurisdiction: general
+  - path: Parsed_Markdown_Knowledge/ilide.info-m-a-bundle-pr_35ced5867c38cb3457eaa77334c273cc_parsed.md
+    kind: markdown
+    doc_type: handbook
+    jurisdiction: general
+  - path: Parsed_Markdown_Knowledge/ilide.info-mergers-final-pr_e53c9726c98920c6ed3f938383271fcb_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: general
+  - path: Parsed_Markdown_Knowledge/ilide.info-financial-due-diligence-pr_fe20be9b53b9317434bc6b3f0a63ba7f_parsed.md
+    kind: markdown
+    doc_type: slides
+    jurisdiction: general
+
+  # --- Benchmark snippets (retrieval reference only; never ground truth) -------------------
+  - path: RiskNode_Benchmark_GroundTruth.json
+    kind: benchmark
+    doc_type: benchmark_snippet
+
+  # --- Excluded ----------------------------------------------------------------------------
+  - path: Parsed_Markdown_Knowledge/Create your free account_parsed.md
+    exclude: Legal500 account sign-up page, not reference material
+  - path: "M&A reference /Extracted_MA_Contracts"
+    exclude: contracts (and 8-K cover documents), not reference material; uploaded as matter documents instead

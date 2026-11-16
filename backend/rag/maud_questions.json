@@ -1,0 +1,1201 @@
+[
+ {
+  "id": "q87b5526a",
+  "dimension": "conditions_precedent",
+  "maud_question": "Absence of Litigation Closing Condition: Governmental v. Non-Governmental-Answer",
+  "text": "Absence of Litigation Closing Condition: Governmental v. Non-Governmental",
+  "clause_type": "Absence of Litigation Closing Condition",
+  "multi": false,
+  "options": [
+   "Governmental litigation only",
+   "Non-Governmental & governmental litigation"
+  ]
+ },
+ {
+  "id": "q9f4ed041",
+  "dimension": "conditions_precedent",
+  "maud_question": "Absence of Litigation Closing Condition: Pending v. Threatened v. Threatened in Writing-Answer",
+  "text": "Absence of Litigation Closing Condition: Pending v. Threatened v. Threatened in Writing",
+  "clause_type": "Absence of Litigation Closing Condition",
+  "multi": false,
+  "options": [
+   "Pending",
+   "Pending or threatened (without \"writing\" requirement)",
+   "Pending or threatened in writing"
+  ]
+ },
+ {
+  "id": "q7818ce08",
+  "dimension": "conditions_precedent",
+  "maud_question": "Accuracy of Fundamental Target R&Ws-Types of R&Ws",
+  "text": "Accuracy of Fundamental Target R&Ws",
+  "clause_type": "Accuracy of Target R&W Closing Condition",
+  "multi": true,
+  "options": [
+   "Approval",
+   "Authority",
+   "Brokers' Fee",
+   "Capitalization-Other",
+   "Enforceability",
+   "No MAE",
+   "No-Conflict",
+   "Opinion of Financial Advisor",
+   "Organization",
+   "Other",
+   "Rights Agreement",
+   "Subsidiaries",
+   "Takeover Statutes",
+   "Tax"
+  ]
+ },
+ {
+  "id": "q197583e6",
+  "dimension": "conditions_precedent",
+  "maud_question": "Accuracy of Fundamental Target R&Ws: Bringdown Standard",
+  "text": "Accuracy of Fundamental Target R&Ws: Bringdown Standard",
+  "clause_type": "Accuracy of Target R&W Closing Condition",
+  "multi": false,
+  "options": [
+   "Accurate at another materiality standard (e.g., hybrid standard)",
+   "Accurate in all material respects",
+   "Accurate in all respects"
+  ]
+ },
+ {
+  "id": "q3733c7ec",
+  "dimension": "conditions_precedent",
+  "maud_question": "Accuracy of Target \"General\" R&W: Bringdown Standard Answer",
+  "text": "Accuracy of Target \"General\" R&W: Bringdown Standard Answer",
+  "clause_type": "Accuracy of Target R&W Closing Condition",
+  "multi": false,
+  "options": [
+   "All/The R&Ws accurate at MAE standard",
+   "All/The R&Ws accurate in all respects (repeating R&Ws)",
+   "Each R&W accurate at MAE standard",
+   "R&Ws accurate at another materiality standard (e.g., hybrid standard)"
+  ]
+ },
+ {
+  "id": "q9b44757c",
+  "dimension": "conditions_precedent",
+  "maud_question": "Accuracy of Target \"General\" R&W: Bringdown Timing Answer",
+  "text": "Accuracy of Target \"General\" R&W: Bringdown Timing Answer",
+  "clause_type": "Accuracy of Target R&W Closing Condition",
+  "multi": false,
+  "options": [
+   "At Closing Only",
+   "At Signing & At Closing"
+  ]
+ },
+ {
+  "id": "q323b8837",
+  "dimension": "conditions_precedent",
+  "maud_question": "Accuracy of Target Capitalization R&W (outstanding shares): Bringdown Standard Answer",
+  "text": "Accuracy of Target Capitalization R&W (outstanding shares): Bringdown Standard Answer",
+  "clause_type": "Accuracy of Target R&W Closing Condition",
+  "multi": false,
+  "options": [
+   "Accurate in all material respects",
+   "Accurate in all respects",
+   "Accurate in all respects with below-threshold carveout",
+   "Accurate in all respects with de minimis exception"
+  ]
+ },
+ {
+  "id": "qd759da5c",
+  "dimension": "conditions_precedent",
+  "maud_question": "Compliance with Target Covenant Closing Condition-Answer",
+  "text": "Compliance with Target Covenant Closing Condition",
+  "clause_type": "Compliance with Covenant Closing Condition",
+  "multi": false,
+  "options": [
+   "All Covenants",
+   "Each Covenant",
+   "Hybrid/Other Standard"
+  ]
+ },
+ {
+  "id": "q69e54de3",
+  "dimension": "conditions_precedent",
+  "maud_question": "Materiality/MAE Scrape applies to",
+  "text": "Materiality/MAE Scrape applies to",
+  "clause_type": "Accuracy of Target R&W Closing Condition",
+  "multi": true,
+  "options": [
+   "Capitalization R&Ws",
+   "General R&Ws",
+   "Specified R&Ws only",
+   "fundamental/Special R&Ws"
+  ]
+ },
+ {
+  "id": "q9b2ba32e",
+  "dimension": "deal_protection",
+  "maud_question": "\"Financial point of view\" is the sole consideration",
+  "text": "\"Financial point of view\" is the sole consideration",
+  "clause_type": "Superior Offer Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q1b0a1dec",
+  "dimension": "deal_protection",
+  "maud_question": "Acquisition Proposal Timing-Answer",
+  "text": "Acquisition Proposal Timing",
+  "clause_type": "Tail Period & Acquisition Proposal Details",
+  "multi": true,
+  "options": [
+   "Different Acquisition Proposal - Must be approved or not opposed (or another similar action) during Tail Period (no closing requirement)",
+   "Different Acquisition Proposal - Must be approved or not opposed (or another similar action) during Tail Period and transaction must close after Tail Period",
+   "Different Acquisition Proposal - Must sign during Tail Period (no closing requirement)",
+   "Different Acquisition Proposal - Must sign during Tail Period and close after Tail Period",
+   "Different Acquisition Proposal must close during Tail Period",
+   "Same Acquisition Proposal - Must be approved or not opposed (or another similar action) during Tail Period and transaction must close after Tail Period",
+   "Same Acquisition Proposal - Must be approved or not opposed to (or another similar action) during Tail Period (no closing requirement)",
+   "Same Acquisition Proposal - Must close during Tail Period",
+   "Same Acquisition Proposal - Must sign during Tail Period (no closing requirement)",
+   "Same Acquisition Proposal - Must sign during Tail Period and close after Tail Period"
+  ]
+ },
+ {
+  "id": "q67f3002f",
+  "dimension": "deal_protection",
+  "maud_question": "Acquisition Proposal required to be publicly disclosed-Answer",
+  "text": "Acquisition Proposal required to be publicly disclosed",
+  "clause_type": "Tail Period & Acquisition Proposal Details",
+  "multi": true,
+  "options": [
+   "No",
+   "“Publicly disclosed” requirement applies to Acquisition Proposal + Breach Trigger",
+   "“Publicly disclosed” requirement applies to Acquisition Proposal + No-Vote / MTC Failure Trigger",
+   "“Publicly disclosed” requirement applies to Acquisition Proposal + Outside Date Trigger"
+  ]
+ },
+ {
+  "id": "qba095565",
+  "dimension": "deal_protection",
+  "maud_question": "Acquisition Proposal required to be publicly disclosed-Answer (Y/N)",
+  "text": "Acquisition Proposal required to be publicly disclosed",
+  "clause_type": "Tail Period & Acquisition Proposal Details",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q0f00b894",
+  "dimension": "deal_protection",
+  "maud_question": "Acquisition Proposal required to be still pending-Answer (Y/N)",
+  "text": "Acquisition Proposal required to be still pending",
+  "clause_type": "Tail Period & Acquisition Proposal Details",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qeb210282",
+  "dimension": "deal_protection",
+  "maud_question": "Additional matching rights period for modifications (COR)-Answer",
+  "text": "Additional matching rights period for modifications (COR)",
+  "clause_type": "Agreement provides for matching rights in connection with COR",
+  "multi": false,
+  "options": [
+   "2 business days or less",
+   "3 business days",
+   "3 days",
+   "4 business days",
+   "5 business days",
+   "> 5 business days",
+   "None"
+  ]
+ },
+ {
+  "id": "q7155f1be",
+  "dimension": "deal_protection",
+  "maud_question": "Additional matching rights period for modifications (FTR)-Answer",
+  "text": "Additional matching rights period for modifications (FTR)",
+  "clause_type": "Agreement provides for matching rights in connection with FTR",
+  "multi": false,
+  "options": [
+   "2 business days or less",
+   "3 business days",
+   "3 days",
+   "4 business days",
+   "5 business days",
+   ">5 business days"
+  ]
+ },
+ {
+  "id": "q6de2db4b",
+  "dimension": "deal_protection",
+  "maud_question": "Breach of Meeting Covenant required to be willful, material and/or intentional",
+  "text": "Breach of Meeting Covenant required to be willful, material and/or intentional",
+  "clause_type": "Breach of Meeting Covenant",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q59303d72",
+  "dimension": "deal_protection",
+  "maud_question": "Breach of No Shop required to be willful, material and/or intentional",
+  "text": "Breach of No Shop required to be willful, material and/or intentional",
+  "clause_type": "Breach of No Shop",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q4c7e8301",
+  "dimension": "deal_protection",
+  "maud_question": "COR permitted in response to Intervening Event",
+  "text": "COR permitted in response to Intervening Event",
+  "clause_type": "Fiduciary exception to COR covenant",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qa2b1ca3a",
+  "dimension": "deal_protection",
+  "maud_question": "COR permitted with board fiduciary determination only",
+  "text": "COR permitted with board fiduciary determination only",
+  "clause_type": "Fiduciary exception to COR covenant",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q17db6b7b",
+  "dimension": "deal_protection",
+  "maud_question": "COR standard (board determination only)-answer",
+  "text": "COR standard (board determination only)-answer",
+  "clause_type": "Fiduciary exception to COR covenant",
+  "multi": false,
+  "options": [
+   "\"Reasonably likely/expected breach\" of fiduciary duties",
+   "\"Reasonably likely/expected to be inconsistent\" with fiduciary duties",
+   "More likely than not violate fiduciary duties",
+   "Other specified standard"
+  ]
+ },
+ {
+  "id": "q8341ea54",
+  "dimension": "deal_protection",
+  "maud_question": "COR standard (intervening event)",
+  "text": "COR standard (intervening event)",
+  "clause_type": "Fiduciary exception to COR covenant",
+  "multi": false,
+  "options": [
+   "\"Breach\" of fiduciary duties",
+   "\"Inconsistent\" with fiduciary duties",
+   "\"Reasonably likely/expected breach\" of fiduciary duties",
+   "\"Reasonably likely/expected to be inconsistent\" with fiduciary duties",
+   "\"Reasonably likely/expected violation\" of fiduciary duties",
+   "\"Required to comply\" with fiduciary duties",
+   "\"Violation\" of fiduciary duties",
+   "More likely than not violate fiduciary duties",
+   "Other specified standard"
+  ]
+ },
+ {
+  "id": "qcdae7f5c",
+  "dimension": "deal_protection",
+  "maud_question": "COR standard (superior offer)",
+  "text": "COR standard (superior offer)",
+  "clause_type": "Fiduciary exception to COR covenant",
+  "multi": false,
+  "options": [
+   "\"Breach\" of fiduciary duties",
+   "\"Inconsistent\" with fiduciary duties",
+   "\"Reasonably likely/expected breach\" of fiduciary duties",
+   "\"Reasonably likely/expected to be inconsistent\" with fiduciary duties",
+   "\"Reasonably likely/expected violation\" of fiduciary duties",
+   "\"Required to comply\" with fiduciary duties",
+   "\"Violation\" of fiduciary duties",
+   "More likely than not violate fiduciary duties",
+   "None",
+   "Other specified standard"
+  ]
+ },
+ {
+  "id": "qe64ddd16",
+  "dimension": "deal_protection",
+  "maud_question": "Definition contains a materiality standard (Y/N)",
+  "text": "Definition contains a materiality standard (Y/N)",
+  "clause_type": "Intervening Event Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q0268bea5",
+  "dimension": "deal_protection",
+  "maud_question": "Definition contains knowledge requirement - answer",
+  "text": "Definition contains knowledge requirement - answer",
+  "clause_type": "Intervening Event Definition",
+  "multi": false,
+  "options": [
+   "Known, but consequences unknown or not reasonably foreseeable, at signing",
+   "Known, but consequences unknown, at signing",
+   "Not known and not reasonably foreseeable at signing",
+   "Not known at signing"
+  ]
+ },
+ {
+  "id": "q647dc3c2",
+  "dimension": "deal_protection",
+  "maud_question": "Definition includes asset deals-Answer",
+  "text": "Definition includes asset deals",
+  "clause_type": "Superior Offer Definition",
+  "multi": false,
+  "options": [
+   "\"All or substantially all\"",
+   "50%",
+   "Greater than 50% but not \"all or substantially all\"",
+   "Less than 50%"
+  ]
+ },
+ {
+  "id": "q698c849f",
+  "dimension": "deal_protection",
+  "maud_question": "Definition includes stock deals-Answer",
+  "text": "Definition includes stock deals",
+  "clause_type": "Superior Offer Definition",
+  "multi": false,
+  "options": [
+   "\"All or substantially all\"",
+   "50%",
+   "Greater than 50% but not \"all or substantially all\"",
+   "Less than 50%"
+  ]
+ },
+ {
+  "id": "q3e7b9e2e",
+  "dimension": "deal_protection",
+  "maud_question": "FTR Triggers-Answer",
+  "text": "FTR Triggers",
+  "clause_type": "FTR Triggers",
+  "multi": false,
+  "options": [
+   "Superior Offer",
+   "Superior Offer, Intervening Event"
+  ]
+ },
+ {
+  "id": "q5f4564df",
+  "dimension": "deal_protection",
+  "maud_question": "Fiduciary exception:  Board determination standard-Answer (no-shop)",
+  "text": "Fiduciary exception:  Board determination standard",
+  "clause_type": "Fiduciary exception:  Board determination (no-shop)",
+  "multi": false,
+  "options": [
+   "\"Breach\" of fiduciary duties",
+   "\"Inconsistent\" with fiduciary duties",
+   "\"Reasonably likely/expected breach\" of fiduciary duties",
+   "\"Reasonably likely/expected to be inconsistent\" with fiduciary duties",
+   "\"Reasonably likely/expected violation\" of fiduciary duties",
+   "\"Required to comply\" with fiduciary duties",
+   "\"Violation\" of fiduciary duties",
+   "None",
+   "Other specified standard"
+  ]
+ },
+ {
+  "id": "q9b1fc4c8",
+  "dimension": "deal_protection",
+  "maud_question": "Fiduciary exception: Board determination trigger (no shop)-Answer",
+  "text": "Fiduciary exception: Board determination trigger (no shop)",
+  "clause_type": "Fiduciary exception:  Board determination (no-shop)",
+  "multi": false,
+  "options": [
+   "Acquisition Proposal only",
+   "Superior Offer, or Acquisition Proposal reasonably likely/expected to result in a Superior Offer"
+  ]
+ },
+ {
+  "id": "q5287935b",
+  "dimension": "deal_protection",
+  "maud_question": "Initial matching rights period (COR)-Answer",
+  "text": "Initial matching rights period (COR)",
+  "clause_type": "Agreement provides for matching rights in connection with COR",
+  "multi": false,
+  "options": [
+   "2 business days or less",
+   "3 business days",
+   "3 calendar days",
+   "4 business days",
+   "4 calendar days",
+   "5 business days",
+   "Greater than 5 business days"
+  ]
+ },
+ {
+  "id": "q06550810",
+  "dimension": "deal_protection",
+  "maud_question": "Initial matching rights period (FTR)-Answer",
+  "text": "Initial matching rights period (FTR)",
+  "clause_type": "Agreement provides for matching rights in connection with FTR",
+  "multi": false,
+  "options": [
+   "2 business days or less",
+   "3 business days",
+   "3 calendar days",
+   "4 business days",
+   "4 calendar days",
+   "5 business days",
+   "5 calendar days",
+   "Greater than 5 business days"
+  ]
+ },
+ {
+  "id": "q9ecbca6f",
+  "dimension": "deal_protection",
+  "maud_question": "Intervening Event - Required to Occur After Signing - answer",
+  "text": "Intervening Event - Required to Occur After Signing - answer",
+  "clause_type": "Intervening Event Definition",
+  "multi": false,
+  "options": [
+   "May occur or arise prior to signing",
+   "Must occur or arise after signing"
+  ]
+ },
+ {
+  "id": "q0bae4ff6",
+  "dimension": "deal_protection",
+  "maud_question": "Knowledge persons include Target management (intervening event)",
+  "text": "Knowledge persons include Target management (intervening event)",
+  "clause_type": "Intervening Event Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q74a7d83f",
+  "dimension": "deal_protection",
+  "maud_question": "Liability for breaches of no-shop by Target Representatives (Y/N)",
+  "text": "Liability for breaches of no-shop by Target Representatives (Y/N)",
+  "clause_type": "No-Shop",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q973ab4a9",
+  "dimension": "deal_protection",
+  "maud_question": "Liability standard for no-shop breach by Target Non-D&O Representatives",
+  "text": "Liability standard for no-shop breach by Target Non-D&O Representatives",
+  "clause_type": "No-Shop",
+  "multi": false,
+  "options": [
+   "Reasonable standard",
+   "Strict liability"
+  ]
+ },
+ {
+  "id": "q63b63e3b",
+  "dimension": "deal_protection",
+  "maud_question": "Limitations on FTR Exercise-Answer",
+  "text": "Limitations on FTR Exercise",
+  "clause_type": "Limitations on FTR Exercise",
+  "multi": true,
+  "options": [
+   "(Material) breach of other provisions of agreement",
+   "Any breach of no-shop",
+   "Breach of no-shop resulting in a Superior Offer",
+   "Material breach of no-shop",
+   "Material breach of no-shop resulting in a Superior Offer",
+   "Other"
+  ]
+ },
+ {
+  "id": "q48f66b20",
+  "dimension": "deal_protection",
+  "maud_question": "Number of additional matching rights periods for modifications (COR)",
+  "text": "Number of additional matching rights periods for modifications (COR)",
+  "clause_type": "Agreement provides for matching rights in connection with COR",
+  "multi": false,
+  "options": [
+   "Continuous matching right",
+   "None"
+  ]
+ },
+ {
+  "id": "qf3be2cf6",
+  "dimension": "deal_protection",
+  "maud_question": "Number of additional matching rights periods for modifications (FTR)",
+  "text": "Number of additional matching rights periods for modifications (FTR)",
+  "clause_type": "Agreement provides for matching rights in connection with FTR",
+  "multi": false,
+  "options": [
+   "Continuous matching right",
+   "None"
+  ]
+ },
+ {
+  "id": "qcf7f46ee",
+  "dimension": "deal_protection",
+  "maud_question": "Specific Performance-Answer",
+  "text": "Specific Performance",
+  "clause_type": "Specific Performance",
+  "multi": false,
+  "options": [
+   "\"entitled to seek\" specific performance",
+   "\"entitled to\" specific performance"
+  ]
+ },
+ {
+  "id": "q46c57768",
+  "dimension": "deal_protection",
+  "maud_question": "Tail Period Length-Answer",
+  "text": "Tail Period Length",
+  "clause_type": "Tail Period & Acquisition Proposal Details",
+  "multi": false,
+  "options": [
+   "12 months or longer",
+   "Other",
+   "within 12 months",
+   "within 9 months"
+  ]
+ },
+ {
+  "id": "qe18b0be1",
+  "dimension": "interim_covenants",
+  "maud_question": "Application of Buyer consent requirement (negative interim covenant)-Answer",
+  "text": "Application of Buyer consent requirement (negative interim covenant)",
+  "clause_type": "Negative interim operating covenant",
+  "multi": false,
+  "options": [
+   "Applies only to specified negative covenants",
+   "Applies to all negative covenants"
+  ]
+ },
+ {
+  "id": "q83bdac24",
+  "dimension": "interim_covenants",
+  "maud_question": "Buyer consent requirement (negative interim covenant)-Answer",
+  "text": "Buyer consent requirement (negative interim covenant)",
+  "clause_type": "Negative interim operating covenant",
+  "multi": false,
+  "options": [
+   "Consent may not be unreasonably withheld, conditioned or delayed",
+   "Flat consent"
+  ]
+ },
+ {
+  "id": "q2266e14f",
+  "dimension": "interim_covenants",
+  "maud_question": "Buyer consent requirement (ordinary course)-Answer",
+  "text": "Buyer consent requirement (ordinary course)",
+  "clause_type": "Ordinary course covenant",
+  "multi": false,
+  "options": [
+   "Consent may not be unreasonably withheld, conditioned or delayed",
+   "Flat consent"
+  ]
+ },
+ {
+  "id": "q38decf28",
+  "dimension": "interim_covenants",
+  "maud_question": "General Antitrust Efforts Standard-Answer",
+  "text": "General Antitrust Efforts Standard",
+  "clause_type": "General Antitrust Efforts Standard",
+  "multi": false,
+  "options": [
+   "Commercially reasonable efforts",
+   "Flat standard",
+   "Reasonable best efforts"
+  ]
+ },
+ {
+  "id": "q575076ce",
+  "dimension": "interim_covenants",
+  "maud_question": "Includes \"consistent with past practice\"",
+  "text": "Includes \"consistent with past practice\"",
+  "clause_type": "Ordinary course covenant",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q27b5468a",
+  "dimension": "interim_covenants",
+  "maud_question": "Negative Interim Covenant includes carveout for pandemic responses-Answer (Y/N)",
+  "text": "Negative Interim Covenant includes carveout for pandemic responses",
+  "clause_type": "Negative interim operating covenant",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q0313ac18",
+  "dimension": "interim_covenants",
+  "maud_question": "Ordinary Course Covenant includes carve-out for Pandemic responses-Answer (Y/N)",
+  "text": "Ordinary Course Covenant includes carve-out for Pandemic responses",
+  "clause_type": "Ordinary course covenant",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qa8a57a1d",
+  "dimension": "interim_covenants",
+  "maud_question": "Ordinary course efforts standard-Answer",
+  "text": "Ordinary course efforts standard",
+  "clause_type": "Ordinary course covenant",
+  "multi": false,
+  "options": [
+   "Commercially reasonable efforts",
+   "Flat covenant (no efforts standard)",
+   "Reasonable best efforts"
+  ]
+ },
+ {
+  "id": "q308b6a20",
+  "dimension": "material_adverse_change",
+  "maud_question": "\"Ability to consummate\" concept is subject to MAE carveouts",
+  "text": "\"Ability to consummate\" concept is subject to MAE carveouts",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qf51affda",
+  "dimension": "material_adverse_change",
+  "maud_question": "A/P/C application to-Answer",
+  "text": "A/P/C application to",
+  "clause_type": "MAE Definition",
+  "multi": true,
+  "options": [
+   "No",
+   "announcement",
+   "consummation",
+   "pendency"
+  ]
+ },
+ {
+  "id": "q259e58d4",
+  "dimension": "material_adverse_change",
+  "maud_question": "Action prohibited/omission required by the agreement-Answer",
+  "text": "Action prohibited/omission required by the agreement",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q36338bef",
+  "dimension": "material_adverse_change",
+  "maud_question": "Actions required under transaction agreement-Answer (Y/N)",
+  "text": "Actions required under transaction agreement",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q4523ee9d",
+  "dimension": "material_adverse_change",
+  "maud_question": "Actions taken by Buyer-Answer (Y/N)",
+  "text": "Actions taken by Buyer",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qc765a68e",
+  "dimension": "material_adverse_change",
+  "maud_question": "Actions taken with consent or approval of Buyer-Answer (Y/N)",
+  "text": "Actions taken with consent or approval of Buyer",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q4df622f8",
+  "dimension": "material_adverse_change",
+  "maud_question": "Announcement, pendency or consummation of deal (Y/N)",
+  "text": "Announcement, pendency or consummation of deal (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qce4b6567",
+  "dimension": "material_adverse_change",
+  "maud_question": "Change in Target's industry: subject to \"disproportionate impact\" modifier",
+  "text": "Change in Target's industry: subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q470a29ba",
+  "dimension": "material_adverse_change",
+  "maud_question": "Change in law (Y/N)",
+  "text": "Change in law (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q8429ef6e",
+  "dimension": "material_adverse_change",
+  "maud_question": "Change in law:  subject to \"disproportionate impact\" modifier",
+  "text": "Change in law:  subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q03d2777d",
+  "dimension": "material_adverse_change",
+  "maud_question": "Changes in GAAP or other accounting principles (Y/N)",
+  "text": "Changes in GAAP or other accounting principles (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qbae32d7f",
+  "dimension": "material_adverse_change",
+  "maud_question": "Changes in GAAP or other accounting principles:  subject to \"disproportionate impact\" modifier",
+  "text": "Changes in GAAP or other accounting principles:  subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q2fcb2283",
+  "dimension": "material_adverse_change",
+  "maud_question": "Changes in Target's industry (Y/N)",
+  "text": "Changes in Target's industry (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q12164e7b",
+  "dimension": "material_adverse_change",
+  "maud_question": "Changes in market price/trading volume of Target's securities or credit rating (Y/N)",
+  "text": "Changes in market price/trading volume of Target's securities or credit rating (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q70694922",
+  "dimension": "material_adverse_change",
+  "maud_question": "FLS (MAE) Standard-Answer",
+  "text": "FLS (MAE) Standard",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "\"Could\" (reasonably) be expected to",
+   "\"Would\"",
+   "\"Would\" (reasonably) be expected to",
+   "No",
+   "Other forward-looking standard"
+  ]
+ },
+ {
+  "id": "q956a8dec",
+  "dimension": "material_adverse_change",
+  "maud_question": "FLS (MAE) applies to",
+  "text": "FLS (MAE) applies to",
+  "clause_type": "MAE Definition",
+  "multi": true,
+  "options": [
+   "No",
+   "ability to consummate transaction",
+   "business and operation of Target"
+  ]
+ },
+ {
+  "id": "qe2e5739f",
+  "dimension": "material_adverse_change",
+  "maud_question": "Failure to meet projections (Y/N)",
+  "text": "Failure to meet projections (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qe1a3f5ca",
+  "dimension": "material_adverse_change",
+  "maud_question": "Failure to meet projections: subject to \"disproportionate impact\" modifier",
+  "text": "Failure to meet projections: subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qd3edb66d",
+  "dimension": "material_adverse_change",
+  "maud_question": "General economic and financial conditions (Y/N)",
+  "text": "General economic and financial conditions (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q51fe073b",
+  "dimension": "material_adverse_change",
+  "maud_question": "General economic and financial conditions: subject to \"disproportionate impact\" modifier",
+  "text": "General economic and financial conditions: subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qca2d175b",
+  "dimension": "material_adverse_change",
+  "maud_question": "General political and/or social conditions (Y/N)",
+  "text": "General political and/or social conditions (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q4fdc6dcb",
+  "dimension": "material_adverse_change",
+  "maud_question": "General political and/or social conditions:  subject to \"disproportionate impact\" modifier",
+  "text": "General political and/or social conditions:  subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q42612ba8",
+  "dimension": "material_adverse_change",
+  "maud_question": "MAE Forward looking standard (Y/N)",
+  "text": "MAE Forward looking standard (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q2621b8ff",
+  "dimension": "material_adverse_change",
+  "maud_question": "MAE applies to Target and subsidiaries (MAE)-Answer",
+  "text": "MAE applies to Target and subsidiaries (MAE)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "Applies to Target and subsidiaries \"taken as a whole\"",
+   "No"
+  ]
+ },
+ {
+  "id": "q82e54c9f",
+  "dimension": "material_adverse_change",
+  "maud_question": "MAE definition includes adverse impact on Target's ability to consummate (Y/N)",
+  "text": "MAE definition includes adverse impact on Target's ability to consummate (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q67d67bf6",
+  "dimension": "material_adverse_change",
+  "maud_question": "MAE definition includes reference to Target \"prospects\" (Y/N)",
+  "text": "MAE definition includes reference to Target \"prospects\" (Y/N)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q7ea876f5",
+  "dimension": "material_adverse_change",
+  "maud_question": "Matters listed on disclosure schedules-Answer (Y/N)",
+  "text": "Matters listed on disclosure schedules",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qe15a792d",
+  "dimension": "material_adverse_change",
+  "maud_question": "Pandemic or other public health event-Answer (Y/N)",
+  "text": "Pandemic or other public health event",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q30e8593b",
+  "dimension": "material_adverse_change",
+  "maud_question": "Pandemic or other public health event:  subject to \"disproportionate impact\" modifier",
+  "text": "Pandemic or other public health event:  subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qfd37c545",
+  "dimension": "material_adverse_change",
+  "maud_question": "Pandemic or other public health event: Specific reference to COVID-19",
+  "text": "Pandemic or other public health event: Specific reference to COVID-19",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q3394bd94",
+  "dimension": "material_adverse_change",
+  "maud_question": "Pandemic or other public health event: specific reference to pandemic-related governmental responses or measures",
+  "text": "Pandemic or other public health event: specific reference to pandemic-related governmental responses or measures",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qbb6fd683",
+  "dimension": "material_adverse_change",
+  "maud_question": "Relational language (MAE carveout)-Answer (Dropdown)",
+  "text": "Relational language (MAE carveout)",
+  "clause_type": "MAE Definition",
+  "multi": true,
+  "options": [
+   "\"Arising from/out of\"",
+   "\"Attributable to\"",
+   "\"Relating to\"",
+   "\"Resulting from\"",
+   "No",
+   "Other",
+   "Relational language varies among carveouts"
+  ]
+ },
+ {
+  "id": "q9d9634f8",
+  "dimension": "material_adverse_change",
+  "maud_question": "Relational language (MAE carveout)-Answer (Y/N)",
+  "text": "Relational language (MAE carveout)",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "qd8388c3a",
+  "dimension": "material_adverse_change",
+  "maud_question": "Relational language (MAE) applies to",
+  "text": "Relational language (MAE) applies to",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "All MAE carveouts",
+   "No",
+   "Some MAE carveouts"
+  ]
+ },
+ {
+  "id": "qbe53e9d9",
+  "dimension": "material_adverse_change",
+  "maud_question": "Target stockholder proceedings-Answer (Y/N)",
+  "text": "Target stockholder proceedings",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q3c0508f8",
+  "dimension": "material_adverse_change",
+  "maud_question": "Target's securities or credit rating: subject to \"disproportionate impact\" modifier",
+  "text": "Target's securities or credit rating: subject to \"disproportionate impact\" modifier",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q544b7e30",
+  "dimension": "material_adverse_change",
+  "maud_question": "W/N/A/F applies to-Answer",
+  "text": "W/N/A/F applies to",
+  "clause_type": "MAE Definition",
+  "multi": true,
+  "options": [
+   "\"act of God\"",
+   "Natural disaster",
+   "No",
+   "War or terrorism",
+   "force majeure"
+  ]
+ },
+ {
+  "id": "q21f46fc6",
+  "dimension": "material_adverse_change",
+  "maud_question": "W/N/A/F subject to \"disproportionate impact\"-Answer",
+  "text": "W/N/A/F subject to \"disproportionate impact\"",
+  "clause_type": "MAE Definition",
+  "multi": true,
+  "options": [
+   "\"act of God\"",
+   "Natural disaster",
+   "No",
+   "War or terrorism",
+   "force majeure"
+  ]
+ },
+ {
+  "id": "q04479f1f",
+  "dimension": "material_adverse_change",
+  "maud_question": "War, terrorism, natural disasters, \"acts of God\" or force majeure-Answer (Y/N)",
+  "text": "War, terrorism, natural disasters, \"acts of God\" or force majeure",
+  "clause_type": "MAE Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q37f4defc",
+  "dimension": "representations_and_warranties",
+  "maud_question": "Constructive Knowledge-Answer",
+  "text": "Constructive Knowledge",
+  "clause_type": "Knowledge Definition",
+  "multi": false,
+  "options": [
+   "Based on investigation or inquiry",
+   "Based on role"
+  ]
+ },
+ {
+  "id": "qc27a1dbd",
+  "dimension": "representations_and_warranties",
+  "maud_question": "Knowledge Definition limited to one or more identified persons-Answer (Y/",
+  "text": "Knowledge Definition limited to one or more identified persons-Answer (Y/",
+  "clause_type": "Knowledge Definition",
+  "multi": false,
+  "options": [
+   "No",
+   "Yes"
+  ]
+ },
+ {
+  "id": "q0f23d021",
+  "dimension": "representations_and_warranties",
+  "maud_question": "Knowledge Definition-Answer",
+  "text": "Knowledge Definition",
+  "clause_type": "Knowledge Definition",
+  "multi": false,
+  "options": [
+   "Actual knowledge",
+   "Constructive knowledge"
+  ]
+ }
+]

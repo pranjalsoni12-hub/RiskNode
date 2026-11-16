@@ -1,0 +1,213 @@
+MISTRAL_API_KEY not set; mistral left out of the chain
+CEREBRAS_API_KEY not set; cerebras left out of the chain
+2026/11/13 22:18:18 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:18:18 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.8.
+2026/11/13 22:18:18 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:18:30 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:18:30 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.7272727272727273.
+2026/11/13 22:18:30 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:20:15 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:20:15 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9375.
+2026/11/13 22:20:15 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+2026/11/13 22:20:38 WARNING dspy.predict.predict: Type mismatch for field 'target_threshold': expected float based on given Signature, but the provided value is incompatible: 1.0.
+2026/11/13 22:20:38 WARNING dspy.predict.predict: Type mismatch for field 'reward_value': expected float based on given Signature, but the provided value is incompatible: 0.9230769230769231.
+2026/11/13 22:20:38 WARNING dspy.predict.predict: Type mismatch for field 'module_names': expected list[str] based on given Signature, but the provided value is incompatible: [
+  "self"
+].
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~63846 tokens) fits no available public-eligible provider: deploy: prompt (~63846 tokens) exceeds input budget 32000; gemini: daily request limit reached (49/20); groq: prompt (~63846 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~63867 tokens) fits no available public-eligible provider: deploy: prompt (~63867 tokens) exceeds input budget 32000; gemini: daily request limit reached (49/20); groq: prompt (~63867 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 0: [risknode/public-chain] Prompt (~63933 tokens) fits no available public-eligible provider: deploy: prompt (~63933 tokens) exceeds input budget 32000; gemini: daily request limit reached (49/20); groq: prompt (~63933 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+Refine: Attempt failed with rollout id 1: [risknode/public-chain] Prompt (~63885 tokens) fits no available public-eligible provider: deploy: prompt (~63885 tokens) exceeds input budget 32000; gemini: daily request limit reached (49/20); groq: prompt (~63885 tokens) exceeds input budget 5000
+
+  To fix:
+    - Wait a moment and retry
+    - Retry with backoff in your application layer (lm15 never retries for you)
+    - Check the reported limits and deployment capacity; a 429 does not prove the endpoint is unsupported
+
+{
+  "contract": "contract_55",
+  "analysis": "done",
+  "error": null,
+  "indexed_s": 17,
+  "analysis_s": 367,
+  "chunks": 363,
+  "doc_type": "merger_agreement",
+  "findings": [
+    {
+      "dimension": "material_adverse_change",
+      "rating": "Green",
+      "clause_found": true,
+      "facts": 10,
+      "unverified_stored": 0,
+      "answers": 39,
+      "dropped_facts": 0,
+      "dropped_answers": 0,
+      "served_by": [
+        "deploy/zai-org/glm-5.3-flash"
+      ],
+      "certified": true
+    },
+    {
+      "dimension": "indemnification_and_baskets",
+      "rating": "Green",
+      "clause_found": true,
+      "facts": 8,
+      "unverified_stored": 0,
+      "answers": 0,
+      "dropped_facts": 2,
+      "dropped_answers": 0,
+      "served_by": [
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash"
+      ],
+      "certified": true
+    },
+    {
+      "dimension": "representations_and_warranties",
+      "rating": "Amber",
+      "clause_found": true,
+      "facts": 4,
+      "unverified_stored": 0,
+      "answers": 3,
+      "dropped_facts": 0,
+      "dropped_answers": 0,
+      "served_by": [
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash"
+      ],
+      "certified": true
+    },
+    {
+      "dimension": "conditions_precedent",
+      "rating": "Green",
+      "clause_found": true,
+      "facts": 9,
+      "unverified_stored": 0,
+      "answers": 9,
+      "dropped_facts": 0,
+      "dropped_answers": 0,
+      "served_by": [
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash"
+      ],
+      "certified": true
+    },
+    {
+      "dimension": "interim_covenants",
+      "rating": "Green",
+      "clause_found": true,
+      "facts": 7,
+      "unverified_stored": 0,
+      "answers": 8,
+      "dropped_facts": 1,
+      "dropped_answers": 0,
+      "served_by": [
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash"
+      ],
+      "certified": true
+    },
+    {
+      "dimension": "deal_protection",
+      "rating": "Green",
+      "clause_found": true,
+      "facts": 15,
+      "unverified_stored": 0,
+      "answers": 25,
+      "dropped_facts": 0,
+      "dropped_answers": 0,
+      "served_by": [
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash",
+        "deploy/zai-org/glm-5.3-flash"
+      ],
+      "certified": true
+    }
+  ],
+  "executive_summary": "This transaction presents a market-standard risk profile with no Red findings requiring pre-signing resolution. The MAE definition is conventional, with a full suite of carve-outs and a disproportionate-impact modifier protecting the buyer for systemic events, though the pandemic and Law/GAAP carve-outs are absolute; diligence should confirm an MAE bring-down condition exists [F1]. The deal is a public tender offer with no post-closing indemnity for rep breaches, which is standard, and D&O protection (six-year tail, 300% premium cap) is robust; confirm the tail policy can be bound at closing and no pending claims erode coverage [F2]. The sole Amber item is knowledge qualifiers on key reps: the data security rep is qualified to a narrow executive-officer knowledge group, the litigation rep is knowledge-qualified, and an express carve-out disclaims FTO/IP clearance searches; we recommend negotiating to narrow these qualifiers, expanding the knowledge group to IT/IP personnel, supplementing with targeted IT and IP diligence, and considering a specific indemnity or escrow for data security and IP risks [F3]. Closing conditions are properly tiered with no litigation-based condition, which is buyer-favorable and market [F4]. Interim covenants and the deal protection package (no-shop with fiduciary out, matching rights, $76M termination fee, 12-month tail) are conventional; confirm the fee does not exceed ~3-4% of equity value and review the Section 6.2 disclosure schedule as routine diligence [F5] [F6]. Overall, no gating contract or price protection changes are required beyond the Amber rep-qualifier negotiation and supplemental diligence [F3].",
+  "maud_answers": {
+    "gold_questions": 85,
+    "dimensions": [
+      "conditions_precedent",
+      "deal_protection",
+      "interim_covenants",
+      "material_adverse_change",
+      "representations_and_warranties"
+    ],
+    "tp": 79,
+    "fp": 14,
+    "fn": 23,
+    "micro_f1": 0.8103
+  },
+  "groq": {
+    "runs": [
+      {
+        "calls": 2,
+        "facts": 0,
+        "answers": 32,
+        "dropped_facts": 0,
+        "input_budget": 5000
+      },
+      {
+        "calls": 2,
+        "facts": 0,
+        "answers": 32,
+        "dropped_facts": 0,
+        "input_budget": 5000
+      }
+    ],
+    "requests": 4,
+    "max_prompt_tokens": 4746,
+    "max_tokens_sent": [
+      2500
+    ],
+    "seconds_between_requests": [
+      60.0,
+      60.0,
+      60.0
+    ],
+    "provider_errors": []
+  },
+  "points_left": 0,
+  "checks": {
+    "analysis_done": true,
+    "six_findings": true,
+    "all_stored_quotes_verify": true,
+    "maud_dims_with_clause_have_quotes": true,
+    "served_by_recorded": true,
+    "matter_cleaned_up": true,
+    "groq_prompts_within_5000": true,
+    "groq_max_tokens_clamped": true,
+    "groq_zero_429s": true
+  }
+}

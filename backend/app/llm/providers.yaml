@@ -1,0 +1,110 @@
+# RiskNode LLM provider chain.
+#
+# Calls cascade in `priority` order on 429s, timeouts, 5xx, quota exhaustion, retired models
+# and context overflow. 401 and 400 raise instead (broken key or broken request).
+#
+# trains_on_prompts gates private data-room documents (system.md rule 11):
+#   false   -> eligible for private documents. Requires policy_url and verified_on.
+#   true    -> public documents only.
+#   unknown -> public documents only, until the terms are verified.
+#
+# Limits are your stated figures unless noted; the providers_probe spike reads the real ones.
+#
+# Budgets: max_input_tokens is the prompt budget the pipeline packs context to; max_output_tokens
+# clamps each call's max_tokens; tpm is a rolling 60 s token bucket shared across processes.
+# excluded_regions lists organisation regions a provider may not serve.
+
+defaults:
+  timeout_s: 180         # read timeout before a call cascades; 3.x reasoning models on 32k prompts are slow
+  max_queue_wait_s: 2.0  # skip a provider whose next rate-limit slot is further away than this
+  cap_headroom: 0.95     # skip a provider at 95% of a daily or monthly token cap
+
+providers:
+  - name: deploy
+    priority: 1
+    # OpenAI-compatible. docs.deploy.com/quickstart: the path is /api/v1 (plain /v1 returns 404).
+    # Pay-as-you-go: HTTP 405 "Organization paused" means the credit balance is empty.
+    base_url: https://api.deploy.com/api/v1
+    model: zai-org/glm-5.3-flash             # $0.05/M input, $0.17/M output (docs, 2026-11-13)
+    api_key_env: DEPLOY_API_KEY
+    rps: 5                                   # documented default: 5 requests/second
+    context_window: 1000000
+    max_input_tokens: 32000                  # packing cap, same as Gemini: latency and focus, not the context limit
+    max_output_tokens: 16384
+    reasoning_effort: low                    # GLM-5.3 defaults to max; low/high/max are accepted
+    # No DPA yet: public documents only (account owner, 2026-11-13). "unknown" keeps the privacy
+    # router from ever sending private data-room documents here until the terms are verified.
+    trains_on_prompts: unknown
+    policy_url: https://docs.deploy.com/security-and-compliance  # "you own your data"; no explicit no-training term
+    json_schema: false
+
+  - name: gemini
+    priority: 2
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    # gemini-1.5-flash (requested) was shut down on 2025-09-29. Probed 2026-11-10 on a free-tier key:
+    # 2.5 Flash/Flash-Lite are closed to new users (404); gemini-flash-latest and 3.8-flash were
+    # overloaded (503); 3.5-flash answered. Versioned ID pinned so GEPA certifies a fixed model.
+    model: gemini-3.5-flash
+    api_key_env: GEMINI_API_KEY
+    rpm: 10                              # conservative until providers_probe reads the real limits
+    # Free tier: 20 generate requests per day per model (429 QuotaFailure, quotaValue 20,
+    # GenerateRequestsPerDayPerProjectPerModel-FreeTier, observed 2026-11-13; resets at midnight PT).
+    # The quota names the model gemini-3.6-flash: Google serves this ID from 3.6, so the pin is not fixed.
+    daily_request_limit: 20
+    max_input_tokens: 32000              # wide packing of parent sections for public documents
+    # Hidden reasoning counts against max_tokens: at 8,192 the phase 3 exit run (2026-11-13) truncated
+    # every wide extraction mid-JSON. 16k out plus low effort (probed: ~10% less thinking than default).
+    max_output_tokens: 16384
+    reasoning_effort: low
+    excluded_regions: [EEA, UK, CH]      # free-tier terms: no API clients serving users there
+    trains_on_prompts: true              # free tier ("Unpaid Services") improves Google products; human review possible
+    policy_url: https://ai.google.dev/gemini-api/terms
+    json_schema: false                   # compat layer reportedly rejects anyOf; probe before enabling
+
+  - name: mistral
+    priority: 3
+    base_url: https://api.mistral.ai/v1
+    model: open-mixtral-8x7b             # availability unconfirmed; the probe checks /models. Never use "Labs" models: they train regardless of opt-out
+    api_key_env: MISTRAL_API_KEY
+    monthly_token_limit: 1000000000      # Experiment tier
+    rps: 1
+    max_input_tokens: 24000              # Mixtral 8x7B has a 32k context
+    max_output_tokens: 4000
+    trains_on_prompts: false
+    policy_url: https://admin.mistral.ai  # training opt-out ("Anonymous improvement data") turned off in the Admin Console
+    verified_on: 2026-11-04              # verified by the account owner
+    json_schema: false
+
+  - name: cerebras
+    priority: 4
+    base_url: https://api.cerebras.ai/v1
+    model: gpt-oss-120b
+    api_key_env: CEREBRAS_API_KEY
+    daily_token_limit: 1000000           # reported as a 30-day trial since July 2026
+    rpm: 5
+    context_window: 8192                 # reported free-tier context cap
+    max_input_tokens: 5000
+    max_output_tokens: 2500
+    reasoning_effort: low                # gpt-oss: reasoning is spent inside the output cap
+    trains_on_prompts: unknown
+    json_schema: false
+
+  - name: groq
+    priority: 5
+    base_url: https://api.groq.com/openai/v1
+    model: openai/gpt-oss-120b
+    api_key_env: GROQ_API_KEY
+    compat: groq
+    daily_token_limit: 200000
+    daily_request_limit: 1000
+    rpm: 30
+    # 8,000 tokens per minute (x-ratelimit-limit-tokens, probed 2026-11-10), charged as prompt +
+    # max_tokens. 5,000 in + 2,500 out = 7,500 fits 95% of 8,000: one wide call per minute.
+    tpm: 8000
+    max_input_tokens: 5000
+    max_output_tokens: 2500
+    reasoning_effort: low                # gpt-oss reasoning is spent inside the 2,500-token cap
+    trains_on_prompts: false
+    policy_url: https://console.groq.com/docs/your-data
+    verified_on: 2026-11-04              # from Groq's published privacy docs; enable Zero Data Retention in Data Controls
+    json_schema: false

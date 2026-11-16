@@ -1,0 +1,36 @@
+{
+  "files": {
+    "adversarial.jsonl": {
+      "rows": 60,
+      "sha256": "e4a3aa9219ba3d7f2d8f0947ffaea7c7793e62a201c1ee41cea04207b8d0f364"
+    },
+    "clause_absent.jsonl": {
+      "rows": 120,
+      "sha256": "ac55d9d61185a3ddf451d86386b13de2ca4b5f816ef59e26a3332212831404ea"
+    },
+    "gate.jsonl": {
+      "rows": 2950,
+      "sha256": "5ba7b18024cfc998084abeac1d58c6cf5a74c164a81b7ae7aa49f491fe6e149a"
+    },
+    "gate_core.jsonl": {
+      "rows": 299,
+      "sha256": "01363eb332e0daf9172844029480d621780641643d126dbe8d79224747ae0971"
+    },
+    "sealed.jsonl": {
+      "rows": 1343,
+      "sha256": "98cc89f078392a483151969c3d27d286f4e702a51530ba1781f8b5711c678214"
+    },
+    "splits.json": {
+      "rows": 152,
+      "sha256": "12e067cac584e1bcd5d986c24d541cb8264f659e079d58b115d0a249b0b4ee92"
+    }
+  },
+  "sources": {
+    "MAUD_dev.csv": "e977f99abcfd43f785272c23bcf08f8208579a6458d9088d2d5ba64c67e4cc1f",
+    "MAUD_test.csv": "afcbc88a4f14e8c14056469446e79f610a6eaf3a1425e61729637bd69251e697",
+    "MAUD_train.csv": "bac9f2d034ad487d5398ee2ac1c876679afea509ba8e7f1092112955c6180ff9",
+    "contracts": "bec12a0715defd5b26f6b7d178f834240f570c95d5dcd34a04aedb313b245ba0",
+    "maud_question_map.yaml": "46f420f97b6d0bb361c4e6215feb321ab6e50915d84c785090a13b9afe248ae2"
+  },
+  "suite_version": 1
+}

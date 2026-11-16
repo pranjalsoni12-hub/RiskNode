@@ -1,0 +1,69 @@
+{
+  "split": "val",
+  "contracts": 20,
+  "units_done": 100,
+  "units_total": 100,
+  "llm_calls_this_run": 182,
+  "stopped": null,
+  "model": "deploy",
+  "per_dimension": {
+    "conditions_precedent": {
+      "tp": 174,
+      "fp": 37,
+      "fn": 100,
+      "questions": 138,
+      "exact": 86,
+      "precision": 0.8246,
+      "recall": 0.635,
+      "f1": 0.7175,
+      "exact_match": 0.6232
+    },
+    "deal_protection": {
+      "tp": 360,
+      "fp": 103,
+      "fn": 206,
+      "questions": 536,
+      "exact": 332,
+      "precision": 0.7775,
+      "recall": 0.636,
+      "f1": 0.6997,
+      "exact_match": 0.6194
+    },
+    "interim_covenants": {
+      "tp": 135,
+      "fp": 25,
+      "fn": 25,
+      "questions": 160,
+      "exact": 135,
+      "precision": 0.8438,
+      "recall": 0.8438,
+      "f1": 0.8438,
+      "exact_match": 0.8438
+    },
+    "material_adverse_change": {
+      "tp": 829,
+      "fp": 78,
+      "fn": 75,
+      "questions": 780,
+      "exact": 698,
+      "precision": 0.914,
+      "recall": 0.917,
+      "f1": 0.9155,
+      "exact_match": 0.8949
+    },
+    "representations_and_warranties": {
+      "tp": 39,
+      "fp": 7,
+      "fn": 7,
+      "questions": 46,
+      "exact": 39,
+      "precision": 0.8478,
+      "recall": 0.8478,
+      "f1": 0.8478,
+      "exact_match": 0.8478
+    }
+  },
+  "macro_f1": 0.8049,
+  "dropped_facts": 10,
+  "dropped_answers": 4
+}

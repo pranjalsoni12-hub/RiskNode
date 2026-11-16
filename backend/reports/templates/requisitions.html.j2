@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ matter_name }} · Supplemental Requisitions</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<header class="cover">
+  <p class="eyebrow">Supplemental Due Diligence Requisitions</p>
+  <h1>{{ matter_name }}</h1>
+  <dl class="meta">
+    <div><dt>Date</dt><dd>{{ date }}</dd></div>
+    <div><dt>Open requests</dt><dd>{{ open_count }}</dd></div>
+  </dl>
+  <p>Please provide the documents and information below, or confirm that an item does not exist or does not apply.
+     References are to the item numbers in this list.</p>
+</header>
+<main>
+{% for domain, rows in groups %}
+<section class="section">
+  <h2>{{ domain }}</h2>
+  <table class="grid requisitions">
+    <thead><tr>{% for c in columns if c != "Domain" %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in rows %}
+      <tr><td class="n">{{ row[0] }}</td>{% for cell in row[2:] %}<td{% if loop.last %} class="status"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% else %}
+<p class="empty">There are no requisitions yet.</p>
+{% endfor %}
+</main>
+<footer class="foot">{{ matter_name }} · {{ date }}</footer>
+</body>
+</html>
