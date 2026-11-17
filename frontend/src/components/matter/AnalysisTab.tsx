@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Badge, ErrorNote, Spinner } from "@/components/ui";
 import { since, track } from "@/lib/analytics";
-import { type Analysis, ApiError, api, errorText, type Matter, unwrap } from "@/lib/api/client";
+import { type Analysis, ApiError, api, apiUrl, errorText, type Matter, unwrap } from "@/lib/api/client";
 import { usePolling } from "@/lib/hooks";
 import { DIMENSIONS, STAGES } from "@/lib/labels";
+import { reportHref } from "@/lib/routes";
 
 const POLL_MS = 2000;
 
@@ -140,11 +141,11 @@ export function AnalysisTab({ matter, onDone }: { matter: Matter; onDone: () => 
           {analysis.error && <ErrorNote message={analysis.error} />}
           {analysis.report_id && (
             <div className="flex flex-wrap justify-end gap-3 border-t border-line pt-4">
-              <a href={`/api/reports/${analysis.report_id}/html`} target="_blank" rel="noreferrer" className="btn-secondary"
+              <a href={apiUrl(`/reports/${analysis.report_id}/html`)} target="_blank" rel="noreferrer" className="btn-secondary"
                  onClick={() => track("report_printed", { report_id: analysis.report_id!, format: matter.profile?.report_format ?? "full" })}>
                 Printable report
               </a>
-              <Link href={`/reports/${analysis.report_id}`} className="btn-primary">Open the report</Link>
+              <Link href={reportHref(analysis.report_id)} className="btn-primary">Open the report</Link>
             </div>
           )}
         </div>

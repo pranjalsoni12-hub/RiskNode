@@ -9,6 +9,7 @@ import { track } from "@/lib/analytics";
 import { api, errorText, type MatterListItem, type MatterProfile, unwrap } from "@/lib/api/client";
 import { useResource } from "@/lib/hooks";
 import { formatDate, JURISDICTIONS } from "@/lib/labels";
+import { matterHref } from "@/lib/routes";
 
 const TAGLINE = "The only self-improving due diligence associate you actually need.";
 
@@ -32,7 +33,7 @@ function NewMatter() {
       track("matter_created", {
         matter_id: matter.id, jurisdiction, deal_type: profile.deal_type ?? undefined, report_format: profile.report_format ?? "full",
       });
-      router.push(`/matters/${matter.id}`);
+      router.push(matterHref(matter.id));
     } catch (err) {
       setError(errorText(err));
       setBusy(false);
@@ -87,7 +88,7 @@ function MatterRow({ m }: { m: MatterListItem }) {
   const latest = m.latest_analysis;
   return (
     <li>
-      <Link href={`/matters/${m.id}`}
+      <Link href={matterHref(m.id)}
             className="group grid gap-2 px-5 py-4 transition-colors hover:bg-raised sm:grid-cols-[minmax(0,1fr)_9rem_8rem_minmax(10rem,auto)_1rem] sm:items-center sm:gap-4">
         <div className="min-w-0">
           <p className="truncate font-medium">{m.name}</p>

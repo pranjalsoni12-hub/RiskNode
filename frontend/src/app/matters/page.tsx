@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { Dialog } from "@/components/Dialog";
 import { DEFAULT_PROFILE, ProfileFields } from "@/components/ProfileFields";
@@ -10,9 +10,10 @@ import { ChecklistTab } from "@/components/matter/ChecklistTab";
 import { DocumentsTab } from "@/components/matter/DocumentsTab";
 import { RequisitionsTab } from "@/components/matter/RequisitionsTab";
 import { Badge, ErrorNote, Spinner } from "@/components/ui";
-import { api, errorText, type Matter, type MatterProfile, unwrap } from "@/lib/api/client";
+import { api, ApiError, errorText, type Matter, type MatterProfile, unwrap } from "@/lib/api/client";
 import { useResource } from "@/lib/hooks";
 import { formatDate } from "@/lib/labels";
+import { matterHref } from "@/lib/routes";
 
 const TABS = {
   documents: "Documents",
@@ -89,14 +90,17 @@ function Tabs({ active, onSelect, counts }: { active: Tab; onSelect: (t: Tab) =>
 }
 
 function MatterView() {
-  const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const search = useSearchParams();
+  const id = search.get("id") ?? "";
   const tab = (search.get("tab") as Tab) in TABS ? (search.get("tab") as Tab) : "documents";
   const [version, setVersion] = useState(0);
   const [confirming, setConfirming] = useState(false);
   const [closeError, setCloseError] = useState<string | null>(null);
-  const matter = useResource(() => unwrap(api.GET("/matters/{matter_id}", { params: { path: { matter_id: id } } })), `${id}:${version}`);
+  const matter = useResource(async () => {
+    if (!id) throw new ApiError("No matter selected.", 404);
+    return unwrap(api.GET("/matters/{matter_id}", { params: { path: { matter_id: id } } }));
+  }, `${id}:${version}`);
   const refresh = () => setVersion((v) => v + 1);
 
   async function close() {
@@ -133,7 +137,7 @@ function MatterView() {
 
       <div className="grid gap-6">
         <Tabs active={tab} counts={{ documents: m.documents.length }}
-              onSelect={(key) => router.replace(`/matters/${id}?tab=${key}`, { scroll: false })} />
+              onSelect={(key) => router.replace(matterHref(id, key), { scroll: false })} />
 
         <section role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
         {tab === "documents" && <DocumentsTab matter={m} onChange={refresh} />}

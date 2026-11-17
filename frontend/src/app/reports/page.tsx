@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { ModuleCard } from "@/components/report/ModuleCard";
 import { Badge, Chevron, Empty, ErrorNote, RatingChip, Spinner } from "@/components/ui";
 import { track } from "@/lib/analytics";
-import { api, type Matter, type Rating, type Report, type ReportFormat, unwrap } from "@/lib/api/client";
+import { api, ApiError, apiUrl, type Matter, type Rating, type Report, type ReportFormat, unwrap } from "@/lib/api/client";
 import { useResource } from "@/lib/hooks";
 import { FORMATS, formatDate, PROTECTIONS } from "@/lib/labels";
+import { matterHref, reportHref } from "@/lib/routes";
 
 const SECTIONS = [
   ["scope", "Scope & Documents Reviewed"],
@@ -168,14 +169,15 @@ function ReportBody({ report, matter, onChanged }: { report: Report; matter: Mat
 }
 
 function ReportView() {
-  const { id } = useParams<{ id: string }>();
   const search = useSearchParams();
+  const id = search.get("id") ?? "";
   const router = useRouter();
   const requested = search.get("format") as ReportFormat | null;
   const format = requested && requested in FORMATS ? requested : undefined;
-  const report = useResource(() => unwrap(api.GET("/reports/{report_id}", {
-    params: { path: { report_id: id }, query: format ? { format } : {} },
-  })), `${id}:${format ?? "default"}`);
+  const report = useResource(async () => {
+    if (!id) throw new ApiError("No report selected.", 404);
+    return unwrap(api.GET("/reports/{report_id}", { params: { path: { report_id: id }, query: format ? { format } : {} } }));
+  }, `${id}:${format ?? "default"}`);
   const matterId = report.data?.matter_id;
   const matter = useResource(async () => (matterId ? unwrap(api.GET("/matters/{matter_id}", { params: { path: { matter_id: matterId } } })) : undefined),
     matterId ?? "none");
@@ -196,7 +198,7 @@ function ReportView() {
 
   if (report.loading && !r) return <Spinner label="Loading the report" />;
   if (!r) return <div className="grid gap-4"><ErrorNote message={report.error} /><Link href="/" className="text-accent">Back to matters</Link></div>;
-  const printHref = `/api/reports/${r.id}/html?format=${r.format}`;
+  const printHref = apiUrl(`/reports/${r.id}/html?format=${r.format}`);
 
   return (
     <div className="grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]">
@@ -216,7 +218,7 @@ function ReportView() {
         <header className="grid gap-5">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
             <Link href="/" className="hover:text-ink">Matters</Link> <span aria-hidden>/</span>{" "}
-            <Link href={`/matters/${r.matter_id}`} className="hover:text-ink">{r.matter_name}</Link> <span aria-hidden>/</span> Report
+            <Link href={matterHref(r.matter_id)} className="hover:text-ink">{r.matter_name}</Link> <span aria-hidden>/</span> Report
           </nav>
           <div className="grid gap-2">
             <p className="eyebrow">Tier 1 Due Diligence Report</p>
@@ -226,7 +228,7 @@ function ReportView() {
             <div role="radiogroup" aria-label="Report format" className="inline-flex rounded-lg border border-line-strong bg-canvas p-1">
               {(Object.entries(FORMATS) as [ReportFormat, string][]).map(([key, label]) => (
                 <button key={key} type="button" role="radio" aria-checked={r.format === key}
-                        onClick={() => router.replace(`/reports/${r.id}?format=${key}`, { scroll: false })}
+                        onClick={() => router.replace(reportHref(r.id, key), { scroll: false })}
                         className={`rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${r.format === key
                           ? "bg-accent text-on-accent shadow-sm" : "text-muted hover:bg-raised hover:text-ink"}`}>
                   {label}

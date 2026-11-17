@@ -39,19 +39,23 @@ test("unknown events are dropped", () => {
 
 test("pageviews keep ID routes only and lose referrers and person properties", () => {
   const out = send("$pageview", {
-    $current_url: "http://localhost:3000/matters/0123456789abcdef0123456789abcdef?tab=documents#finding-x",
-    $pathname: "/matters/0123456789abcdef0123456789abcdef", $referrer: "https://mail.example.com/?q=Project+Falcon",
+    $current_url: "http://localhost:3000/matters?id=0123456789abcdef0123456789abcdef&tab=documents#finding-x",
+    $pathname: "/matters", $referrer: "https://mail.example.com/?q=Project+Falcon",
     $referring_domain: "mail.example.com", title: "Project Falcon", $raw_user_agent: "Mozilla/5.0",
     $initial_person_info: { r: "https://mail.example.com", u: "http://localhost:3000/?name=Falcon" },
   }, { $set: { name: "Falcon" }, $set_once: { $initial_current_url: "http://localhost:3000/?name=Falcon" } })!;
   expect(out.properties).toEqual({
-    ...base, $current_url: `http://localhost:3000/matters/${ID}`, $pathname: `/matters/${ID}`,
+    ...base, $current_url: `http://localhost:3000/matters/${ID}`, $pathname: "/matters",
   });
   expect("$set" in out || "$set_once" in out).toBe(false);
   expect(inspect(out)).toEqual([]);
 });
 
 test("URLs are reduced to known ID routes", () => {
+  expect(sanitizeUrl(`http://localhost:3000/reports?id=${ID}&format=red_flag`)).toBe(`http://localhost:3000/reports/${ID}`);
+  expect(sanitizeUrl(`http://localhost:3000/matters/?tab=documents&id=${ID}`)).toBe(`http://localhost:3000/matters/${ID}`);
+  expect(sanitizeUrl("http://localhost:3000/matters?id=project-falcon&tab=documents")).toBe("http://localhost:3000/matters");
+  expect(sanitizeUrl(`http://localhost:3000/?id=${ID}`)).toBe("http://localhost:3000/");
   expect(sanitizeUrl(`http://localhost:3000/reports/${ID}?format=red_flag`)).toBe(`http://localhost:3000/reports/${ID}`);
   expect(sanitizeUrl("http://localhost:3000/matters/project-falcon")).toBe("http://localhost:3000/other");
   expect(sanitizeUrl("http://localhost:3000/")).toBe("http://localhost:3000/");

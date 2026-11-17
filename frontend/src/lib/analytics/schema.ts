@@ -76,7 +76,9 @@ export const SYSTEM_EVENTS = new Set(["$pageview"]);
 const ID = /^[0-9a-f]{32}$/;
 const MAX_DURATION_MS = 24 * 60 * 60 * 1000;
 const MAX_SYSTEM_STRING = 256;
-const ROUTES = [/^\/$/, /^\/matters\/[0-9a-f]{32}$/, /^\/reports\/[0-9a-f]{32}$/];
+const ROUTES = [/^\/$/, /^\/(?:matters|reports)$/, /^\/matters\/[0-9a-f]{32}$/, /^\/reports\/[0-9a-f]{32}$/];
+// Pages that take their ID as ?id= (the static export has one page per screen).
+const ID_PAGES = new Set(["/matters", "/reports"]);
 
 function valid(p: Prop, v: unknown): boolean {
   switch (p.kind) {
@@ -93,11 +95,14 @@ export function sanitizePath(path: string): string {
   return ROUTES.some((r) => r.test(trimmed)) ? trimmed : "/other";
 }
 
-/** Origin plus a known route. Query strings and fragments never leave. */
+/** Origin plus a known route, with a page's ?id= folded into the path (/matters/<id>) when it is
+ *  an ID. No query string or fragment ever leaves. */
 export function sanitizeUrl(url: string): string | null {
   try {
     const u = new URL(url);
-    return `${u.origin}${sanitizePath(u.pathname)}`;
+    const path = sanitizePath(u.pathname);
+    const id = u.searchParams.get("id");
+    return `${u.origin}${ID_PAGES.has(path) && id && ID.test(id) ? `${path}/${id}` : path}`;
   } catch {
     return null;
   }

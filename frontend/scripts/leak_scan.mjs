@@ -1,12 +1,12 @@
 // The UI never exposes traces, observability tools or which provider served a finding
 // (system.md rule 4). Scan what ships to the browser, and the generated API types, for them.
-//   npm run build && node scripts/leak_scan.mjs
+//   npm run build && node scripts/leak_scan.mjs   (scans out/, the static site that ships)
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const TERMS = ["trace_id", "langfuse", "mlflow", "served_by", "summary_raw", "checks_json", "zai-org", "glm-", "gemini",
   "groq", "cerebras", "mistral", "deploy.com", "admin_feedback_token"];
-const roots = [".next/static", "src/lib/api/schema.d.ts", "src/lib/api/openapi.json"];
+const roots = ["out", "src/lib/api/schema.d.ts", "src/lib/api/openapi.json"];
 // posthog-js's own library code, which the app never calls: its OTLP log export copies a
 // record's trace_id, and its LLM-analytics helper names $ai_trace_id. Only these exact code
 // shapes are exempt, so a trace_id in app code or API data still fails the scan.

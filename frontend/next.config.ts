@@ -1,20 +1,17 @@
 import type { NextConfig } from "next";
 
-// The browser only ever talks to /api on this origin; the FastAPI address stays server-side.
-const API_URL = process.env.RISKNODE_API_URL ?? "http://localhost:8000";
+// Cloudflare Pages builds set CF_PAGES. Without the API URL the site would call localhost:8000.
+if (process.env.CF_PAGES && !process.env.NEXT_PUBLIC_API_URL) {
+  throw new Error("Set NEXT_PUBLIC_API_URL to the Cloud Run URL in the Cloudflare Pages build settings.");
+}
 
 const nextConfig: NextConfig = {
-  async rewrites() {
-    return [{ source: "/api/:path*", destination: `${API_URL}/:path*` }];
-  },
-  experimental: {
-    // Uploads are indexed before the API answers; a large PDF can take minutes.
-    proxyTimeout: 600_000,
-    // Proxied bodies are cut at 10 MB by default, which stalls the API on a truncated upload.
-    // The API accepts 25 MB; allow that plus the multipart envelope.
-    middlewareClientMaxBodySize: "26mb",
-  },
-  poweredByHeader: false,
+  // A static site in out/ for Cloudflare Pages. There is no Node server, so the browser calls the
+  // API directly at NEXT_PUBLIC_API_URL and the API's CORS list (FRONTEND_URL) admits this origin.
+  // Matters and reports are one page each that read ?id= in the browser (src/lib/routes.ts).
+  output: "export",
+  // No image optimizer without a server; images are served as they are in public/.
+  images: { unoptimized: true },
   // Another lockfile further up the tree would otherwise be taken as the workspace root.
   outputFileTracingRoot: process.cwd(),
 };

@@ -37,10 +37,13 @@ profile** from scoping (deal type, side, stake, process, materiality, look-back,
 and flags such as listed target or foreign investment).
 
 **Frontend (Phase 5).** Next.js 15 (App Router, TypeScript, Tailwind v4) in `frontend/`.
-* The browser only calls `/api/*` on its own origin; `next.config.ts` rewrites that to
-  `RISKNODE_API_URL` (default `http://localhost:8000`), so the API address never reaches the
-  browser. The proxy allows 26 MB bodies and a 10-minute timeout, for uploads that are indexed
-  before the API answers.
+* A static export (`output: "export"`, `npm run build` → `frontend/out/`), with no Node server.
+  The browser calls the API directly at `NEXT_PUBLIC_API_URL`, which is fixed at build time
+  (default `http://localhost:8000`). The API's CORS list (`FRONTEND_URL`) admits the site's
+  origin.
+* Matters and reports are one page each, `/matters?id=<id>` and `/reports?id=<id>`, which read
+  the ID in the browser (`src/lib/routes.ts`), so no route needs server rendering. Images are
+  unoptimized, since there is no image server.
 * Types come from the API: `npm run gen:api` exports the OpenAPI document (`app/openapi.py`,
   stub services) and runs `openapi-typescript` into `src/lib/api/schema.d.ts`.
 * Analysis progress is polled every 2 s from `AnalysisOut.progress`.
@@ -49,8 +52,9 @@ and flags such as listed target or foreign investment).
   triage → requisitions (the final RFI/DDQ). The browser never sends `training_eligible`; that
   needs the admin token, which stays server-side.
 * Checks: `npm run e2e` (Playwright on the installed Chrome against `evals/fake_server.py`;
-  `LIVE=1` drives a running stack), `npm run check:leaks` (no internal terms in `.next/static` or
-  the generated types) and `npm run check:contrast` (WCAG on the theme tokens).
+  `LIVE=1` drives a running stack; `PROD=1` builds the export and serves `out/` with
+  `scripts/serve_out.mjs`, which resolves paths as Cloudflare Pages does), `npm run check:leaks`
+  (no internal terms in `out/` or the generated types) and `npm run check:contrast` (WCAG on the theme tokens).
 
 **Product analytics (PostHog).** Langfuse and MLflow stay on the backend; PostHog sees neither the
 AI stack nor matter content.
@@ -657,21 +661,24 @@ while idle. LLM calls are the exception: Deploy is pay-as-you-go (§5).
 
 | Layer | Service | What runs there |
 |---|---|---|
-| Frontend | Cloudflare Pages | Next.js 15 App Router (`frontend/`), including the `/api` proxy |
+| Frontend | Cloudflare Pages | Next.js 15 App Router (`frontend/`) as a static export (`out/`) |
 | Backend | Google Cloud Run | `backend/Dockerfile`: FastAPI under Uvicorn, scale to zero |
 | Database | Neon serverless Postgres | Replaces the local SQLite file (`DATABASE_URL`) |
 | Vector store | Qdrant Cloud | Unchanged: matter collections and the reference KB (§3) |
 | Tracing | Langfuse Cloud | Unchanged, backend only (§8). MLflow is not deployed yet (Phase 6) |
 
-**Frontend (Cloudflare).** The browser calls only `/api/*` on its own origin, and the Next server
-rewrites it to Cloud Run, so the API address and every server variable stay off the client.
-* The rewrite needs a server runtime, not static export. `@cloudflare/next-on-pages` was archived
-  in September 2025; Cloudflare's supported adapter is OpenNext (`@opennextjs/cloudflare`), which
-  deploys to Workers. The frontend build step is not wired yet.
-* Variables: `RISKNODE_API_URL` (the Cloud Run URL, server-only) and the two
-  `NEXT_PUBLIC_POSTHOG_*` values.
-* Check on the adapter: the 26 MB upload limit and 10-minute proxy timeout in `next.config.ts`
-  are Next server options, and uploads are indexed before the API answers.
+**Frontend (Cloudflare).** Plain static hosting: no adapter or Worker runtime, so the archived
+`@cloudflare/next-on-pages` and OpenNext are not needed.
+* Pages build settings: root directory `frontend`, build command `npm run build`, output
+  directory `out`.
+* Build variables: `NEXT_PUBLIC_API_URL` (the Cloud Run URL) and the two
+  `NEXT_PUBLIC_POSTHOG_*` values. All three are compiled into the public bundle, and none is a
+  secret. A Pages build (`CF_PAGES` set) without `NEXT_PUBLIC_API_URL` fails rather than shipping
+  a site that calls localhost.
+* Cloudflare serves `/matters` from `matters.html`. The query string carries the ID, so no
+  redirect rules are needed.
+* Uploads go straight from the browser to Cloud Run (25 MB API limit, under Cloud Run's 32 MiB
+  HTTP/1 request limit), so no proxy limit applies.
 
 **Backend (Cloud Run).** The image is built from `backend/` with Cloud Build (`gcloud builds
 submit`, which runs on linux/amd64). `.gcloudignore` keeps secrets, `var/` and the sealed splits
@@ -708,12 +715,14 @@ out of the source upload, and `.dockerignore` keeps them out of the build contex
     `http://localhost:3000`. A wildcard or a URL with a path fails at startup.
   * No credentials are allowed, and `Authorization` is not an allowed header, so a browser can
     never carry the admin token cross-origin.
-  * This is a second line of defence: in normal use the browser never calls Cloud Run, because the
-    Cloudflare server proxies `/api`.
+  * This is the browser's only gate, since the static site calls Cloud Run directly. Set
+    `FRONTEND_URL` to the Pages origin (`https://<project>.pages.dev`, plus any custom domain).
+    Preview deployments get other origins and are refused unless they are listed.
 * **Not covered yet:**
   * The Cloud Run URL itself is public and the API has no user authentication.
-  * A shared proxy secret between Cloudflare and Cloud Run, or IAM-authenticated invocation, is
-    the next hardening step.
+  * A static site cannot hold a secret, so a proxy secret is not an option. The next hardening
+    step is user authentication on the API (for example, Cloudflare Access in front of both, with
+    the API checking the Access JWT).
 
 **Database (Neon).** `db.connect()` with no path uses `DATABASE_URL` when it is set, and falls
 back to `RISKNODE_DB_PATH` otherwise.

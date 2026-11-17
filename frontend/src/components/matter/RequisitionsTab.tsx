@@ -2,7 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 import { Badge, Empty, ErrorNote, Spinner } from "@/components/ui";
-import { api, errorText, type Matter, type Requisition, type RequisitionStatus, unwrap } from "@/lib/api/client";
+import { api, apiUrl, errorText, type Matter, type Requisition, type RequisitionStatus, unwrap } from "@/lib/api/client";
 import { since, track } from "@/lib/analytics";
 import { useResource } from "@/lib/hooks";
 import { REQUISITION_STATUS } from "@/lib/labels";
@@ -133,9 +133,9 @@ export function RequisitionsTab({ matter, version }: { matter: Matter; version: 
             <button type="button" className="btn-primary" onClick={generate} disabled={busy || !editable}>
               {busy ? "Generating…" : "Generate from checklist"}
             </button>
-            <a className="btn-secondary" href={`/api/matters/${matter.id}/requisitions.csv`} download
+            <a className="btn-secondary" href={apiUrl(`/matters/${matter.id}/requisitions.csv`)} download
                onClick={() => exported("csv")}>Export CSV</a>
-            <a className="btn-secondary" href={`/api/matters/${matter.id}/requisitions/html`} target="_blank" rel="noreferrer"
+            <a className="btn-secondary" href={apiUrl(`/matters/${matter.id}/requisitions/html`)} target="_blank" rel="noreferrer"
                onClick={() => exported("html")}>Printable list</a>
           </div>
         </div>

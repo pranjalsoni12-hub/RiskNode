@@ -1,8 +1,18 @@
 import createClient from "openapi-fetch";
 import type { components, paths } from "./schema";
 
-/** Typed client for the RiskNode API, reached through the /api rewrite (next.config.ts). */
-export const api = createClient<paths>({ baseUrl: "/api" });
+/** The API origin, fixed at build time. The static site calls it cross-origin (CORS: FRONTEND_URL). */
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
+
+/** An absolute API URL, for links the browser opens itself (printable pages, CSV). */
+export function apiUrl(path: string): string {
+  return `${API_URL}${path}`;
+}
+
+/** Typed client for the RiskNode API. */
+export const api = createClient<paths>({ baseUrl: API_URL });
+
+const UNREACHABLE = "Can't reach the RiskNode API. Check that it is running and try again.";
 
 export type Schemas = components["schemas"];
 export type Matter = Schemas["MatterOut"];
@@ -42,7 +52,7 @@ export function detailMessage(body: unknown, status: number): string {
     }).join("; ");
   }
   if (status === 502 || status === 503 || status === 504 || status === 500) {
-    return "Can't reach the RiskNode API. Is it running on localhost:8000?";
+    return UNREACHABLE;
   }
   return `Request failed (${status})`;
 }
@@ -53,7 +63,7 @@ export async function unwrap<T>(call: Promise<{ data?: T; error?: unknown; respo
   try {
     result = await call;
   } catch {
-    throw new ApiError("Can't reach the RiskNode API. Is it running on localhost:8000?", 0);
+    throw new ApiError(UNREACHABLE, 0);
   }
   if (!result.response.ok || result.data === undefined) {
     throw new ApiError(detailMessage(result.error, result.response.status), result.response.status);
@@ -68,9 +78,9 @@ export async function uploadDocument(matterId: string, file: File, dataClass: "p
   form.append("data_class", dataClass);
   let response: Response;
   try {
-    response = await fetch(`/api/matters/${encodeURIComponent(matterId)}/documents`, { method: "POST", body: form });
+    response = await fetch(apiUrl(`/matters/${encodeURIComponent(matterId)}/documents`), { method: "POST", body: form });
   } catch {
-    throw new ApiError("Can't reach the RiskNode API. Is it running on localhost:8000?", 0);
+    throw new ApiError(UNREACHABLE, 0);
   }
   const body = await response.json().catch(() => undefined);
   if (!response.ok) throw new ApiError(detailMessage(body, response.status), response.status);

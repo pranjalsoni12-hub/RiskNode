@@ -7,6 +7,8 @@ import { installPostHogSink, posthogLive, rescan } from "./posthog";
 // The associate journey end to end: intake, data room, analysis, report, review and triage,
 // requisitions, close. Offline against the fake API by default; LIVE=1 runs it on a real contract.
 const live = Boolean(process.env.LIVE);
+// The API the browser calls directly (NEXT_PUBLIC_API_URL in playwright.config.ts).
+const API = live ? "http://localhost:8000" : "http://127.0.0.1:8001";
 const SHOTS = process.env.SHOTS_DIR;
 const FEE = "The Company shall pay Parent a termination fee of $10,000,000 if this Agreement is terminated";
 const MERGER = "AGREEMENT AND PLAN OF MERGER\n\nby and among Parent, Merger Sub and the Company.\n\n"
@@ -56,8 +58,8 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   if (!live) await page.getByLabel("Foreign investment (FDI/FEMA)").check();
   if (live) await page.getByLabel("Listed target").check();
   await page.getByRole("button", { name: "Create matter" }).click();
-  await expect(page).toHaveURL(/\/matters\/[0-9a-f]{32}/);
-  const matterId = page.url().match(/matters\/([0-9a-f]{32})/)![1];
+  await expect(page).toHaveURL(/\/matters\?id=[0-9a-f]{32}/);
+  const matterId = new URL(page.url()).searchParams.get("id")!;
 
   // 2. Data room: three documents, one each of analysed, diligence-only and excluded.
   const agreement = live
@@ -88,8 +90,8 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Open the report" })).toBeVisible();
   await shot(page, "04-analysis-done");
   await page.getByRole("link", { name: "Open the report" }).click();
-  await expect(page).toHaveURL(/\/reports\/[0-9a-f]{32}/);
-  const reportId = page.url().match(/reports\/([0-9a-f]{32})/)![1];
+  await expect(page).toHaveURL(/\/reports\?id=[0-9a-f]{32}/);
+  const reportId = new URL(page.url()).searchParams.get("id")!;
 
   // 5. Six sections; every summary citation scrolls to its target.
   for (const title of ["Scope & Documents Reviewed", "Executive Summary", "Priority Issues Matrix", "Module Breakdowns",
@@ -179,13 +181,13 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   await expect(page.locator("#modules article").first()).toContainText("Requisition added to the list");
 
   // 11. The printable report.
-  const html = await page.request.get(`/api/reports/${reportId}/html`);
+  const html = await page.request.get(`${API}/reports/${reportId}/html`);
   expect(html.ok()).toBeTruthy();
   expect(await html.text()).toContain("Recommendations by protection");
 
   // 12. Requisitions: generate, update a status, export.
   await sent("report_printed");
-  await page.goto(`/matters/${matterId}?tab=requisitions`);
+  await page.goto(`/matters?id=${matterId}&tab=requisitions`);
   await page.getByRole("button", { name: "Generate from checklist" }).click();
   await expect(page.getByRole("status").filter({ hasText: "new" })).toBeVisible();
   await expect(page.getByText(QUESTION)).toBeVisible();
@@ -206,7 +208,7 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   expect(csv).not.toContain("indemnity");
 
   // 13. Nothing internal in what the browser received.
-  const pages = [await page.request.get(`/api/reports/${reportId}`), await page.request.get(`/api/matters/${matterId}`)];
+  const pages = [await page.request.get(`${API}/reports/${reportId}`), await page.request.get(`${API}/matters/${matterId}`)];
   const body = ((await Promise.all(pages.map((r) => r.text()))).join("") + (await page.content())).toLowerCase();
   for (const leak of LEAKS) expect(body, leak).not.toContain(leak);
 
@@ -244,7 +246,7 @@ test("keyboard: tabs, dialogs and Escape", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.getByLabel("Matter name").fill("Keyboard check");
   await page.getByLabel("Matter name").press("Enter");
-  await expect(page).toHaveURL(/\/matters\//);
+  await expect(page).toHaveURL(/\/matters\?id=/);
   await page.getByRole("button", { name: "Close matter" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
