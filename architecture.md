@@ -311,6 +311,10 @@ Configured in `backend/app/llm/providers.yaml` and built in `backend/app/llm/`.
 
   Detection draws on three sources:
   * schedules referenced as "Section 3.4 of the Company Disclosure Letter" or "Schedule 3.4";
+  * attachments named by a capital letter or roman numeral ("Schedule C (Information Security
+    Standards)", "Annexure II", "Appendix B", "Exhibit A"). One is present when any in-scope
+    document, including the referencing one, has a heading line for it ("SCHEDULE C – …"). Each
+    missing one becomes its own requisition; a public filing's are grouped into one omitted row;
   * `checklists/standard_dd.yaml` (v2, section 7), a DRAFT that needs qualified review before
     outreach uses it. Transaction agreements satisfy checklist items only by `doc_type`, never
     by title patterns, because their tables of contents name every topic;

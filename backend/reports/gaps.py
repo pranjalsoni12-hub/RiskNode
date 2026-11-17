@@ -49,6 +49,11 @@ _DISCLOSURE_REFS = (
     re.compile(rf"\b{_PARTY}{_KIND}\s+(?:Section|§)\s?{_SEC}", re.I),                 # Company Disclosure Schedule Section 3.4
 )
 _NUMBERED_SCHEDULE = re.compile(rf"\bSchedule\s+{_SEC}", re.I)                          # Schedule 3.4 (SPA style)
+# Schedule C (Information Security Standards), Annexure II, Appendix B, Exhibit A: attachments named by a
+# capital letter or a roman numeral, usually attached to the same agreement.
+_ATTACHMENT_KIND = r"(?i:schedule|annex(?:ure)?|appendix|exhibit)"
+_LETTERED = re.compile(rf"\b({_ATTACHMENT_KIND})\s+([IVX]{{1,6}}|[A-Z]{{1,2}})(?!\w|[.-]\d)"
+                       r"(?:\s*\(((?:[^()]|\([^()]{1,40}\)){3,120})\))?")  # one nested level: (… (Form CHG-1))
 _OMISSION = re.compile(r"Item\s+601\s?\(a\)\s?\(5\)|(?:schedules|exhibits)\b[^.]{0,120}\bomitted\b", re.I)
 
 _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
@@ -77,6 +82,7 @@ class Gap:
     category_name: str = ""
     workstream: str = "legal"
     item_id: str | None = None
+    request: str | None = None  # requisition wording, when the default "for sections …" doesn't fit
 
     @property
     def outreach(self) -> bool:
@@ -197,6 +203,27 @@ def referenced_schedules(text: str) -> dict[str, set[str]]:
     return refs
 
 
+def referenced_attachments(text: str) -> dict[str, str | None]:
+    """{"Schedule C": "Information Security & Audit Standards", "Annexure II": None, ...}: lettered and
+    roman-numeral attachments a text references, with the first parenthesised title given for each."""
+    refs: dict[str, str | None] = {}
+    for m in _LETTERED.finditer(text):
+        label = f"{m.group(1).title()} {m.group(2)}"
+        title = re.sub(r"\s+", " ", m.group(3)).strip() if m.group(3) else None
+        if refs.get(label) is None:
+            refs[label] = title
+    return refs
+
+
+def _has_attachment(text: str, label: str) -> bool:
+    """A heading line for the attachment: the label alone, or followed by a dash, colon or full stop. A
+    reference wrapped onto the start of a line ("Schedule C (Information …") doesn't count."""
+    kind, ident = label.split(" ", 1)
+    kind = r"annex(?:ure)?" if kind.lower().startswith("annex") else re.escape(kind)
+    gap = r"[^\S\r\n]"  # any space but a line break; PDF headings often extract with non-breaking spaces
+    return re.search(rf"(?im)^{gap}*{kind}{gap}+{re.escape(ident)}{gap}*(?:$|[-–—:.])", text) is not None
+
+
 def _has_heading(text: str, section: str, word: str = "Section") -> bool:
     base = re.match(r"\d+(?:\.\d+)+", section).group(0)
     return re.search(rf"(?m)^\s*(?:{word}\s+)?{re.escape(base)}(?!\d)", text, re.I) is not None
@@ -280,6 +307,20 @@ def schedule_gaps(documents: Sequence[Mapping]) -> list[Gap]:
             gaps.append(Gap(f"schedule:{doc['filename']}:{name}", name, "referenced_schedule", status,
                             detail + f" Sections: {_listed(missing)}.", doc["filename"], missing,
                             category=category["id"], category_name=category["name"], workstream=category["workstream"]))
+        attachments = {label: title for label, title in sorted(referenced_attachments(doc["text"]).items())
+                       if not any(_has_attachment(d["text"], label) for d in docs)}  # including the referencing one
+        common = dict(category=category["id"], category_name=category["name"], workstream=category["workstream"])
+        if attachments and omitted:  # one row for a filing's exhibits, never requested
+            gaps.append(Gap(f"attachment:{doc['filename']}", "Attachments", "referenced_schedule",
+                            "omitted_from_public_filing",
+                            f"Referenced but not part of the filed agreement; public filings routinely omit them. "
+                            f"Attachments: {', '.join(attachments)}.", doc["filename"], list(attachments), **common))
+        elif attachments:
+            for label, title in attachments.items():
+                item = f"{label} ({title})" if title else label
+                gaps.append(Gap(f"attachment:{doc['filename']}:{label}", item, "referenced_schedule", "missing",
+                                "Referenced in the agreement but not attached or provided.", doc["filename"], [label],
+                                request=f"Please provide {item}, referenced in {doc['filename']}.", **common))
     return gaps
 
 

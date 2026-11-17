@@ -8,7 +8,7 @@ from qdrant_client import QdrantClient
 
 from app.analysis import Services
 from app.llm.ledger import ProviderLedger
-from app.main import create_app
+from app.main import create_app, extract_text
 from retrieval import collections as mc
 from tests.fakes import RoutingClient, fake_lm
 from tests.test_pipeline import FEE, handlers
@@ -211,6 +211,23 @@ def test_upload_rejects_unknown_types_and_empty_text(api):
     assert client.post(f"/matters/{matter['id']}/documents", files={"file": ("a.docx", b"x", "application/octet-stream")},
                        data={"data_class": "public"}).status_code == 415
     assert upload(client, matter["id"], "short.txt", "too short").status_code == 422
+
+
+def test_pdf_ligatures_are_expanded():
+    import io
+
+    import fitz
+
+    # MuPDF's default serif font shapes "fi" and "ffi" into single ligature glyphs.
+    story = fitz.Story(html="<p>Audited financial statements of the office, certified.</p>", user_css="body{font-family:serif}")
+    buffer = io.BytesIO()
+    writer = fitz.DocumentWriter(buffer)
+    device = writer.begin_page(fitz.paper_rect("a4"))
+    story.place(fitz.Rect(50, 50, 500, 800))
+    story.draw(device)
+    writer.end_page()
+    writer.close()
+    assert extract_text("a.pdf", buffer.getvalue()).strip() == "Audited financial statements of the office, certified."
 
 
 def test_feedback_rules_and_admin_token_gate(api, monkeypatch):

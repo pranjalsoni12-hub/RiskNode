@@ -66,8 +66,10 @@ def extract_text(filename: str, data: bytes) -> str:
     if name.endswith(".pdf"):
         import fitz  # PyMuPDF, local: uploads are never sent to a parsing service
 
+        # Ligature glyphs come out as one character ("ﬁnancial"), which defeats title patterns and quotes.
+        flags = fitz.TEXTFLAGS_TEXT & ~fitz.TEXT_PRESERVE_LIGATURES
         with fitz.open(stream=data, filetype="pdf") as pdf:
-            return "\n\n".join(page.get_text() for page in pdf)
+            return "\n\n".join(page.get_text(flags=flags) for page in pdf)
     raise HTTPException(415, "Upload a .txt, .md or .pdf file")
 
 

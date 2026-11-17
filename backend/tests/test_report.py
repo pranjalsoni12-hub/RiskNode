@@ -7,7 +7,7 @@ from datetime import date
 import dspy
 
 from rag.checked_summary import CheckedSummary
-from reports.gaps import detect_gaps, expiry_dates, referenced_schedules
+from reports.gaps import detect_gaps, expiry_dates, referenced_attachments, referenced_schedules
 from reports.matrix import build_matrix, first_sentence
 from reports.summary_checks import SummaryFinding, check_summary, fail_closed, figures, split_sentences
 from tests.fakes import RoutingClient, fake_lm
@@ -156,6 +156,40 @@ def test_public_filings_report_omitted_schedules_never_for_outreach():
     stated = AGREEMENT + " Schedules have been omitted pursuant to Item 601(a)(5) of Regulation S-K."
     assert all(g.status == "omitted_from_public_filing" for g in detect_gaps([doc("m.txt", stated, "merger_agreement")])
                if g.kind == "referenced_schedule")
+
+
+MSA = ("MASTER SERVICES AGREEMENT\n\n9.1 The Service Provider shall comply with Schedule C (Information Security\n"
+       "& Audit Standards) and Annexure II. The services are set out in Schedule A. Fees are in Exhibit B.\n"
+       "Schedule 3.4 lists consents; Exhibit 10.1 is filed separately.\n\nSCHEDULE A – SERVICES\nPayment gateway.\n")
+
+
+def test_lettered_and_roman_attachments_are_referenced_with_titles():
+    assert referenced_attachments(MSA) == {"Schedule C": "Information Security & Audit Standards", "Annexure II": None,
+                                           "Schedule A": None, "Exhibit B": None}
+    assert referenced_attachments("Appendix B. See Annex IV and Schedule A-1 and schedule c.") == {
+        "Appendix B": None, "Annex IV": None}
+    assert referenced_attachments("as disclosed in Annexure II (Existing Encumbrances & Charge Filing Certificate (Form CHG-1)).") == {
+        "Annexure II": "Existing Encumbrances & Charge Filing Certificate (Form CHG-1)"}
+
+
+def test_missing_attachments_until_a_heading_covers_them():
+    gaps = {g.key: g for g in detect_gaps([doc("msa.pdf", MSA, "unknown")]) if g.key.startswith("attachment:")}
+    assert set(gaps) == {"attachment:msa.pdf:Schedule C", "attachment:msa.pdf:Annexure II", "attachment:msa.pdf:Exhibit B"}
+    c = gaps["attachment:msa.pdf:Schedule C"]
+    assert c.item == "Schedule C (Information Security & Audit Standards)" and c.status == "missing" and c.outreach
+    assert c.request == "Please provide Schedule C (Information Security & Audit Standards), referenced in msa.pdf."
+    # A reference wrapped to the start of a line is not the attachment; a heading in any document is.
+    wrapped = doc("w.pdf", "MASTER SERVICES AGREEMENT\nThe provider complies with\nSchedule C (Information Security).", "unknown")
+    assert any(g.key == "attachment:w.pdf:Schedule C" for g in detect_gaps([wrapped]))
+    standards = doc("isas.pdf", "SCHEDULE\xa0C\xa0–\xa0INFORMATION SECURITY\nControls.\n\nExhibit B: Fees\nAnnex II.\n", "unknown")
+    assert not [g for g in detect_gaps([doc("msa.pdf", MSA, "unknown"), standards]) if g.document == "msa.pdf"
+                and g.key.startswith("attachment:")]
+
+
+def test_public_filings_group_omitted_attachments_and_never_request_them():
+    gaps = [g for g in detect_gaps([doc("msa.pdf", MSA, "unknown", data_class="public")]) if g.key.startswith("attachment:")]
+    assert len(gaps) == 1 and gaps[0].status == "omitted_from_public_filing" and not gaps[0].outreach
+    assert gaps[0].references == ["Annexure II", "Exhibit B", "Schedule C"] and gaps[0].request is None
 
 
 def test_checklist_classes_and_expired_permits():

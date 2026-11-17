@@ -85,7 +85,7 @@ def desired_requisitions(conn: sqlite3.Connection, matter, today: date | None = 
             continue
         sections = ", ".join(g.references[:25]) + (" and others" if len(g.references) > 25 else "")
         out[g.key] = dict(category=g.category, category_name=g.category_name, workstream=g.workstream, priority="high",
-                          text=f"Please provide the {g.item} for sections {sections}.", reference=g.document,
+                          text=g.request or f"Please provide the {g.item} for sections {sections}.", reference=g.document,
                           source="schedule")
     disclosure_listed = any("Disclosure" in g.item for g in schedules)
     us = normalize_jurisdiction(matter["jurisdiction"]) == "US"
