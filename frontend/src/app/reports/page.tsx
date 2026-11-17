@@ -158,7 +158,7 @@ function ReportBody({ report, matter, onChanged }: { report: Report; matter: Mat
             </ul>
           </details>
         ))}
-        <p className="text-xs text-muted">This schedule is a snapshot from the analysis. The data-room index on the matter shows current coverage.</p>
+        <p className="text-xs text-muted">This schedule is a snapshot from the analysis. The data-room index on the deal shows current coverage.</p>
       </Section>
 
       <Section id="assumptions" n={6}>
@@ -197,7 +197,7 @@ function ReportView() {
   const active = useActiveSection(Boolean(r));
 
   if (report.loading && !r) return <Spinner label="Loading the report" />;
-  if (!r) return <div className="grid gap-4"><ErrorNote message={report.error} /><Link href="/" className="text-accent">Back to matters</Link></div>;
+  if (!r) return <div className="grid gap-4"><ErrorNote message={report.error} /><Link href="/" className="text-accent">Back to deals</Link></div>;
   const printHref = apiUrl(`/reports/${r.id}/html?format=${r.format}`);
 
   return (
@@ -217,7 +217,7 @@ function ReportView() {
       <div className="grid min-w-0 gap-12">
         <header className="grid gap-5">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <Link href="/" className="hover:text-ink">Matters</Link> <span aria-hidden>/</span>{" "}
+            <Link href="/" className="hover:text-ink">Deals</Link> <span aria-hidden>/</span>{" "}
             <Link href={matterHref(r.matter_id)} className="hover:text-ink">{r.matter_name}</Link> <span aria-hidden>/</span> Report
           </nav>
           <div className="grid gap-2">

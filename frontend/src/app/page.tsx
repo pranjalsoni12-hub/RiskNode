@@ -44,14 +44,14 @@ function NewMatter() {
     <form onSubmit={submit} className="card" aria-labelledby="new-matter">
       <div className="card-header">
         <div>
-          <h2 id="new-matter" className="font-serif text-xl font-semibold tracking-tight">New matter</h2>
-          <p className="text-sm text-muted">One matter per transaction. The jurisdiction decides which checklist applies.</p>
+          <h2 id="new-matter" className="font-serif text-xl font-semibold tracking-tight">New deal</h2>
+          <p className="text-sm text-muted">One deal per target company. The jurisdiction decides which checklist applies.</p>
         </div>
       </div>
       <div className="grid gap-5 p-5">
         <div className="grid gap-4 sm:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <label htmlFor="matter-name" className="label">Matter name</label>
+            <label htmlFor="matter-name" className="label">Deal name</label>
             <input id="matter-name" className="field" required maxLength={200} placeholder="Project Falcon: acquisition of Target Ltd"
                    value={name} onChange={(e) => setName(e.target.value)} />
           </div>
@@ -77,7 +77,7 @@ function NewMatter() {
         </details>
         <ErrorNote message={error} />
         <div className="flex items-center justify-end gap-3 border-t border-line pt-4">
-          <button type="submit" className="btn-primary" disabled={busy || !name.trim()}>{busy ? "Creating…" : "Create matter"}</button>
+          <button type="submit" className="btn-primary" disabled={busy || !name.trim()}>{busy ? "Creating…" : "Create deal"}</button>
         </div>
       </div>
     </form>
@@ -120,7 +120,7 @@ export default function Home() {
         <p className="eyebrow">M&amp;A due diligence</p>
         <h1 className="max-w-3xl font-serif text-4xl leading-[1.12] font-semibold tracking-tight sm:text-[3.25rem]">{TAGLINE}</h1>
         <p className="max-w-2xl text-base leading-relaxed text-muted">
-          Open a matter, load the data room, and RiskNode reviews the transaction agreement with verified quotes, tracks
+          Open a deal, load the data room, and RiskNode reviews the transaction agreement with verified quotes, tracks
           data-room coverage against the diligence checklist, and builds the requisition list.
         </p>
       </section>
@@ -134,15 +134,15 @@ export default function Home() {
             Show closed
           </label>
         }>
-          <span id="matters">Matters</span>
+          <span id="matters">Deals</span>
         </SectionTitle>
         <ErrorNote message={matters.error} />
-        {matters.loading && !matters.data ? <Spinner label="Loading matters" /> : shown.length === 0 ? (
-          !matters.error && <Empty>{matters.data?.length ? "No open matters. Tick “Show closed” to see the rest." : "No matters yet. Create one above."}</Empty>
+        {matters.loading && !matters.data ? <Spinner label="Loading deals" /> : shown.length === 0 ? (
+          !matters.error && <Empty>{matters.data?.length ? "No open deals. Tick “Show closed” to see the rest." : "No deals yet. Create one above."}</Empty>
         ) : (
           <div className="card overflow-hidden">
             <div aria-hidden className="th hidden border-b border-line sm:grid sm:grid-cols-[minmax(0,1fr)_9rem_8rem_minmax(10rem,auto)_1rem] sm:gap-4 sm:px-5">
-              <span>Matter</span><span>Documents</span><span>Opened</span><span>Status</span><span />
+              <span>Deal</span><span>Documents</span><span>Opened</span><span>Status</span><span />
             </div>
             <ul className="divide-y divide-line">{shown.map((m) => <MatterRow key={m.id} m={m} />)}</ul>
           </div>

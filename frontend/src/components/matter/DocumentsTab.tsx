@@ -133,19 +133,19 @@ export function DocumentsTab({ matter, onChange }: { matter: Matter; onChange: (
           </div>
         </form>
       ) : (
-        <ErrorNote message="This matter is closed: its vectors are deleted and no more documents can be added." />
+        <ErrorNote message="This deal is closed: its vectors are deleted and no more documents can be added." />
       )}
 
       {classes.size > 1 && (
         <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm text-muted">
-          This matter mixes public and private documents, so the analysis runs on the private-data provider chain.
+          This deal mixes public and private documents, so the analysis runs on the private-data provider chain.
         </p>
       )}
 
       {matter.documents.length === 0 ? <Empty>No documents yet.</Empty> : (
         <div className="card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <caption className="sr-only">Documents in this matter</caption>
+            <caption className="sr-only">Documents in this deal</caption>
             <thead className="border-b border-line">
               <tr><th className="th">Document</th><th className="th">Type</th><th className="th">Source</th><th className="th">Review</th></tr>
             </thead>

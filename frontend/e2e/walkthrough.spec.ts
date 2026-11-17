@@ -48,16 +48,16 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   for (const s of [MATTER, "merger.txt", "sha.txt", "post_closing.txt", "contract_55", FEE, OVERRULE_REASON, FLAG_TEXT, TRIAGE_NOTE,
                    QUESTION, BLOCKED, "SHAREHOLDERS' AGREEMENT", "POST-CLOSING INTEGRATION"]) sink.sentinels.add(s);
 
-  // 1. Home: tagline, then a new matter with a deal profile.
+  // 1. Home: tagline, then a new deal with a deal profile.
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(TAGLINE);
   await shot(page, "01-home");
-  await page.getByLabel("Matter name").fill(MATTER);
+  await page.getByLabel("Deal name").fill(MATTER);
   await page.getByLabel("Deal jurisdiction").selectOption(live ? "US" : "IN");
   await page.getByText("Deal profile", { exact: false }).first().click();
   if (!live) await page.getByLabel("Foreign investment (FDI/FEMA)").check();
   if (live) await page.getByLabel("Listed target").check();
-  await page.getByRole("button", { name: "Create matter" }).click();
+  await page.getByRole("button", { name: "Create deal" }).click();
   await expect(page).toHaveURL(/\/matters\?id=[0-9a-f]{32}/);
   const matterId = new URL(page.url()).searchParams.get("id")!;
 
@@ -69,7 +69,7 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   await page.getByLabel(live ? /^Public/ : /^Private data room/).check();
   await page.getByRole("button", { name: "Upload" }).click();
   await expect(page.getByText("Added", { exact: true })).toHaveCount(3);
-  const rows = page.getByRole("table", { name: "Documents in this matter" }).getByRole("row");
+  const rows = page.getByRole("table", { name: "Documents in this deal" }).getByRole("row");
   await expect(rows.filter({ hasText: agreement.name })).toContainText("Agreement analysis");
   await expect(rows.filter({ hasText: "sha.txt" })).toContainText("Diligence document");
   await expect(rows.filter({ hasText: "post_closing.txt" })).toContainText("Excluded");
@@ -231,11 +231,11 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   if (posthogLive) expect(sink.forwarded.length > 0 && sink.forwarded.every((s) => s >= 200 && s < 300), String(sink.forwarded)).toBe(true);
   if (SHOTS) writeFileSync(path.join(SHOTS, `${live ? "live" : "fake"}-posthog-events.json`), JSON.stringify(sink.events, null, 2));
 
-  // 14. Close the matter.
+  // 14. Close the deal.
   await page.getByRole("tab", { name: "Documents" }).click();
-  await page.getByRole("button", { name: "Close matter" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Close matter" }).click();
-  await expect(page.getByText("This matter is closed")).toBeVisible();
+  await page.getByRole("button", { name: "Close deal" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Close deal" }).click();
+  await expect(page.getByText("This deal is closed")).toBeVisible();
   await shot(page, "10-closed");
 });
 
@@ -244,10 +244,10 @@ test("keyboard: tabs, dialogs and Escape", async ({ page }) => {
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
-  await page.getByLabel("Matter name").fill("Keyboard check");
-  await page.getByLabel("Matter name").press("Enter");
+  await page.getByLabel("Deal name").fill("Keyboard check");
+  await page.getByLabel("Deal name").press("Enter");
   await expect(page).toHaveURL(/\/matters\?id=/);
-  await page.getByRole("button", { name: "Close matter" }).focus();
+  await page.getByRole("button", { name: "Close deal" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");

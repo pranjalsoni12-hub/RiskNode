@@ -37,6 +37,8 @@ profile** from scoping (deal type, side, stake, process, materiality, look-back,
 and flags such as listed target or foreign investment).
 
 **Frontend (Phase 5).** Next.js 15 (App Router, TypeScript, Tailwind v4) in `frontend/`.
+* UI copy uses M&A terms: a matter is shown as a **deal**, and the company under review as the
+  **target company**. The API paths (`/matters`), tables, routes and analytics keys keep `matter`.
 * A static export (`output: "export"`, `npm run build` → `frontend/out/`), with no Node server.
   The browser calls the API directly at `NEXT_PUBLIC_API_URL`, which is fixed at build time
   (default `http://localhost:8000`). The API's CORS list (`FRONTEND_URL`) admits the site's

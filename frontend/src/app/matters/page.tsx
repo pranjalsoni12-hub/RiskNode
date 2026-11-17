@@ -71,7 +71,7 @@ function Tabs({ active, onSelect, counts }: { active: Tab; onSelect: (t: Tab) =>
     document.getElementById(`tab-${tab}`)?.focus();
   }
   return (
-    <div role="tablist" aria-label="Matter sections" onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto border-b border-line">
+    <div role="tablist" aria-label="Deal sections" onKeyDown={onKeyDown} className="flex gap-1 overflow-x-auto border-b border-line">
       {keys.map((key) => (
         <button key={key} role="tab" type="button" aria-selected={active === key} aria-controls={`panel-${key}`} id={`tab-${key}`}
                 tabIndex={active === key ? 0 : -1} onClick={() => onSelect(key)}
@@ -98,7 +98,7 @@ function MatterView() {
   const [confirming, setConfirming] = useState(false);
   const [closeError, setCloseError] = useState<string | null>(null);
   const matter = useResource(async () => {
-    if (!id) throw new ApiError("No matter selected.", 404);
+    if (!id) throw new ApiError("No deal selected.", 404);
     return unwrap(api.GET("/matters/{matter_id}", { params: { path: { matter_id: id } } }));
   }, `${id}:${version}`);
   const refresh = () => setVersion((v) => v + 1);
@@ -113,14 +113,14 @@ function MatterView() {
     }
   }
 
-  if (matter.loading && !matter.data) return <Spinner label="Loading the matter" />;
-  if (!matter.data) return <div className="grid gap-4"><ErrorNote message={matter.error} /><Link href="/" className="text-accent">Back to matters</Link></div>;
+  if (matter.loading && !matter.data) return <Spinner label="Loading the deal" />;
+  if (!matter.data) return <div className="grid gap-4"><ErrorNote message={matter.error} /><Link href="/" className="text-accent">Back to deals</Link></div>;
   const m = matter.data;
 
   return (
     <div className="grid gap-8">
       <header className="grid gap-3">
-        <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link href="/" className="hover:text-ink">Matters</Link> <span aria-hidden>/</span> {m.name}</nav>
+        <nav aria-label="Breadcrumb" className="text-sm text-muted"><Link href="/" className="hover:text-ink">Deals</Link> <span aria-hidden>/</span> {m.name}</nav>
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="grid gap-2">
             <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{m.name}</h1>
@@ -131,7 +131,7 @@ function MatterView() {
               <span>{m.documents.length} documents</span>
             </p>
           </div>
-          {m.status === "open" && <button type="button" className="btn-danger" onClick={() => setConfirming(true)}>Close matter</button>}
+          {m.status === "open" && <button type="button" className="btn-danger" onClick={() => setConfirming(true)}>Close deal</button>}
         </div>
       </header>
 
@@ -148,15 +148,15 @@ function MatterView() {
         </section>
       </div>
 
-      <Dialog open={confirming} onClose={() => setConfirming(false)} title="Close this matter?">
+      <Dialog open={confirming} onClose={() => setConfirming(false)} title="Close this deal?">
         <p className="text-sm text-muted">
-          Closing deletes the matter&apos;s search index (its vectors) and stops further uploads and analyses. The report and
+          Closing deletes the deal&apos;s search index (its vectors) and stops further uploads and analyses. The report and
           requisition list stay readable.
         </p>
         <ErrorNote message={closeError} />
         <div className="flex justify-end gap-2">
           <button type="button" className="btn-secondary" onClick={() => setConfirming(false)}>Cancel</button>
-          <button type="button" className="btn-danger" onClick={close}>Close matter</button>
+          <button type="button" className="btn-danger" onClick={close}>Close deal</button>
         </div>
       </Dialog>
     </div>
@@ -164,5 +164,5 @@ function MatterView() {
 }
 
 export default function MatterPage() {
-  return <Suspense fallback={<Spinner label="Loading the matter" />}><MatterView /></Suspense>;
+  return <Suspense fallback={<Spinner label="Loading the deal" />}><MatterView /></Suspense>;
 }
