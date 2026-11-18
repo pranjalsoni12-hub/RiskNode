@@ -518,11 +518,12 @@ def default_services() -> Services:
     from qdrant_client import QdrantClient
 
     from app.llm import build_lm
-    from ingestion.embed import token_counter
+    from ingestion.embed import link_baked_models, token_counter
     from retrieval.encoder import Encoder
     from spikes._common import load_env
 
     load_env()
+    link_baked_models()  # before token_counter() loads the dense model
     qdrant = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"], timeout=120)
     return Services(
         db_path=None,  # DATABASE_URL (Neon) when set, else the local SQLite file

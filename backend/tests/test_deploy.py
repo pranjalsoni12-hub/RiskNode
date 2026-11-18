@@ -176,6 +176,55 @@ def test_image_never_ships_sealed_splits_tests_or_local_data():
         assert {"datasets/frozen/", "var/", ".venv/", "tests/", "**/.env"} <= set(lines), ignore
 
 
+def dockerfile_env() -> dict[str, str]:
+    runtime = (BACKEND / "Dockerfile").read_text().rsplit("FROM ", 1)[1]
+    return dict(re.findall(r"^\s*(?:ENV\s+)?([A-Z_]+)=(\S+?)\s*\\?$", runtime, re.M))
+
+
+def test_runtime_caches_live_in_tmp_and_models_stay_baked():
+    env = dockerfile_env()
+    assert env["DSPY_CACHEDIR"] == "/tmp/dspy_cache" and int(env["DSPY_CACHE_LIMIT"]) <= 256 * 2**20
+    assert env["FASTEMBED_CACHE_PATH"] == "/tmp/fastembed_cache" and env["FASTEMBED_MODELS"] == "/opt/fastembed"
+    assert "COPY --from=build /opt/fastembed /opt/fastembed" in (BACKEND / "Dockerfile").read_text()
+
+
+def test_deploy_script_gives_cloud_run_enough_memory():
+    memory = re.search(r"--memory (\d+)Gi", (BACKEND / "deploy.sh").read_text())
+    assert memory and int(memory.group(1)) >= 1
+
+
+def test_baked_models_are_mirrored_as_symlinks(tmp_path, monkeypatch):
+    from ingestion.embed import link_baked_models
+
+    baked = tmp_path / "opt"
+    (baked / "blobs").mkdir(parents=True)
+    (baked / "blobs" / "abc").write_text("weights")
+    (baked / "models--m" / "snapshots" / "rev").mkdir(parents=True)
+    (baked / "models--m" / "snapshots" / "rev" / "model.onnx").symlink_to("../../../blobs/abc")
+    subprocess.run(["chmod", "-R", "a-w", str(baked)], check=True)  # root-owned in the image
+    cache = tmp_path / "tmp" / "fastembed_cache"
+    monkeypatch.setenv("FASTEMBED_MODELS", str(baked))
+    monkeypatch.setenv("FASTEMBED_CACHE_PATH", str(cache))
+    try:
+        link_baked_models()
+        link_baked_models()  # idempotent: a second start finds the links in place
+        linked = cache / "models--m" / "snapshots" / "rev" / "model.onnx"
+        assert linked.is_symlink() and linked.read_text() == "weights"
+        assert (cache / "blobs").is_dir() and not (cache / "blobs").is_symlink()
+        (cache / "models--m" / ".lock").write_text("")  # the cache's directories are writable
+    finally:
+        subprocess.run(["chmod", "-R", "u+w", str(baked)], check=True)  # so tmp_path can be removed
+
+
+def test_model_mirror_is_a_no_op_without_baked_models(tmp_path, monkeypatch):
+    from ingestion.embed import link_baked_models
+
+    monkeypatch.delenv("FASTEMBED_MODELS", raising=False)
+    monkeypatch.setenv("FASTEMBED_CACHE_PATH", str(tmp_path / "cache"))
+    link_baked_models()
+    assert not (tmp_path / "cache").exists()
+
+
 def test_image_copies_every_module_the_api_imports():
     probe = ("import sys, app.main, app.llm, db.postgres, ingestion.embed, retrieval.encoder, spikes._common; "
              "print('\\n'.join(m.__file__ for m in list(sys.modules.values()) if getattr(m, '__file__', None)))")

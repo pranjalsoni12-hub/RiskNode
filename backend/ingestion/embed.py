@@ -8,12 +8,33 @@ Both use the same uncased BERT vocabulary, so chunk token counts are unchanged.
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
 DENSE_MODEL = "BAAI/bge-small-en-v1.5"
 SPARSE_MODEL = "Qdrant/bm25"
 DENSE_DIM = 384
+
+
+def link_baked_models() -> None:
+    """Mirror the image's read-only models (FASTEMBED_MODELS) into FASTEMBED_CACHE_PATH as symlinks.
+
+    On Cloud Run only /tmp is writable, so the cache lives there; directories are real (fastembed
+    and the Hub may write beside the models) and files point back at the baked copy, so nothing is
+    copied into /tmp, which Cloud Run counts as memory. A no-op unless both variables are set.
+    """
+    baked, cache = os.environ.get("FASTEMBED_MODELS"), os.environ.get("FASTEMBED_CACHE_PATH")
+    if not baked or not cache:
+        return
+    baked_root, cache_root = Path(baked), Path(cache)
+    for src in sorted(baked_root.rglob("*")):
+        dst = cache_root / src.relative_to(baked_root)
+        if src.is_dir() and not src.is_symlink():
+            dst.mkdir(parents=True, exist_ok=True)
+        elif not dst.is_symlink() and not dst.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.symlink_to(src)
 
 
 def token_counter() -> Callable[[str], int]:

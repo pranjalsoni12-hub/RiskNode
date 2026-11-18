@@ -31,10 +31,16 @@ TextEmbedding(DENSE_MODEL); SparseTextEmbedding(SPARSE_MODEL)"
 # --- runtime -----------------------------------------------------------------------------------
 FROM ${PYTHON_IMAGE}
 
+# Caches go to /tmp, the only writable path on Cloud Run besides var/ (there is no home directory).
+# /tmp is in memory there, so the DSPy disk cache is capped at 128 MiB, and the fastembed cache
+# holds only symlinks to the baked models (ingestion/embed.py link_baked_models, run at startup).
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH=/opt/venv/bin:$PATH \
-    FASTEMBED_CACHE_PATH=/opt/fastembed \
+    FASTEMBED_MODELS=/opt/fastembed \
+    FASTEMBED_CACHE_PATH=/tmp/fastembed_cache \
+    DSPY_CACHEDIR=/tmp/dspy_cache \
+    DSPY_CACHE_LIMIT=134217728 \
     HF_HUB_OFFLINE=1 \
     HF_HUB_DISABLE_TELEMETRY=1 \
     PORT=8000
@@ -59,8 +65,8 @@ COPY evals/__init__.py evals/prompt_length.py evals/
 COPY datasets/*.py datasets/
 COPY spikes/__init__.py spikes/_common.py spikes/
 
-# Readable whatever the source modes were. The only writable path is var/, for the per-instance
-# LLM rate ledger (SQLite); matter data lives in Neon.
+# Readable whatever the source modes were. Besides /tmp (caches), the only writable path is var/,
+# for the per-instance LLM rate ledger (SQLite); matter data lives in Neon.
 RUN chmod -R a+rX,go-w /srv/backend && mkdir var && chown risknode:risknode var
 USER risknode
 

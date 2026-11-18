@@ -693,8 +693,13 @@ out of the source upload, and `.dockerignore` keeps them out of the build contex
   * Python 3.10 base, pinned by digest.
   * Wheels only, with `constraints.txt` pinning every transitive version to the verified venv.
   * The fastembed models are baked in, and Hugging Face is set offline.
-  * Runs as a non-root user. The code and models are root-owned and read-only, and `var/` (the
-    LLM ledger) is the only writable path.
+  * Runs as a non-root user with no home directory. The code and models are root-owned and
+    read-only. The writable paths are `var/` (the LLM ledger) and `/tmp`, which holds the caches:
+    * `DSPY_CACHEDIR=/tmp/dspy_cache`, capped at 128 MiB (`DSPY_CACHE_LIMIT`), because Cloud Run's
+      `/tmp` is in memory;
+    * `FASTEMBED_CACHE_PATH=/tmp/fastembed_cache`, which startup fills with symlinks to the baked
+      models in `/opt/fastembed` (`link_baked_models` in `ingestion/embed.py`). An empty cache
+      would fail, since the Hub is offline.
   * An allowlist `COPY`, so `datasets/frozen/`, `tests/`, `var/` and `.env` never enter it.
     `tests/test_deploy.py` checks that the allowlist still covers every module the API imports.
 * **Settings:**
@@ -706,7 +711,10 @@ out of the source upload, and `.dockerignore` keeps them out of the build contex
   | Maximum instances | 1 | Analyses are in-process background tasks, the LLM ledger is per instance, and it caps cost |
   | Billing | Instance-based (`--no-cpu-throttling`) | Request-based billing throttles CPU when no request is in flight, which would stall an analysis after its `202` |
   | Request timeout | 900 s | Uploads are indexed before the API answers |
-  | Memory | 2 GiB | DSPy, LiteLLM and the ONNX embedders |
+  | Memory | 2 GiB | DSPy, LiteLLM and the ONNX embedders. An analysis peaked at ~627 MiB and killed a 512 MiB instance (Cloud Run's default) |
+
+  `backend/deploy.sh` (`PROJECT=… REGION=… ./deploy.sh`) builds the image and deploys it with
+  these settings. Secrets and `FRONTEND_URL` are set once on the service, and a redeploy keeps them.
 
 * **Secrets:** from Secret Manager (`--set-secrets`), never baked into the image or set as plain
   environment variables.
