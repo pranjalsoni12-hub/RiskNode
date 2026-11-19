@@ -47,3 +47,25 @@ export function usePolling(tick: () => void, ms: number, active: boolean) {
     return () => clearInterval(id);
   }, [ms, active]);
 }
+
+/** Print every collapsed <details> expanded (Cmd+P fires beforeprint), then restore them. */
+export function usePrintExpanded() {
+  useEffect(() => {
+    let opened: HTMLDetailsElement[] = [];
+    const before = () => { // may fire more than once before afterprint: keep every section it opened
+      const closed = Array.from(document.querySelectorAll<HTMLDetailsElement>("details:not([open])"));
+      closed.forEach((d) => { d.open = true; });
+      opened = [...opened, ...closed];
+    };
+    const after = () => {
+      opened.forEach((d) => { d.open = false; });
+      opened = [];
+    };
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, []);
+}

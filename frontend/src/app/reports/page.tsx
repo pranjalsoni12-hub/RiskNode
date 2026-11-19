@@ -7,7 +7,7 @@ import { ModuleCard } from "@/components/report/ModuleCard";
 import { Badge, Chevron, Empty, ErrorNote, RatingChip, Spinner } from "@/components/ui";
 import { track } from "@/lib/analytics";
 import { api, ApiError, apiUrl, type Matter, type Rating, type Report, type ReportFormat, unwrap } from "@/lib/api/client";
-import { useResource } from "@/lib/hooks";
+import { usePrintExpanded, useResource } from "@/lib/hooks";
 import { FORMATS, formatDate, PROTECTIONS } from "@/lib/labels";
 import { matterHref, reportHref } from "@/lib/routes";
 
@@ -51,6 +51,7 @@ function ReportBody({ report, matter, onChanged }: { report: Report; matter: Mat
   }, []);
   const counts = { Red: 0, Amber: 0, Green: 0 };
   report.matrix.forEach((r) => (counts[r.rating] += 1));
+  usePrintExpanded();
 
   return (
     <div className="grid gap-12">
@@ -95,16 +96,16 @@ function ReportBody({ report, matter, onChanged }: { report: Report; matter: Mat
       </Section>
 
       <Section id="matrix" n={3}>
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[44rem] text-left text-sm">
+        <div className="card overflow-x-auto print:overflow-visible">
+          <table className="w-full min-w-[44rem] text-left text-sm print:min-w-0 print:table-fixed print:text-xs [&_td]:[overflow-wrap:anywhere]">
             <caption className="sr-only">Priority issues, sorted by rating and dimension</caption>
             <thead className="border-b border-line">
-              <tr><th className="th">#</th><th className="th">Dimension</th><th className="th">Rating</th>
-                <th className="th">Issue</th><th className="th">Recommended action</th><th className="th">Protection</th></tr>
+              <tr><th className="th print:w-10">#</th><th className="th print:w-28">Dimension</th><th className="th print:w-24">Rating</th>
+                <th className="th">Issue</th><th className="th">Recommended action</th><th className="th print:w-28">Protection</th></tr>
             </thead>
             <tbody className="divide-y divide-line">
               {report.matrix.map((r) => (
-                <tr key={r.finding_id} id={`matrix-${r.finding_id}`} className="scroll-mt-24 align-top transition-colors hover:bg-raised/50">
+                <tr key={r.finding_id} id={`matrix-${r.finding_id}`} className="scroll-mt-24 align-top transition-colors break-inside-avoid hover:bg-raised/50">
                   <td className="px-4 py-3">{report.modules.some((m) => m.id === r.finding_id) ? <a href={`#finding-${r.finding_id}`} className="text-accent">F{r.number}</a> : `F${r.number}`}</td>
                   <td className="px-4 py-3 font-medium">{r.dimension_name}</td>
                   <td className="px-4 py-3"><RatingChip rating={r.rating} /></td>
@@ -147,7 +148,7 @@ function ReportBody({ report, matter, onChanged }: { report: Report; matter: Mat
             </summary>
             <ul className="divide-y divide-line border-t border-line">
               {gaps.map((g, i) => (
-                <li key={`${g.item}-${i}`} className="grid gap-1 px-5 py-3 sm:grid-cols-[1fr_auto]">
+                <li key={`${g.item}-${i}`} className="grid gap-1 px-5 py-3 break-inside-avoid sm:grid-cols-[1fr_auto]">
                   <div><p className="text-sm font-medium">{g.item}</p><p className="text-xs text-muted">{g.detail}</p></div>
                   <div className="flex flex-wrap gap-2 sm:justify-end">
                     <Badge tone={g.status === "omitted_from_public_filing" ? "neutral" : g.status === "expired" ? "warn" : "bad"}>{GAP_STATUS[g.status]}</Badge>
@@ -201,8 +202,8 @@ function ReportView() {
   const printHref = apiUrl(`/reports/${r.id}/html?format=${r.format}`);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)]">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
+    <div className="grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] print:block">
+      <aside className="lg:sticky lg:top-24 lg:self-start print:hidden">
         <nav aria-label="Report sections" className="card grid gap-0.5 p-2 text-sm">
           <p className="label px-2.5 pt-1.5">Contents</p>
           {SECTIONS.map(([key, title], i) => (
@@ -216,15 +217,15 @@ function ReportView() {
       </aside>
       <div className="grid min-w-0 gap-12">
         <header className="grid gap-5">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted print:hidden">
             <Link href="/" className="hover:text-ink">Deals</Link> <span aria-hidden>/</span>{" "}
             <Link href={matterHref(r.matter_id)} className="hover:text-ink">{r.matter_name}</Link> <span aria-hidden>/</span> Report
           </nav>
           <div className="grid gap-2">
             <p className="eyebrow">Tier 1 Due Diligence Report</p>
-            <h1 className="font-serif text-4xl font-semibold tracking-tight">{r.matter_name}</h1>
+            <h1 className="font-serif text-4xl font-semibold tracking-tight print:text-3xl">{r.matter_name}</h1>
           </div>
-          <div className="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="card flex flex-wrap items-center justify-between gap-3 px-4 py-3 print:hidden">
             <div role="radiogroup" aria-label="Report format" className="inline-flex rounded-lg border border-line-strong bg-canvas p-1">
               {(Object.entries(FORMATS) as [ReportFormat, string][]).map(([key, label]) => (
                 <button key={key} type="button" role="radio" aria-checked={r.format === key}

@@ -4,7 +4,11 @@
 import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
-const tokens = Object.fromEntries([...css.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+const parse = (text) => Object.fromEntries([...text.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+// The screen palette is everything before the print block; print overrides it for Cmd+P.
+const [screenCss, printCss = ""] = css.split(/@media print\s*{/);
+const screen = parse(screenCss);
+const palettes = { screen, print: { ...screen, ...parse(printCss) } };
 
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -26,10 +30,12 @@ const checks = [
 ];
 
 let failed = 0;
-for (const [fg, bg, min] of checks) {
-  const r = ratio(tokens[fg], tokens[bg]);
-  const ok = r >= min;
-  if (!ok) failed += 1;
-  console.log(`${ok ? "ok  " : "FAIL"} ${fg} on ${bg}: ${r.toFixed(2)} (min ${min})`);
+for (const [name, tokens] of Object.entries(palettes)) {
+  for (const [fg, bg, min] of checks) {
+    const r = ratio(tokens[fg], tokens[bg]);
+    const ok = r >= min;
+    if (!ok) failed += 1;
+    console.log(`${ok ? "ok  " : "FAIL"} [${name}] ${fg} on ${bg}: ${r.toFixed(2)} (min ${min})`);
+  }
 }
 process.exit(failed ? 1 : 0);

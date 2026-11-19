@@ -113,6 +113,12 @@ Two collections, one hybrid query path.
 * `matter_chunks` (per matter, multitenant): one collection, every query filtered by
   `matter_id`, which is a tenant-optimized keyword index, with per-tenant HNSW graphs only
   (`m=0, payload_m=16`).
+* **Analysis scope:** the six-dimension review searches only the matter's transaction
+  agreements (`doc_type` merger, share or asset purchase agreement), by a `document_id` filter
+  on the same collection (`reports.assemble.agreement_document_ids`). Ancillary contracts (an
+  MSA, a facility agreement) stay indexed and feed the checklist and the gap engine, but are
+  never quoted as transaction-agreement terms; they show as diligence documents. A matter with
+  no recognised agreement falls back to every analysed document.
 * **Cleanup:** closing or expiring a matter marks it closed in SQLite first, then deletes its
   points by filter. A startup sweep deletes the points of any matter that is not open (found
   with a facet over `matter_id`), so a failed delete never leaves vectors behind.
@@ -171,6 +177,18 @@ and 8-K cover documents are excluded.
   `clause_found`. Its `dimension` input is the name plus the dimension brief, so scope notes
   (D&O indemnity is not buyer indemnity; no post-closing indemnity is market for a public
   target) reach the rater as well as the extractor.
+* **Client side:** `AssessRisk` and the summary take `client_side` from the deal profile (buy-side
+  or sell-side). For a purchaser, MAE exclusions for counterparty loss or changes in law without
+  a disproportionate-impact carve-back are never Green, and knowledge qualifiers are something
+  to remove, never to add. `rag/side_guard.py` enforces the same rules in code after the model
+  call: the MAC floor (Green to Amber, with a sentence naming the exclusions), dropping advice to
+  add a knowledge qualifier, and answering a disproportionate-impact deal point "No" unless the
+  retrieved text contains the words. Corrections are counted in the report's internal
+  `checks_json` (`side_guards`).
+* **Deal points in the report:** labels drop MAUD's answer-format suffixes (`-answer`,
+  ` Answer (Y/`, `(Y/N)`); MAUD asks some points twice (Y/N and a dropdown) and the report shows
+  one row per label, preferring the answer with options. The catalog and the prompts are
+  unchanged.
 * **Hop 3 `WriteExecutiveSummary`:** reads findings only, never raw documents, so it can't
   introduce new facts. Its digest gives each finding's rating, rationale, action and up to 8
   key-term statements (cited facts first). `CheckedSummary` wraps it with the same pattern as
@@ -360,7 +378,12 @@ sends one.
 
 Rating rubric: **Red** must be resolved before signing or needs price or contract protection;
 **Amber** needs negotiation or further diligence; **Green** is market or needs no action.
-Export is a print-ready PDF through a print stylesheet.
+Export is a print-ready PDF through a print stylesheet: the server-rendered page (Print / PDF),
+or the interactive report printed from the browser. For the latter, `globals.css` switches to a
+light print palette (checked by `check:contrast` as its own palette), screen chrome carries
+`print:hidden` (site header, contents, format switcher, View in source, reviewer panels), the
+matrix uses a fixed layout that wraps instead of clipping, and every collapsed domain is opened
+on `beforeprint` and restored after (`usePrintExpanded`). `e2e/print.spec.ts` checks it.
 
 ## 7. Email Outreach Agent (Missing Documents)
 
@@ -382,6 +405,17 @@ Export is a print-ready PDF through a print stylesheet.
   (from the profile, else the agreement's type) and set flags. `manual` items are never
   reported missing automatically. They become requisitions.
 * **Requisitions** (section 6) are the request list Phase 7 sends; outreach drafts from them.
+  The material-contracts request names the profile's threshold ("INR 50,00,000", lakh grouping
+  for rupees); a profile change refreshes open generated requests, never counsel's edits.
+* **Request from Target (built, before the agent).** On the Requisitions tab, counsel picks
+  open requests and gets an email, a short message (WhatsApp or Slack) or a call checklist
+  (`outreach/`). All three are written by code from the request text, domain, reference and
+  priority only: never notes, findings, ratings, protections or triage, and requests counsel
+  typed are guarded again. In sandbox mode (the default) counsel copies the text or opens it in
+  their own mail app. With `OUTREACH_MODE=live`, `POSTMARK_SERVER_TOKEN` and
+  `OUTREACH_FROM_ADDRESS` set, "Send via Postmark" sends one plain-text email to an address a
+  person typed, after a confirmation, with an idempotency key; each send is logged in
+  `outreach_log` and the requests move to `sent`. Unsetting `OUTREACH_MODE` is the kill switch.
 * **Draft.** A `dspy.ReAct` agent groups gaps and writes emails using `get_gaps`,
   `get_checklist_item`, `list_contacts`, `create_draft`, `propose_reminder_schedule` and
   `get_thread_status`. It has no send tool.
@@ -534,10 +568,21 @@ so uploads drop NUL characters before anything is stored or chunked.
   match in the first 4,000 characters), so no document leaves the machine to be classified.
   Uploads are `.txt`, `.md` or `.pdf`, with PDFs read locally by PyMuPDF; a PDF with no text
   layer is rejected rather than sent for OCR.
+* Deal memory: `precedents`, written in the same transaction as a Verify or Overrule
+  (`hil_events`) or a triage with a protection or note, one row per finding and kind. It keeps
+  the deal's name, jurisdiction, type and side, the dimension, the model's and the reviewer's
+  rating, the protection, the recommended action and counsel's note: never quotes or rationale
+  from the deal's documents, so another client's data room never surfaces. Never training
+  data. `GET /precedents` searches it (text, dimension, excluding the current deal) for the
+  workspace's Memory tab. Closed deals keep every SQL row (only their vectors are deleted), so
+  their reports, requisitions, triage and precedents stay browsable under Past / closed.
+* Outreach log: `outreach_log` (one row per email sent, unique idempotency key). Both tables are
+  in `db.SCHEMA` as `CREATE TABLE IF NOT EXISTS`, so Neon gains them on the first start after a
+  deploy.
 * Learning: `training_examples`, `star_rationales`, `optimization_runs`, `prompt_nodes`,
   `gate_results`, `artifact_versions`.
-* Outreach: `contacts`, `checklist_items`, `gaps`, `outreach_threads`, `outreach_messages`,
-  `audit_log`.
+* Outreach agent (Phase 7): `contacts`, `checklist_items`, `gaps`, `outreach_threads`,
+  `outreach_messages`, `audit_log`.
 * LLM ledger: `llm_provider_state`, `llm_usage`. Always SQLite (`app/llm/ledger.py`), never Neon.
 
 ## 12. STaR Rationalization

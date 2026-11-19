@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Badge, Chevron, ErrorNote, Spinner } from "@/components/ui";
 import { api, type ChecklistCategory, unwrap } from "@/lib/api/client";
-import { useResource } from "@/lib/hooks";
+import { usePrintExpanded, useResource } from "@/lib/hooks";
 
 type Status = ChecklistCategory["items"][number]["status"];
 
@@ -22,6 +22,7 @@ export function ChecklistTab({ matterId, version }: { matterId: string; version:
     `${matterId}:${version}`,
   );
   const [showAll, setShowAll] = useState(false);
+  usePrintExpanded();
   if (checklist.loading && !checklist.data) return <Spinner label="Loading the data-room index" />;
   if (!checklist.data) return <ErrorNote message={checklist.error} />;
 

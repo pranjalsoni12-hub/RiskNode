@@ -102,7 +102,7 @@ export function ModuleCard({ module: m, documents, matterId, editable, onChanged
     <article id={`finding-${m.id}`} aria-labelledby={`title-${m.id}`}
              className={`card relative scroll-mt-24 grid gap-5 overflow-hidden p-6 pl-7 before:absolute before:inset-y-0 before:left-0 before:w-1 ${RATING_RULE[m.rating]}`}>
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <h3 id={`title-${m.id}`} className="font-serif text-2xl font-semibold tracking-tight">
+        <h3 id={`title-${m.id}`} className="font-serif text-2xl font-semibold tracking-tight break-after-avoid">
           <span className="mr-2.5 align-middle font-sans text-sm font-semibold text-muted tabular-nums">F{m.number}</span>{m.dimension_name}
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -135,7 +135,7 @@ export function ModuleCard({ module: m, documents, matterId, editable, onChanged
           <h4 className="label">Key terms</h4>
           <ol className="grid gap-3">
             {m.facts.map((f) => (
-              <li key={f.id} className="grid gap-2 rounded-lg border border-line bg-raised/40 p-4">
+              <li key={f.id} className="grid gap-2 rounded-lg border border-line bg-raised/40 p-4 break-inside-avoid">
                 <p className="text-sm font-medium">
                   <span className="mr-2 text-xs text-muted">{f.id}</span>{f.statement}
                   {m.fact_ids.includes(f.id) && <span className="ml-2"><Badge tone="accent">Relied on</Badge></span>}
@@ -143,7 +143,7 @@ export function ModuleCard({ module: m, documents, matterId, editable, onChanged
                 <blockquote className="border-l-2 border-line-strong pl-4 font-serif text-[0.95rem] leading-relaxed text-ink/90">“{f.quote}”</blockquote>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
                   <span>{documents[f.document_id] ?? "Document"}{f.section_ref ? ` · ${f.section_ref}` : ""}</span>
-                  <button type="button" className="btn-ghost text-xs" onClick={() => setSource(f)}>
+                  <button type="button" className="btn-ghost text-xs print:hidden" onClick={() => setSource(f)}>
                     View in source
                   </button>
                 </div>
@@ -156,12 +156,12 @@ export function ModuleCard({ module: m, documents, matterId, editable, onChanged
       {m.answers.length > 0 && (
         <div className="grid gap-2">
           <h4 className="label">Deal points</h4>
-          <div className="overflow-x-auto rounded-lg border border-line">
+          <div className="overflow-x-auto rounded-lg border border-line print:overflow-visible">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-line"><tr><th className="th">Question</th><th className="th">Answer</th></tr></thead>
               <tbody className="divide-y divide-line">
                 {m.answers.map((a) => (
-                  <tr key={a.question_id} className="align-top">
+                  <tr key={a.question_id} className="align-top break-inside-avoid">
                     <td className="px-4 py-2.5">{a.question || a.question_id}</td>
                     <td className="px-4 py-2.5">{a.options.length ? a.options.join("; ") : <span className="text-muted">Not addressed</span>}</td>
                   </tr>
@@ -172,7 +172,7 @@ export function ModuleCard({ module: m, documents, matterId, editable, onChanged
         </div>
       )}
 
-      <div className="panel grid gap-4 p-4" aria-label={`Reviewer actions for F${m.number}`}>
+      <div className="panel grid gap-4 p-4 print:hidden" aria-label={`Reviewer actions for F${m.number}`}>
         <div className="flex flex-wrap items-center gap-2">
           <span className="label mb-0 mr-1">Review</span>
           <button type="button" className="btn-secondary" disabled={busy} onClick={() => act(() => feedback({ action: "verify" }), "Verified", { action: "verify" })}>Verify</button>

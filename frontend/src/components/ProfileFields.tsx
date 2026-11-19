@@ -1,6 +1,7 @@
 "use client";
 
 import type { MatterProfile } from "@/lib/api/client";
+import { formatAmount } from "@/lib/format";
 import { DEAL_TYPES, FORMATS, PROFILE_FLAGS } from "@/lib/labels";
 
 export const DEFAULT_PROFILE: MatterProfile = {
@@ -56,9 +57,12 @@ export function ProfileFields({ value, onChange, idPrefix = "profile" }: {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label htmlFor={`${idPrefix}-materiality`} className="label">Materiality threshold</label>
-          <input id={`${idPrefix}-materiality`} className="field" type="number" min={0} inputMode="decimal" placeholder="e.g. 5000000"
-                 value={value.materiality_amount ?? ""}
+          <input id={`${idPrefix}-materiality`} className="field tabular-nums" type="number" min={0} inputMode="decimal" placeholder="e.g. 5000000"
+                 aria-describedby={`${idPrefix}-materiality-hint`} value={value.materiality_amount ?? ""}
                  onChange={(e) => set("materiality_amount", e.target.value === "" ? null : Number(e.target.value))} />
+          <p id={`${idPrefix}-materiality-hint`} className="mt-1.5 text-xs text-muted tabular-nums" aria-live="polite">
+            {formatAmount(value.materiality_amount, value.currency) ?? "Named in the material-contracts request"}
+          </p>
         </div>
         <div>
           <label htmlFor={`${idPrefix}-currency`} className="label">Currency</label>

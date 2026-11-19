@@ -120,3 +120,59 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Browser printing (Cmd+P) of the report and workspace: a light, ink-on-paper palette with the
+   rating colours darkened for contrast on white. Screen-only chrome carries `print:hidden`. */
+@page {
+  margin: 14mm 13mm;
+}
+@media print {
+  :root {
+    --color-canvas: #ffffff;
+    --color-surface: #ffffff;
+    --color-raised: #f4f5f7;
+    --color-raised-hover: #f4f5f7;
+    --color-line: #d4d7dc;
+    --color-line-strong: #7b828d;
+    --color-line-hover: #5f6672;
+    --color-ink: #111418;
+    --color-muted: #4a515c;
+    --color-accent: #1d4ed8;
+    --color-accent-strong: #1d4ed8;
+    --color-on-accent: #ffffff;
+    --color-red: #b91c1c;
+    --color-red-bg: #fdecec;
+    --color-amber: #92400e;
+    --color-amber-bg: #fdf3dc;
+    --color-green: #047857;
+    --color-green-bg: #e3f6ee;
+    --shadow-card: none;
+    --shadow-pop: none;
+  }
+  html {
+    color-scheme: light;
+  }
+  html, body {
+    background: #ffffff;
+    min-height: 0;
+    font-size: 10.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, h4 {
+    break-after: avoid;
+  }
+  blockquote, tr, dl > div {
+    break-inside: avoid;
+  }
+  th, td {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  th {
+    letter-spacing: 0.03em !important;
+  }
+  a {
+    text-decoration: none;
+  }
+}

@@ -36,7 +36,7 @@ const TONE_STYLE: Record<Tone, string> = {
 
 export function Badge({ children, tone = "neutral", title }: { children: ReactNode; tone?: Tone; title?: string }) {
   return (
-    <span title={title} className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap ${TONE_STYLE[tone]}`}>
+    <span title={title} className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium whitespace-nowrap print:whitespace-normal ${TONE_STYLE[tone]}`}>
       {children}
     </span>
   );
