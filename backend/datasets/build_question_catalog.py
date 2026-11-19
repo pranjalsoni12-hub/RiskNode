@@ -33,6 +33,19 @@ def display_text(question: str) -> str:
     return _SUFFIX.sub("", question).strip()
 
 
+# Report labels only (the catalog text the prompts use is unchanged): MAUD question names carry
+# answer-format suffixes in several spellings, some with an unclosed parenthesis.
+_LABEL_SUFFIX = re.compile(r"\s*(?:-\s*|\s)answer\b(?:\s*\([^)]*\)?)?\s*$|\s*\(Y/N\)\s*$", re.I)
+
+
+def display_question(text: str) -> str:
+    """A deal-point question as the report shows it: no '-answer', ' Answer (Y/' or '(Y/N)' tails."""
+    label = re.sub(r"\s+", " ", text).strip()
+    while (cleaned := _LABEL_SUFFIX.sub("", label).strip()) != label:
+        label = cleaned
+    return label
+
+
 def build_catalog(rows: Iterable[dict]) -> list[dict]:
     options: dict[str, set[str]] = defaultdict(set)
     multi: dict[str, bool] = defaultdict(bool)

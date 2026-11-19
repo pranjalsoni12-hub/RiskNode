@@ -13,7 +13,7 @@ from collections.abc import Sequence
 import dspy
 from dspy.utils.exceptions import AdapterParseError
 
-from rag.signatures import WriteExecutiveSummary
+from rag.signatures import SIDES, WriteExecutiveSummary
 from reports.summary_checks import SummaryFinding, check_summary, fail_closed, render
 
 logger = logging.getLogger(__name__)
@@ -25,10 +25,10 @@ class CheckedSummary(dspy.Module):
         self.write = dspy.Predict(WriteExecutiveSummary)
         self.attempts = attempts
 
-    def forward(self, findings: Sequence[SummaryFinding]):
+    def forward(self, findings: Sequence[SummaryFinding], client_side: str = SIDES["buy"]):
         digest = "\n".join(f.digest_line() for f in findings)
         try:
-            raw = self.write(findings=digest).executive_summary or ""
+            raw = self.write(client_side=client_side, findings=digest).executive_summary or ""
         except AdapterParseError:
             logger.warning("WriteExecutiveSummary reply did not parse; refining")
             raw = ""
@@ -39,7 +39,7 @@ class CheckedSummary(dspy.Module):
                 module=self.write, N=self.attempts, threshold=1.0,
                 reward_fn=lambda _args, pred: check_summary(pred.executive_summary or "", findings).reward,
             )
-            best = refine(findings=digest)
+            best = refine(client_side=client_side, findings=digest)
             if best is not None:
                 again = check_summary(best.executive_summary or "", findings)
                 if again.reward > checked.reward:

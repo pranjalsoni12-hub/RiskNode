@@ -39,7 +39,7 @@ def default_ledger() -> ProviderLedger:
 def _members(specs: tuple[ProviderSpec, ...], env: Mapping[str, str], timeout_s: float) -> list[ChainMember]:
     members = []
     for spec in specs:
-        key = env.get(spec.api_key_env)
+        key = (env.get(spec.api_key_env) or "").strip()  # a pasted secret often ends in a newline
         if not key:
             logger.warning("%s not set; %s left out of the chain", spec.api_key_env, spec.name)
             continue

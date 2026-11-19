@@ -20,7 +20,7 @@ from app.schemas import (
 )
 from ingestion.classify import DOC_TYPES, analysed
 from rag.signatures import DIMENSION_NAMES
-from reports.gaps import SCHEDULE_CATEGORY, detect_gaps
+from reports.gaps import AGREEMENT_TYPES, SCHEDULE_CATEGORY, detect_gaps
 from reports.matrix import build_matrix
 from reports.protection import PROTECTIONS
 
@@ -52,11 +52,23 @@ def _plural(n: int, word: str) -> str:
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
+def agreement_document_ids(conn: sqlite3.Connection, matter_id: str) -> list[str] | None:
+    """The transaction agreements the six-dimension analysis reads, or None to read every analysed
+    document (no recognised agreement). Ancillary contracts (an MSA, a facility agreement) stay
+    indexed for diligence but are never quoted as transaction-agreement terms."""
+    rows = conn.execute("SELECT id, doc_type, scope FROM documents WHERE matter_id = ? ORDER BY created_at",
+                        (matter_id,)).fetchall()
+    ids = [r["id"] for r in rows if r["doc_type"] in AGREEMENT_TYPES and analysed(r["doc_type"], r["scope"])]
+    return ids or None
+
+
 def document_out(conn: sqlite3.Connection, row) -> DocumentOut:
     chunks = conn.execute("SELECT COUNT(*) FROM chunks WHERE document_id = ?", (row["id"],)).fetchone()[0]
+    scope = agreement_document_ids(conn, row["matter_id"])
     return DocumentOut(id=row["id"], filename=row["filename"], data_class=row["data_class"], doc_type=row["doc_type"],
                        doc_type_label=DOC_TYPES.get(row["doc_type"], row["doc_type"]), scope=row["scope"],
-                       scope_reason=row["scope_reason"], analysed=analysed(row["doc_type"], row["scope"]), chunks=chunks)
+                       scope_reason=row["scope_reason"], chunks=chunks,
+                       analysed=analysed(row["doc_type"], row["scope"]) and (scope is None or row["id"] in scope))
 
 
 def matter_profile(matter) -> MatterProfile:
@@ -72,10 +84,21 @@ def finding_out(row, questions: Mapping[str, str]) -> FindingOut:
         facts=[FactOut(id=f"E{i}", **{k: f[k] for k in ("statement", "quote", "document_id", "start", "end", "section_ref")})
                for i, f in enumerate(facts, 1)],
         fact_ids=json.loads(row["fact_ids_json"]),
-        answers=[AnswerOut(question_id=a["question_id"], question=questions.get(a["question_id"], ""), options=a["options"])
-                 for a in json.loads(row["answers_json"])],
+        answers=deal_points(json.loads(row["answers_json"]), questions),
         certified=bool(row["certified"]),
     )
+
+
+def deal_points(answers: Sequence[dict], questions: Mapping[str, str]) -> list[AnswerOut]:
+    """One row per display label. MAUD asks some points twice (a Y/N and a dropdown variant) whose
+    labels match once the dataset suffixes are stripped; the answer with options wins."""
+    rows: dict[str, AnswerOut] = {}
+    for a in answers:
+        label = questions.get(a["question_id"], "")
+        key = label.casefold() or a["question_id"]
+        if key not in rows or (a["options"] and not rows[key].options):
+            rows[key] = AnswerOut(question_id=a["question_id"], question=label, options=a["options"])
+    return list(rows.values())
 
 
 def store_report(conn: sqlite3.Connection, *, matter_id: str, job_id: str, prediction, finding_ids: Sequence[str],
@@ -91,7 +114,8 @@ def store_report(conn: sqlite3.Connection, *, matter_id: str, job_id: str, predi
     gaps = [g.as_dict() for g in detect_gaps(documents, today, jurisdiction=matter["jurisdiction"],
                                                profile=matter_profile(matter).model_dump())]
     checks = {"summary_raw": prediction.summary_raw, "summary_passed": prediction.summary_passed,
-              "summary_dropped": prediction.summary_dropped}
+              "summary_dropped": prediction.summary_dropped,
+              "side_guards": {r.dimension: list(getattr(r, "guards", [])) for r in prediction.dimensions}}
     report_id = uuid.uuid4().hex
     conn.execute(
         "INSERT INTO reports (id, matter_id, job_id, summary_json, summary_dropped, gaps_json, checks_json, created_at)"

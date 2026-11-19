@@ -43,10 +43,13 @@ def check_payload(payload: dict) -> dict:
     return payload
 
 
-def tenant_filter(matter_id: str, document_id: str | None = None) -> models.Filter:
+def tenant_filter(matter_id: str, document_id: str | None = None,
+                  document_ids: Sequence[str] | None = None) -> models.Filter:
     must = [models.FieldCondition(key="matter_id", match=models.MatchValue(value=matter_id))]
     if document_id is not None:
         must.append(models.FieldCondition(key="document_id", match=models.MatchValue(value=document_id)))
+    if document_ids is not None:
+        must.append(models.FieldCondition(key="document_id", match=models.MatchAny(any=list(document_ids))))
     return models.Filter(must=must)
 
 

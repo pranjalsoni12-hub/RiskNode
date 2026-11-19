@@ -21,7 +21,8 @@ from evals.prompt_length import attach_instruction_stats
 from ingestion.tag import DIMENSIONS
 from rag.checked_summary import CheckedSummary
 from rag.context import pack, plan_batches, prompt_overhead, render_questions
-from rag.signatures import DIMENSION_BRIEFS, DIMENSION_NAMES, AssessRisk
+from rag.side_guard import drop_buyer_qualifier, mac_floor, unsupported_disproportionate
+from rag.signatures import DIMENSION_BRIEFS, DIMENSION_NAMES, SIDES, AssessRisk
 from rag.strict_extract import StrictExtract
 from reports.summary_checks import SummaryFinding
 from retrieval.encoder import Vectors
@@ -38,13 +39,15 @@ KEY_TERM_CHARS = 240
 
 @dataclass
 class MatterContext:
-    """What the pipeline needs from a matter: tenant-scoped retrieval and the deal jurisdiction."""
+    """What the pipeline needs from a matter: tenant-scoped retrieval, the deal jurisdiction and
+    the client's side (MatterProfile.side: "buy" or "vendor")."""
 
     retrieve: Callable[[Sequence[Vectors], int], list[Hit]]
     encode: Callable[[str], Vectors]
     jurisdiction: str = "US"
     guidance: Callable[[Sequence[Vectors], str, str, int], list[dict]] | None = None
     progress: Callable[[str, str | None, int, int], None] | None = None   # (stage, dimension, done, total)
+    side: str = "buy"
 
     def report(self, stage: str, dimension: str | None, done: int, total: int) -> None:
         if self.progress is not None:
@@ -63,6 +66,8 @@ class DimensionResult:
     passages: int = 0
     input_budget: int = 0
     served_by: list[str] = field(default_factory=list)
+    evidence: list[str] = field(default_factory=list, repr=False)  # retrieved text, for the side guards
+    guards: list[str] = field(default_factory=list)                 # side-guard corrections (internal)
 
 
 def reference_guidance(client: QdrantClient):
@@ -101,6 +106,7 @@ class RiskPipeline(dspy.Module):
         self.assess = dspy.Predict(AssessRisk)
         self.summarize = CheckedSummary()
         self.catalog = catalog if catalog is not None else load_catalog()
+        self._questions = {q["id"]: q for q in self.catalog}
 
     # --- hop 1 ---------------------------------------------------------------------------
     def extract_dimension(self, matter: MatterContext, dimension: str) -> DimensionResult:
@@ -144,6 +150,9 @@ class RiskPipeline(dspy.Module):
             result.dropped_facts += out.dropped_facts
             result.dropped_answers += out.dropped_answers
         result.calls, result.passages = len(outputs), packed
+        result.evidence = [h.parent_text for h in hits]
+        corrected = unsupported_disproportionate(result.answers, self._questions, result.evidence)
+        result.guards += ["disproportionate_answer"] * corrected
         return result
 
     # --- hop 2 ---------------------------------------------------------------------------
@@ -164,7 +173,8 @@ class RiskPipeline(dspy.Module):
 
         # The brief carries rating notes (e.g. public-target indemnity), so the rater sees it too.
         dimension = f"{DIMENSION_NAMES[result.dimension]}: {DIMENSION_BRIEFS[result.dimension]}"
-        kwargs = dict(dimension=dimension, jurisdiction=matter.jurisdiction, facts=facts_text)
+        kwargs = dict(dimension=dimension, client_side=SIDES.get(matter.side, SIDES["buy"]),
+                      jurisdiction=matter.jurisdiction, facts=facts_text)
         try:
             finding = self.assess(**kwargs, guidance=guidance_text).finding
         except Exception as exc:  # guidance pushed it past a smaller provider: drop the guidance
@@ -172,13 +182,18 @@ class RiskPipeline(dspy.Module):
                 raise
             finding = self.assess(**kwargs, guidance="").finding
         known = {f"E{i}" for i in range(1, len(result.facts) + 1)}
-        return {
+        out = {
             "rating": finding.rating,
             "rationale": finding.rationale,
             "fact_ids": [i for i in finding.fact_ids if i in known],
             "recommended_action": finding.recommended_action,
             "clause_found": bool(finding.clause_found and result.facts),
         }
+        if mac_floor(matter.side, result.dimension, out, result.facts, result.evidence):
+            result.guards.append("mac_floor")
+        if drop_buyer_qualifier(matter.side, out):
+            result.guards.append("knowledge_qualifier")
+        return out
 
     # --- full program --------------------------------------------------------------------
     def forward(self, matter: MatterContext, dimensions: Sequence[str] = DIMENSIONS, assess: bool = True,
@@ -198,7 +213,7 @@ class RiskPipeline(dspy.Module):
         if summarize and assess:
             matter.report("summarizing", None, total, total)
             with track_served_by() as served:
-                summary = self.summarize(summary_findings(results))
+                summary = self.summarize(summary_findings(results), client_side=SIDES.get(matter.side, SIDES["buy"]))
             summary_served = list(served)
         prediction = dspy.Prediction(
             dimensions=results,

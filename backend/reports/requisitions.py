@@ -43,10 +43,40 @@ def _matter_documents(conn: sqlite3.Connection, matter_id: str) -> list[dict]:
     return [dict(r) for r in conn.execute("SELECT * FROM documents WHERE matter_id = ? ORDER BY created_at", (matter_id,))]
 
 
+# Checklist items whose request names the deal's materiality threshold (checklists/standard_dd.yaml
+# stays the user's to tune, so the mapping lives here).
+MATERIALITY_ITEMS = frozenset({"material_contracts_schedule"})
+
+
+def format_amount(amount: float, currency: str | None) -> str:
+    """'INR 50,00,000' (lakh grouping for rupees), 'USD 5,000,000' otherwise; paise or cents only
+    when the amount has them."""
+    whole, cents = divmod(round(amount * 100), 100)
+    digits = str(whole)
+    if (currency or "").upper() == "INR" and len(digits) > 3:
+        head, tail = digits[:-3], digits[-3:]
+        groups = []
+        while len(head) > 2:
+            head, groups = head[:-2], [head[-2:], *groups]
+        digits = ",".join([head, *groups, tail]) if head else ",".join([*groups, tail])
+    else:
+        digits = f"{whole:,}"
+    text = f"{digits}.{cents:02d}" if cents else digits
+    return f"{currency.upper()} {text}" if currency else text
+
+
 def _request_text(item: dict, profile: dict) -> str:
     # Item names keep their own casing ("Registrar of Companies filings", "FC-GPR ...").
-    period = lookback_text(item, profile)
-    return f"Please provide: {item['name']}{f' ({period})' if period else ''}."
+    details = [lookback_text(item, profile)]
+    if item["id"] in MATERIALITY_ITEMS and profile.get("materiality_amount"):
+        details.append(format_amount(profile["materiality_amount"], profile.get("currency")))
+    detail = "; ".join(d for d in details if d)
+    return f"Please provide: {item['name']}{f' ({detail})' if detail else ''}."
+
+
+def _template_core(text: str) -> str:
+    """A generated request without its trailing '(...)' details, to tell template text from edits."""
+    return re.sub(r"\s*\([^()]*\)\.?$|\.$", "", text.strip())
 
 
 def checklist_view(conn: sqlite3.Connection, matter, today: date | None = None) -> list[ChecklistCategoryOut]:
@@ -116,6 +146,11 @@ def generate(conn: sqlite3.Connection, matter, now: float, today: date | None = 
     created = received = unchanged = 0
     for key, fields in desired.items():
         if key in existing:
+            row = existing[key]
+            # A profile change (threshold, look-back) refreshes open generated text, never counsel's edits.
+            if (row["source"] in GENERATED_SOURCES and row["status"] == "open" and row["text"] != fields["text"]
+                    and _template_core(row["text"]) == _template_core(fields["text"])):
+                conn.execute("UPDATE requisitions SET text = ?, updated_at = ? WHERE id = ?", (fields["text"], now, row["id"]))
             unchanged += 1
             continue
         conn.execute(

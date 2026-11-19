@@ -19,7 +19,7 @@ from ingestion.classify import analysed
 from ingestion.tag import DIMENSIONS
 from rag.pipeline import MatterContext, RiskPipeline, reference_guidance
 from rag.signatures import DIMENSION_NAMES
-from reports.assemble import store_report
+from reports.assemble import agreement_document_ids, matter_profile, store_report
 from retrieval.encoder import Encoder
 from retrieval.matter_index import search_matter
 
@@ -48,14 +48,18 @@ class Services:
 
 
 def matter_context(services: Services, conn, matter_id: str, jurisdiction: str,
-                   progress: Callable[[str, str | None, int, int], None] | None = None) -> MatterContext:
+                   progress: Callable[[str, str | None, int, int], None] | None = None,
+                   side: str = "buy") -> MatterContext:
     encode = lru_cache(maxsize=256)(services.encoder.query)
+    scope = agreement_document_ids(conn, matter_id)
     return MatterContext(
-        retrieve=lambda queries, k: search_matter(conn, services.qdrant, matter_id, queries, limit=k),
+        retrieve=lambda queries, k: search_matter(conn, services.qdrant, matter_id, queries, limit=k,
+                                                  document_ids=scope),
         encode=encode,
         jurisdiction=jurisdiction,
         guidance=reference_guidance(services.reference) if services.reference is not None else None,
         progress=progress,
+        side=side,
     )
 
 
@@ -66,9 +70,10 @@ def progress_json(stage: str, done: int, total: int = len(DIMENSIONS), dimension
 
 def analysed_data_classes(conn, matter_id: str) -> set[str]:
     """Data classes of the documents the transaction-agreement analysis reads."""
+    scope = agreement_document_ids(conn, matter_id)
     return {r["data_class"] for r in conn.execute(
-        "SELECT data_class, doc_type, scope FROM documents WHERE matter_id = ?", (matter_id,))
-        if analysed(r["doc_type"], r["scope"])}
+        "SELECT id, data_class, doc_type, scope FROM documents WHERE matter_id = ?", (matter_id,))
+        if analysed(r["doc_type"], r["scope"]) and (scope is None or r["id"] in scope)}
 
 
 def run_analysis(services: Services, job_id: str) -> None:
@@ -93,7 +98,8 @@ def run_analysis(services: Services, job_id: str) -> None:
         lm = services.lm_factory(data_class, matter["org_region"])
 
         with dspy.context(lm=lm, adapter=dspy.ChatAdapter()):
-            prediction = services.program(matter_context(services, conn, matter["id"], matter["jurisdiction"], record))
+            prediction = services.program(matter_context(services, conn, matter["id"], matter["jurisdiction"], record,
+                                                         side=matter_profile(matter).side))
 
         finding_ids, now = [], time.time()
         with conn:

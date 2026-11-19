@@ -73,10 +73,12 @@ def search_matter(
     *,
     limit: int,
     mode: Mode = "rrf",
+    document_ids: Sequence[str] | None = None,
 ) -> list[Hit]:
+    """Search one matter, optionally limited to some of its documents (the transaction agreement)."""
     points = search(
         client, mc.MATTER_COLLECTION, queries, limit=limit, mode=mode,
-        query_filter=mc.tenant_filter(matter_id), with_payload=["matter_id", "chunk_id"],
+        query_filter=mc.tenant_filter(matter_id, document_ids=document_ids), with_payload=["matter_id", "chunk_id"],
     )
     ids = [p.payload["chunk_id"] for p in points if p.payload.get("matter_id") == matter_id]
     if not ids:

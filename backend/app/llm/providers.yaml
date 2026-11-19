@@ -34,6 +34,9 @@ providers:
     reasoning_effort: low                    # GLM-5.3 defaults to max; low/high/max are accepted
     # No DPA yet: public documents only (account owner, 2026-11-13). "unknown" keeps the privacy
     # router from ever sending private data-room documents here until the terms are verified.
+    # So private matters run on Mistral -> Groq, and their findings show "Outside quality gate"
+    # while CERTIFIED_MODEL is deploy. Kept that way on 2026-11-19 (account owner): flip this to
+    # false, with verified_on, only once a DPA or no-training term is in hand.
     trains_on_prompts: unknown
     policy_url: https://docs.deploy.com/security-and-compliance  # "you own your data"; no explicit no-training term
     json_schema: false

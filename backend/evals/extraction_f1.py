@@ -111,7 +111,7 @@ def main() -> int:
     conn = connect(Path(tempfile.mkdtemp()) / "f1.db")
     encoder = Encoder()
     program = RiskPipeline(catalog)
-    certified = os.environ.get("CERTIFIED_MODEL", "deploy")
+    certified = os.environ.get("CERTIFIED_MODEL", "").strip() or "deploy"
     lm = build_pinned_lm(certified, "public", max_tokens=16000, patience_s=900)
     out_dir = OUT_DIR / args.split
     out_dir.mkdir(parents=True, exist_ok=True)

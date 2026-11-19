@@ -54,11 +54,14 @@ class QuestionAnswer(BaseModel):
     passage_id: str = Field(default="", description="Passage the answer is based on")
 
 
+SIDES = {"buy": "buy-side (acting for the purchaser)", "vendor": "sell-side (acting for the sellers)"}
+
+
 class RiskFinding(BaseModel):
     rating: Rating
     rationale: str
     fact_ids: list[str] = Field(description="IDs of the facts relied on, e.g. E1")
-    recommended_action: str = Field(description="The next diligence or negotiation step for the buyer")
+    recommended_action: str = Field(description="The next diligence or negotiation step for the client")
     clause_found: bool
 
 
@@ -77,13 +80,22 @@ class ExtractFacts(dspy.Signature):
 
 
 class AssessRisk(dspy.Signature):
-    """Rate the buyer's due diligence risk for one dimension from the extracted facts.
+    """Rate the client's due diligence risk for one dimension from the extracted facts.
 
     Red: must be resolved before signing, or needs price or contract protection. Amber: needs
     negotiation or further diligence. Green: market terms or no action. Rely on reference
-    guidance only when its jurisdiction matches the deal. If no clause was found, rate the gap."""
+    guidance only when its jurisdiction matches the deal. If no clause was found, rate the gap.
+
+    Judge every term from the client's side. Acting for the purchaser: an MAE exclusion for the
+    loss of customers, vendors, lenders or other counterparties, or for changes in law or regulator
+    directions, without a disproportionate-impact carve-back shifts that risk onto the purchaser and
+    is never Green. Knowledge qualifiers and narrow knowledge definitions protect the sellers: the
+    purchaser removes them or widens them to constructive knowledge after reasonable enquiry, and
+    never adds one. Acting for the sellers, the same terms are read the other way round. Never state
+    that a modifier or qualifier exists unless a quoted fact contains it."""
 
     dimension: str = dspy.InputField()
+    client_side: str = dspy.InputField(desc="Whose adviser the review is for")
     jurisdiction: str = dspy.InputField()
     facts: str = dspy.InputField(desc="Verified facts, each with an id like E1 and a verbatim quote")
     guidance: str = dspy.InputField(desc="Reference commentary with its jurisdiction; may be empty")
@@ -91,10 +103,11 @@ class AssessRisk(dspy.Signature):
 
 
 class WriteExecutiveSummary(dspy.Signature):
-    """Write a short Tier 1 executive summary for the buyer from the findings alone.
+    """Write a short Tier 1 executive summary for the client from the findings alone.
 
     End every sentence with the finding ids it relies on, like [F2]. Cover every Red finding.
     Introduce no fact that is not in the findings."""
 
+    client_side: str = dspy.InputField(desc="Whose adviser the review is for")
     findings: str = dspy.InputField(desc="One line per finding: id, rating, dimension, rationale, action")
     executive_summary: str = dspy.OutputField()

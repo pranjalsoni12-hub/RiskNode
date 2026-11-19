@@ -27,7 +27,7 @@ from app.schemas import (
     FeedbackOut, FindingOut, GenerateOut, LatestAnalysisOut, MatterIn, MatterListItemOut, MatterOut, MatterPatch,
     ReportFormat, ReportOut, RequisitionIn, RequisitionOut, RequisitionPatch, TriageIn, TriageOut,
 )
-from datasets.build_question_catalog import load_catalog
+from datasets.build_question_catalog import display_question, load_catalog
 from db import connect
 from ingestion.classify import analysed, classify
 from ingestion.tag import DIMENSIONS
@@ -100,7 +100,7 @@ def create_app(services: Services) -> FastAPI:
     app.add_middleware(CORSMiddleware, allow_origins=cors_origins(os.environ.get("FRONTEND_URL")),
                        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Content-Type"],
                        allow_credentials=False, max_age=600)
-    questions = {q["id"]: q["text"] for q in load_catalog()}
+    questions = {q["id"]: display_question(q["text"]) for q in load_catalog()}
 
     def db():
         return connect(services.db_path)
@@ -530,7 +530,7 @@ def default_services() -> Services:
         qdrant=qdrant,
         encoder=Encoder(),
         lm_factory=lambda data_class, region: build_lm(data_class, region=region, max_tokens=16000, patience_s=600),
-        certified_model=os.environ.get("CERTIFIED_MODEL", "deploy"),
+        certified_model=os.environ.get("CERTIFIED_MODEL", "").strip() or "deploy",
         reference=qdrant,
         count_tokens=token_counter(),
     )
