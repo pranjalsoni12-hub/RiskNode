@@ -194,6 +194,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/matters/{matter_id}/outreach/compose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Compose Outreach */
+        post: operations["compose_outreach_matters__matter_id__outreach_compose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/matters/{matter_id}/outreach/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send Outreach */
+        post: operations["send_outreach_matters__matter_id__outreach_send_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/matters/{matter_id}/report": {
         parameters: {
             query?: never;
@@ -272,6 +306,40 @@ export interface paths {
         };
         /** Requisitions Html */
         get: operations["requisitions_html_matters__matter_id__requisitions_html_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/outreach/config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Outreach Config */
+        get: operations["outreach_config_outreach_config_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/precedents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Precedents */
+        get: operations["list_precedents_precedents_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -825,6 +893,125 @@ export interface components {
             recommended_action: string;
             review?: components["schemas"]["ReviewOut"] | null;
             triage?: components["schemas"]["TriageOut"] | null;
+        };
+        /** OutreachConfigOut */
+        OutreachConfigOut: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "sandbox" | "live";
+        };
+        /** OutreachDraftOut */
+        OutreachDraftOut: {
+            /** Body */
+            body: string;
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "message" | "call";
+            /** Items */
+            items: components["schemas"]["OutreachItemOut"][];
+            /** Subject */
+            subject: string | null;
+        };
+        /** OutreachIn */
+        OutreachIn: {
+            /**
+             * Channel
+             * @enum {string}
+             */
+            channel: "email" | "message" | "call";
+            /** Requisition Ids */
+            requisition_ids: string[];
+        };
+        /** OutreachItemOut */
+        OutreachItemOut: {
+            /** Category Name */
+            category_name: string;
+            /** Number */
+            number: number;
+            /**
+             * Priority
+             * @enum {string}
+             */
+            priority: "high" | "normal" | "low";
+            /** Reference */
+            reference: string | null;
+            /** Requisition Id */
+            requisition_id: string;
+            /** Text */
+            text: string;
+        };
+        /** OutreachSendIn */
+        OutreachSendIn: {
+            /** Idempotency Key */
+            idempotency_key: string;
+            /** Recipient */
+            recipient: string;
+            /** Requisition Ids */
+            requisition_ids: string[];
+            /** Subject */
+            subject: string;
+        };
+        /** OutreachSendOut */
+        OutreachSendOut: {
+            /**
+             * Sent
+             * @description Requests marked sent
+             */
+            sent: number;
+            /**
+             * Status
+             * @constant
+             */
+            status: "sent";
+        };
+        /** PrecedentOut */
+        PrecedentOut: {
+            /** Counsel Note */
+            counsel_note: string | null;
+            /** Deal Name */
+            deal_name: string;
+            /** Deal Type */
+            deal_type: string | null;
+            /** Dimension */
+            dimension: string;
+            /** Dimension Name */
+            dimension_name: string;
+            /** Id */
+            id: string;
+            /** Jurisdiction */
+            jurisdiction: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "verified" | "overruled" | "triaged";
+            /** Matter Id */
+            matter_id: string;
+            /**
+             * Position
+             * @description The recommended action the reviewer acted on
+             */
+            position: string;
+            /** Protection */
+            protection: ("cp" | "cs" | "specific_warranty" | "specific_indemnity" | "price_adjustment" | "escrow" | "disclosure" | "walk_away" | "none") | null;
+            /**
+             * Rating
+             * @enum {string}
+             */
+            rating: "Red" | "Amber" | "Green";
+            /** Reviewer Rating */
+            reviewer_rating: ("Red" | "Amber" | "Green") | null;
+            /**
+             * Side
+             * @enum {string}
+             */
+            side: "buy" | "vendor";
+            /** Updated At */
+            updated_at: number;
         };
         /** ProtectionGroupOut */
         ProtectionGroupOut: {
@@ -1463,6 +1650,76 @@ export interface operations {
             };
         };
     };
+    compose_outreach_matters__matter_id__outreach_compose_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                matter_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutreachIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachDraftOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    send_outreach_matters__matter_id__outreach_send_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                matter_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OutreachSendIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachSendOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     latest_report_matters__matter_id__report_get: {
         parameters: {
             query?: {
@@ -1642,6 +1899,60 @@ export interface operations {
                 };
                 content: {
                     "text/html": string;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    outreach_config_outreach_config_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OutreachConfigOut"];
+                };
+            };
+        };
+    };
+    list_precedents_precedents_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                dimension?: string[];
+                exclude_matter?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrecedentOut"][];
                 };
             };
             /** @description Validation Error */

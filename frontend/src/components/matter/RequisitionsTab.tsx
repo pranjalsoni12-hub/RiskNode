@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { OutreachDrawer } from "@/components/matter/OutreachDrawer";
 import { Badge, Empty, ErrorNote, Spinner } from "@/components/ui";
 import { api, apiUrl, errorText, type Matter, type Requisition, type RequisitionStatus, unwrap } from "@/lib/api/client";
 import { since, track } from "@/lib/analytics";
@@ -68,6 +69,7 @@ export function RequisitionsTab({ matter, version }: { matter: Matter; version: 
   const [text, setText] = useState("");
   const [category, setCategory] = useState("other");
   const [priority, setPriority] = useState<"high" | "normal" | "low">("normal");
+  const [outreach, setOutreach] = useState(false);
   const editable = matter.status === "open";
   const rows = items ?? list.data ?? [];
 
@@ -137,6 +139,11 @@ export function RequisitionsTab({ matter, version }: { matter: Matter; version: 
                onClick={() => exported("csv")}>Export CSV</a>
             <a className="btn-secondary" href={apiUrl(`/matters/${matter.id}/requisitions/html`)} target="_blank" rel="noreferrer"
                onClick={() => exported("html")}>Printable list</a>
+            {editable && (
+              <button type="button" className="btn-secondary" disabled={open === 0} onClick={() => setOutreach(true)}>
+                Request from Target
+              </button>
+            )}
           </div>
         </div>
         {(summary || error || list.error) && (
@@ -189,6 +196,11 @@ export function RequisitionsTab({ matter, version }: { matter: Matter; version: 
             </section>
           ))}
         </>
+      )}
+
+      {outreach && (
+        <OutreachDrawer matter={matter} requisitions={rows} open onClose={() => setOutreach(false)}
+                        onSent={() => { setItems(null); void list.reload(); }} />
       )}
     </div>
   );

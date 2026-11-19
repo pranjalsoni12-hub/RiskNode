@@ -300,3 +300,68 @@ class GenerateOut(BaseModel):
     received: int
     unchanged: int
     requisitions: list[RequisitionOut]
+
+
+# --- deal memory ---------------------------------------------------------------------------
+
+PrecedentKind = Literal["verified", "overruled", "triaged"]
+
+
+class PrecedentOut(BaseModel):
+    id: str
+    matter_id: str
+    deal_name: str
+    jurisdiction: str
+    deal_type: str | None
+    side: Literal["buy", "vendor"]
+    dimension: str
+    dimension_name: str
+    kind: PrecedentKind
+    rating: Literal["Red", "Amber", "Green"]
+    reviewer_rating: Literal["Red", "Amber", "Green"] | None
+    protection: Protection | None
+    position: str = Field(description="The recommended action the reviewer acted on")
+    counsel_note: str | None
+    updated_at: float
+
+
+# --- outreach (requests to the target) -----------------------------------------------------
+
+OutreachChannel = Literal["email", "message", "call"]
+
+
+class OutreachIn(BaseModel):
+    requisition_ids: list[str] = Field(min_length=1, max_length=300)
+    channel: OutreachChannel
+
+
+class OutreachItemOut(BaseModel):
+    requisition_id: str
+    number: int
+    category_name: str
+    priority: Literal["high", "normal", "low"]
+    text: str
+    reference: str | None
+
+
+class OutreachDraftOut(BaseModel):
+    channel: OutreachChannel
+    subject: str | None
+    body: str
+    items: list[OutreachItemOut]
+
+
+class OutreachSendIn(BaseModel):
+    requisition_ids: list[str] = Field(min_length=1, max_length=300)
+    recipient: str = Field(min_length=3, max_length=254)
+    subject: str = Field(min_length=3, max_length=200)
+    idempotency_key: str = Field(pattern=r"^[A-Za-z0-9_-]{8,64}$")
+
+
+class OutreachSendOut(BaseModel):
+    status: Literal["sent"]
+    sent: int = Field(description="Requests marked sent")
+
+
+class OutreachConfigOut(BaseModel):
+    mode: Literal["sandbox", "live"]

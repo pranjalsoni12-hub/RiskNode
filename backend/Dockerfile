@@ -57,6 +57,7 @@ WORKDIR /srv/backend
 COPY app/ app/
 COPY db/ db/
 COPY ingestion/ ingestion/
+COPY outreach/ outreach/
 COPY rag/ rag/
 COPY reports/ reports/
 COPY retrieval/ retrieval/

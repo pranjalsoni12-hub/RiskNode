@@ -8,6 +8,7 @@ import { DEFAULT_PROFILE, ProfileFields } from "@/components/ProfileFields";
 import { AnalysisTab } from "@/components/matter/AnalysisTab";
 import { ChecklistTab } from "@/components/matter/ChecklistTab";
 import { DocumentsTab } from "@/components/matter/DocumentsTab";
+import { MemoryTab } from "@/components/matter/MemoryTab";
 import { RequisitionsTab } from "@/components/matter/RequisitionsTab";
 import { Badge, ErrorNote, Spinner } from "@/components/ui";
 import { api, ApiError, errorText, type Matter, type MatterProfile, unwrap } from "@/lib/api/client";
@@ -20,6 +21,7 @@ const TABS = {
   index: "Data-room index",
   analysis: "Analysis",
   requisitions: "Requisitions",
+  memory: "Memory",
   profile: "Deal profile",
 } as const;
 type Tab = keyof typeof TABS;
@@ -144,6 +146,7 @@ function MatterView() {
         {tab === "index" && <ChecklistTab matterId={m.id} version={version} />}
         {tab === "analysis" && <AnalysisTab matter={m} onDone={refresh} />}
         {tab === "requisitions" && <RequisitionsTab matter={m} version={version} />}
+        {tab === "memory" && <MemoryTab matter={m} />}
         {tab === "profile" && <ProfileTab key={version} matter={m} onSaved={refresh} />}
         </section>
       </div>

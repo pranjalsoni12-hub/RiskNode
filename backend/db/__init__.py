@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 from app.paths import db_path
 
-# Phases 2-5 tables. Later phases add eval, learning and outreach tables
+# Phases 2-5 tables, the deal memory and the outreach log. Later phases add eval and learning tables
 # (architecture.md section 11). Chunk text is never copied out of `documents.text`: chunks
 # store character offsets, so every retrieved passage is a verbatim slice of the upload.
 SCHEMA = """
@@ -132,6 +132,45 @@ CREATE TABLE IF NOT EXISTS requisitions (
     UNIQUE (matter_id, key)
 );
 CREATE INDEX IF NOT EXISTS requisitions_matter ON requisitions(matter_id);
+-- Deal memory: reviewer decisions on findings, searchable from other deals. Structured fields and
+-- counsel's own words only: no quotes or rationale from a deal's documents. Never training data.
+CREATE TABLE IF NOT EXISTS precedents (
+    id               TEXT PRIMARY KEY,
+    matter_id        TEXT NOT NULL REFERENCES matters(id),
+    finding_id       TEXT NOT NULL REFERENCES findings(id),
+    kind             TEXT NOT NULL CHECK (kind IN ('verified', 'overruled', 'triaged')),
+    deal_name        TEXT NOT NULL,
+    jurisdiction     TEXT NOT NULL,
+    deal_type        TEXT,
+    side             TEXT NOT NULL,
+    dimension        TEXT NOT NULL,
+    rating           TEXT NOT NULL,
+    reviewer_rating  TEXT,                  -- an Overrule's corrected rating, when it is one
+    protection       TEXT,
+    position         TEXT NOT NULL,         -- the finding's recommended action
+    counsel_note     TEXT,                  -- the triage note or the Overrule/Verify reason
+    created_at       REAL NOT NULL,
+    updated_at       REAL NOT NULL,
+    UNIQUE (finding_id, kind)
+);
+CREATE INDEX IF NOT EXISTS precedents_dimension ON precedents(dimension);
+-- Outreach audit log: every email sent through Postmark (OUTREACH_MODE=live). Never training data.
+CREATE TABLE IF NOT EXISTS outreach_log (
+    id                    TEXT PRIMARY KEY,
+    matter_id             TEXT NOT NULL REFERENCES matters(id),
+    idempotency_key       TEXT NOT NULL UNIQUE,
+    channel               TEXT NOT NULL CHECK (channel IN ('email')),
+    recipient             TEXT NOT NULL,
+    subject               TEXT NOT NULL,
+    body                  TEXT NOT NULL,
+    requisition_ids_json  TEXT NOT NULL,
+    status                TEXT NOT NULL CHECK (status IN ('pending', 'sent', 'failed')),
+    message_ref           TEXT,
+    error                 TEXT,
+    created_at            REAL NOT NULL,
+    updated_at            REAL NOT NULL
+);
+CREATE INDEX IF NOT EXISTS outreach_log_matter ON outreach_log(matter_id);
 """
 
 # Columns added after a table was first created: (table, column, definition). `connect` adds any

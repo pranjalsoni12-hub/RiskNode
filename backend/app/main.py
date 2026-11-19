@@ -1,5 +1,5 @@
 """FastAPI app: matters, uploads, analyses, findings, reports, HIL feedback and triage, data-room
-coverage and requisitions.
+coverage, requisitions, outreach to the target and the deal memory (precedents).
 
     .venv/bin/python -m uvicorn app.main:app --port 8000      # from backend/; loads RiskNode_Workspace/.env
 
@@ -25,12 +25,15 @@ from app.auth import admin_token_valid
 from app.schemas import (
     AnalysisOut, AnalysisProgress, ChecklistCategoryOut, DataClassIn, DocumentContextOut, DocumentOut, FeedbackIn,
     FeedbackOut, FindingOut, GenerateOut, LatestAnalysisOut, MatterIn, MatterListItemOut, MatterOut, MatterPatch,
-    ReportFormat, ReportOut, RequisitionIn, RequisitionOut, RequisitionPatch, TriageIn, TriageOut,
+    OutreachConfigOut, OutreachDraftOut, OutreachIn, OutreachSendIn, OutreachSendOut, PrecedentOut, ReportFormat,
+    ReportOut, RequisitionIn, RequisitionOut, RequisitionPatch, TriageIn, TriageOut,
 )
 from datasets.build_question_catalog import display_question, load_catalog
 from db import connect
 from ingestion.classify import analysed, classify
 from ingestion.tag import DIMENSIONS
+import outreach
+from reports import precedents
 from reports import requisitions as rq
 from reports.assemble import document_out, finding_out, latest_report_id, load_report, matter_profile
 from reports.render import render_html, render_requisitions_html
@@ -391,6 +394,9 @@ def create_app(services: Services) -> FastAPI:
                     (event_id, finding_id, body.action, body.corrected_value, body.reason, body.reviewer,
                      int(body.training_eligible), time.time()),
                 )
+                if body.action in ("verify", "overrule"):  # a Flag is a question, not a position
+                    precedents.record(conn, finding_id, "verified" if body.action == "verify" else "overruled",
+                                      now=time.time(), note=body.reason, reviewer_rating=body.corrected_value)
             return FeedbackOut(id=event_id, finding_id=finding_id, action=body.action, training_eligible=body.training_eligible)
         finally:
             conn.close()
@@ -408,6 +414,7 @@ def create_app(services: Services) -> FastAPI:
                     " updated_at = excluded.updated_at",
                     (finding_id, body.protection, int(body.include_in_disclosure), body.note, time.time()),
                 )
+                precedents.record_triage(conn, finding_id, protection=body.protection, note=body.note, now=time.time())
             return TriageOut(finding_id=finding_id, **body.model_dump())
         finally:
             conn.close()
@@ -508,6 +515,97 @@ def create_app(services: Services) -> FastAPI:
         try:
             matter = matter_or_404(conn, matter_id)
             return HTMLResponse(render_requisitions_html(matter["name"], rq.list_requisitions(conn, matter_id)))
+        finally:
+            conn.close()
+
+    # --- outreach: requests to the target -------------------------------------------------
+
+    def outreach_requisitions(conn, matter_id: str, ids: list[str]) -> list[RequisitionOut]:
+        wanted = set(ids)
+        chosen = [r for r in rq.list_requisitions(conn, matter_id) if r.id in wanted]
+        if len(chosen) != len(wanted):
+            raise HTTPException(422, "every request must belong to this deal")
+        for r in chosen:
+            if r.source in outreach.GUARDED_SOURCES:
+                guard_or_422(conn, matter_id, r.text)
+        return chosen
+
+    @app.get("/outreach/config", response_model=OutreachConfigOut)
+    def outreach_config():
+        return OutreachConfigOut(mode="live" if outreach.live_config() else "sandbox")
+
+    @app.post("/matters/{matter_id}/outreach/compose", response_model=OutreachDraftOut)
+    def compose_outreach(matter_id: str, body: OutreachIn):
+        conn = db()
+        try:
+            matter = matter_or_404(conn, matter_id)
+            return outreach.compose(body.channel, matter["name"], outreach_requisitions(conn, matter_id, body.requisition_ids))
+        finally:
+            conn.close()
+
+    @app.post("/matters/{matter_id}/outreach/send", response_model=OutreachSendOut)
+    def send_outreach(matter_id: str, body: OutreachSendIn):
+        config = outreach.live_config()
+        if config is None:
+            raise HTTPException(409, "Sending is switched off (sandbox mode): copy the email or open it in your mail app.")
+        recipient = body.recipient.strip()
+        if not outreach.EMAIL.fullmatch(recipient):
+            raise HTTPException(422, "enter one email address for the recipient")
+        conn = db()
+        try:
+            open_matter_or_409(conn, matter_id)
+            guard_or_422(conn, matter_id, body.subject)
+            chosen = outreach_requisitions(conn, matter_id, body.requisition_ids)
+            previous = conn.execute("SELECT * FROM outreach_log WHERE idempotency_key = ?", (body.idempotency_key,)).fetchone()
+            if previous is not None:
+                if previous["matter_id"] != matter_id or previous["status"] == "pending":
+                    raise HTTPException(409, "this send is already in progress")
+                if previous["status"] == "sent":
+                    return OutreachSendOut(status="sent", sent=len(json.loads(previous["requisition_ids_json"])))
+            text = outreach.email_body(outreach.items_for(chosen))
+            ids = [r.id for r in chosen]
+            log_id, now = uuid.uuid4().hex, time.time()
+            with conn:
+                if previous is None:
+                    conn.execute(
+                        "INSERT INTO outreach_log (id, matter_id, idempotency_key, channel, recipient, subject, body,"
+                        " requisition_ids_json, status, created_at, updated_at) VALUES (?, ?, ?, 'email', ?, ?, ?, ?,"
+                        " 'pending', ?, ?)",
+                        (log_id, matter_id, body.idempotency_key, recipient, body.subject, text, json.dumps(ids), now, now))
+                else:  # a failed attempt with the same key: retry it
+                    log_id = previous["id"]
+                    conn.execute("UPDATE outreach_log SET status = 'pending', error = NULL, updated_at = ? WHERE id = ?",
+                                 (now, log_id))
+            try:
+                message_ref = outreach.postmark_send(config, to=recipient, subject=body.subject, body=text)
+            except outreach.SendError as exc:
+                with conn:
+                    conn.execute("UPDATE outreach_log SET status = 'failed', error = ?, updated_at = ? WHERE id = ?",
+                                 (str(exc), time.time(), log_id))
+                raise HTTPException(502, str(exc)) from None
+            with conn:
+                conn.execute("UPDATE outreach_log SET status = 'sent', message_ref = ?, updated_at = ? WHERE id = ?",
+                             (message_ref, time.time(), log_id))
+                sent = conn.execute(
+                    f"UPDATE requisitions SET status = 'sent', updated_at = ? WHERE matter_id = ? AND status = 'open'"
+                    f" AND id IN ({','.join('?' * len(ids))})", (time.time(), matter_id, *ids)).rowcount
+            return OutreachSendOut(status="sent", sent=sent)
+        finally:
+            conn.close()
+
+    # --- deal memory -----------------------------------------------------------------------
+
+    @app.get("/precedents", response_model=list[PrecedentOut])
+    def list_precedents(q: str | None = Query(default=None, max_length=200),
+                        dimension: list[str] = Query(default=[]),
+                        exclude_matter: str | None = Query(default=None, max_length=64),
+                        limit: int = Query(default=50, ge=1, le=precedents.SEARCH_LIMIT)):
+        unknown = [d for d in dimension if d not in DIMENSIONS]
+        if unknown:
+            raise HTTPException(422, f"unknown dimension {unknown[0]!r}")
+        conn = db()
+        try:
+            return precedents.search(conn, q=q, dimensions=dimension, exclude_matter=exclude_matter, limit=limit)
         finally:
             conn.close()
 

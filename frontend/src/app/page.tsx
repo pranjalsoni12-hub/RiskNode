@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
+import { ProductPreview } from "@/components/ProductPreview";
 import { DEFAULT_PROFILE, ProfileFields } from "@/components/ProfileFields";
 import { Badge, Chevron, Empty, ErrorNote, SectionTitle, Spinner } from "@/components/ui";
 import { track } from "@/lib/analytics";
@@ -109,10 +110,18 @@ function MatterRow({ m }: { m: MatterListItem }) {
   );
 }
 
+const VIEWS = { open: "Active", closed: "Past / closed", all: "All" } as const;
+type View = keyof typeof VIEWS;
+
 export default function Home() {
   const matters = useResource(() => unwrap(api.GET("/matters")), "matters");
-  const [showClosed, setShowClosed] = useState(false);
-  const shown = (matters.data ?? []).filter((m) => showClosed || m.status === "open");
+  const [view, setView] = useState<View>("open");
+  const all = matters.data ?? [];
+  const count: Record<View, number> = { open: all.filter((m) => m.status === "open").length,
+    closed: all.filter((m) => m.status === "closed").length, all: all.length };
+  const shown = all.filter((m) => view === "all" || m.status === view);
+  const empty = { open: all.length ? "No active deals. Past deals stay under “Past / closed”." : "No deals yet. Create one above.",
+    closed: "No closed deals yet. A closed deal keeps its report, requisitions and triage here.", all: "No deals yet. Create one above." }[view];
 
   return (
     <div className="grid gap-12">
@@ -125,20 +134,27 @@ export default function Home() {
         </p>
       </section>
 
+      <ProductPreview />
+
       <NewMatter />
 
       <section aria-labelledby="matters">
         <SectionTitle aside={
-          <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-muted hover:text-ink">
-            <input type="checkbox" className="size-4 accent-accent" checked={showClosed} onChange={(e) => setShowClosed(e.target.checked)} />
-            Show closed
-          </label>
+          <div role="radiogroup" aria-label="Which deals" className="inline-flex rounded-lg border border-line-strong bg-canvas p-1">
+            {(Object.entries(VIEWS) as [View, string][]).map(([key, label]) => (
+              <button key={key} type="button" role="radio" aria-checked={view === key} onClick={() => setView(key)}
+                      className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${view === key
+                        ? "bg-accent text-on-accent shadow-sm" : "text-muted hover:bg-raised hover:text-ink"}`}>
+                {label}<span className="tabular-nums opacity-80">{count[key]}</span>
+              </button>
+            ))}
+          </div>
         }>
           <span id="matters">Deals</span>
         </SectionTitle>
         <ErrorNote message={matters.error} />
         {matters.loading && !matters.data ? <Spinner label="Loading deals" /> : shown.length === 0 ? (
-          !matters.error && <Empty>{matters.data?.length ? "No open deals. Tick “Show closed” to see the rest." : "No deals yet. Create one above."}</Empty>
+          !matters.error && <Empty>{empty}</Empty>
         ) : (
           <div className="card overflow-hidden">
             <div aria-hidden className="th hidden border-b border-line sm:grid sm:grid-cols-[minmax(0,1fr)_9rem_8rem_minmax(10rem,auto)_1rem] sm:gap-4 sm:px-5">

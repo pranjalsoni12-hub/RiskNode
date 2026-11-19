@@ -51,6 +51,9 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   // 1. Home: tagline, then a new deal with a deal profile.
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(TAGLINE);
+  const preview = page.getByRole("tablist", { name: "Product preview" });
+  await preview.getByRole("tab", { name: "Report" }).click();
+  await expect(page.getByRole("img", { name: /Report screen from the sample run/ })).toBeVisible();
   await shot(page, "01-home");
   await page.getByLabel("Deal name").fill(MATTER);
   await page.getByLabel("Deal jurisdiction").selectOption(live ? "US" : "IN");
@@ -207,6 +210,33 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   expect(csv).not.toMatch(/\b(Red|Amber|Green)\b/);
   expect(csv).not.toContain("indemnity");
 
+  // 12b. Request from Target: email, message and call checklist from the open requests only.
+  await page.getByLabel("Internal note", { exact: true }).first().fill("internal-only note for the e2e check");
+  await page.getByLabel("Internal note", { exact: true }).first().blur();
+  await page.getByRole("button", { name: "Request from Target" }).click();
+  const drawer = page.getByRole("dialog", { name: "Request from Target" });
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole("button", { name: "All open" }).click();
+  const emailPreview = drawer.getByLabel("Email preview");
+  await expect(emailPreview).toContainText("Due diligence requests");
+  await expect(emailPreview).toContainText("board minutes approving the termination fee terms");
+  await expect(emailPreview).not.toContainText("internal-only note");
+  expect(await emailPreview.textContent()).not.toMatch(/\b(Red|Amber|Green)\b/);
+  await expect(drawer.getByRole("button", { name: "Copy email" })).toBeVisible();
+  await expect(drawer.getByText("Sandbox: copy or open in your mail app")).toBeVisible();
+  await drawer.getByRole("tab", { name: "Message" }).click();
+  await expect(drawer.getByLabel("Message preview")).toContainText("Diligence follow-up");
+  await drawer.getByRole("tab", { name: "Call checklist" }).click();
+  await drawer.getByLabel("Discussed request 1", { exact: true }).check();
+  await expect(drawer.getByLabel("Discussed request 1", { exact: true })).toBeChecked();
+  await shot(page, "09b-outreach");
+  await drawer.getByRole("button", { name: "Close" }).click();
+  await expect(drawer).toBeHidden();
+
+  // 12c. Deal memory: this deal's own decisions are never shown back to it.
+  await page.getByRole("tab", { name: "Memory" }).click();
+  await expect(page.getByText("No precedents from other deals yet")).toBeVisible();
+
   // 13. Nothing internal in what the browser received.
   const pages = [await page.request.get(`${API}/reports/${reportId}`), await page.request.get(`${API}/matters/${matterId}`)];
   const body = ((await Promise.all(pages.map((r) => r.text()))).join("") + (await page.content())).toLowerCase();
@@ -237,6 +267,13 @@ test("associate journey: intake to requisitions", async ({ page }) => {
   await page.getByRole("dialog").getByRole("button", { name: "Close deal" }).click();
   await expect(page.getByText("This deal is closed")).toBeVisible();
   await shot(page, "10-closed");
+
+  // 15. Closed deals stay browsable under Past / closed.
+  await page.goto("/");
+  await page.getByRole("radio", { name: /Past \/ closed/ }).click();
+  await expect(page.getByRole("link", { name: new RegExp(MATTER) })).toBeVisible();
+  await page.getByRole("radio", { name: /Active/ }).click();
+  await expect(page.getByRole("link", { name: new RegExp(MATTER) })).toHaveCount(0);
 });
 
 test("keyboard: tabs, dialogs and Escape", async ({ page }) => {

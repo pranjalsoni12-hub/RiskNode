@@ -34,6 +34,9 @@ export type DataClass = Schemas["DocumentOut"]["data_class"];
 export type DocScope = Schemas["DocumentOut"]["scope"];
 export type Rating = Schemas["ModuleOut"]["rating"];
 export type AnalysisStatus = Schemas["AnalysisOut"]["status"];
+export type Precedent = Schemas["PrecedentOut"];
+export type OutreachDraft = Schemas["OutreachDraftOut"];
+export type OutreachChannel = Schemas["OutreachIn"]["channel"];
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number) {

@@ -53,6 +53,16 @@ export const DIMENSIONS = [
   "Conditions Precedent", "Interim Covenants", "Deal Protection",
 ] as const;
 
+/** Dimension keys (backend ingestion.tag.DIMENSIONS) to their names, for filters. */
+export const DIMENSION_NAMES = {
+  material_adverse_change: "Material Adverse Change",
+  indemnification_and_baskets: "Indemnification & Baskets",
+  representations_and_warranties: "Representations & Warranties",
+  conditions_precedent: "Conditions Precedent",
+  interim_covenants: "Interim Covenants",
+  deal_protection: "Deal Protection",
+} as const;
+
 export const STAGES: Record<string, string> = {
   queued: "Queued",
   extracting: "Extracting key terms",

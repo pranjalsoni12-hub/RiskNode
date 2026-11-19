@@ -1276,6 +1276,344 @@
         "title": "ModuleOut",
         "type": "object"
       },
+      "OutreachConfigOut": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "sandbox",
+              "live"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "OutreachConfigOut",
+        "type": "object"
+      },
+      "OutreachDraftOut": {
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "channel": {
+            "enum": [
+              "email",
+              "message",
+              "call"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/OutreachItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          }
+        },
+        "required": [
+          "channel",
+          "subject",
+          "body",
+          "items"
+        ],
+        "title": "OutreachDraftOut",
+        "type": "object"
+      },
+      "OutreachIn": {
+        "properties": {
+          "channel": {
+            "enum": [
+              "email",
+              "message",
+              "call"
+            ],
+            "title": "Channel",
+            "type": "string"
+          },
+          "requisition_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 300,
+            "minItems": 1,
+            "title": "Requisition Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "requisition_ids",
+          "channel"
+        ],
+        "title": "OutreachIn",
+        "type": "object"
+      },
+      "OutreachItemOut": {
+        "properties": {
+          "category_name": {
+            "title": "Category Name",
+            "type": "string"
+          },
+          "number": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "normal",
+              "low"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "requisition_id": {
+            "title": "Requisition Id",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requisition_id",
+          "number",
+          "category_name",
+          "priority",
+          "text",
+          "reference"
+        ],
+        "title": "OutreachItemOut",
+        "type": "object"
+      },
+      "OutreachSendIn": {
+        "properties": {
+          "idempotency_key": {
+            "pattern": "^[A-Za-z0-9_-]{8,64}$",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "recipient": {
+            "maxLength": 254,
+            "minLength": 3,
+            "title": "Recipient",
+            "type": "string"
+          },
+          "requisition_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 300,
+            "minItems": 1,
+            "title": "Requisition Ids",
+            "type": "array"
+          },
+          "subject": {
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requisition_ids",
+          "recipient",
+          "subject",
+          "idempotency_key"
+        ],
+        "title": "OutreachSendIn",
+        "type": "object"
+      },
+      "OutreachSendOut": {
+        "properties": {
+          "sent": {
+            "description": "Requests marked sent",
+            "title": "Sent",
+            "type": "integer"
+          },
+          "status": {
+            "const": "sent",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "sent"
+        ],
+        "title": "OutreachSendOut",
+        "type": "object"
+      },
+      "PrecedentOut": {
+        "properties": {
+          "counsel_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Counsel Note"
+          },
+          "deal_name": {
+            "title": "Deal Name",
+            "type": "string"
+          },
+          "deal_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deal Type"
+          },
+          "dimension": {
+            "title": "Dimension",
+            "type": "string"
+          },
+          "dimension_name": {
+            "title": "Dimension Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "jurisdiction": {
+            "title": "Jurisdiction",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "verified",
+              "overruled",
+              "triaged"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "matter_id": {
+            "title": "Matter Id",
+            "type": "string"
+          },
+          "position": {
+            "description": "The recommended action the reviewer acted on",
+            "title": "Position",
+            "type": "string"
+          },
+          "protection": {
+            "anyOf": [
+              {
+                "enum": [
+                  "cp",
+                  "cs",
+                  "specific_warranty",
+                  "specific_indemnity",
+                  "price_adjustment",
+                  "escrow",
+                  "disclosure",
+                  "walk_away",
+                  "none"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protection"
+          },
+          "rating": {
+            "enum": [
+              "Red",
+              "Amber",
+              "Green"
+            ],
+            "title": "Rating",
+            "type": "string"
+          },
+          "reviewer_rating": {
+            "anyOf": [
+              {
+                "enum": [
+                  "Red",
+                  "Amber",
+                  "Green"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Rating"
+          },
+          "side": {
+            "enum": [
+              "buy",
+              "vendor"
+            ],
+            "title": "Side",
+            "type": "string"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "matter_id",
+          "deal_name",
+          "jurisdiction",
+          "deal_type",
+          "side",
+          "dimension",
+          "dimension_name",
+          "kind",
+          "rating",
+          "reviewer_rating",
+          "protection",
+          "position",
+          "counsel_note",
+          "updated_at"
+        ],
+        "title": "PrecedentOut",
+        "type": "object"
+      },
       "ProtectionGroupOut": {
         "properties": {
           "finding_ids": {
@@ -2464,6 +2802,104 @@
         "summary": "List Findings"
       }
     },
+    "/matters/{matter_id}/outreach/compose": {
+      "post": {
+        "operationId": "compose_outreach_matters__matter_id__outreach_compose_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "matter_id",
+            "required": true,
+            "schema": {
+              "title": "Matter Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutreachIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachDraftOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Compose Outreach"
+      }
+    },
+    "/matters/{matter_id}/outreach/send": {
+      "post": {
+        "operationId": "send_outreach_matters__matter_id__outreach_send_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "matter_id",
+            "required": true,
+            "schema": {
+              "title": "Matter Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutreachSendIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachSendOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send Outreach"
+      }
+    },
     "/matters/{matter_id}/report": {
       "get": {
         "operationId": "latest_report_matters__matter_id__report_get",
@@ -2729,6 +3165,117 @@
           }
         },
         "summary": "Requisitions Html"
+      }
+    },
+    "/outreach/config": {
+      "get": {
+        "operationId": "outreach_config_outreach_config_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachConfigOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Outreach Config"
+      }
+    },
+    "/precedents": {
+      "get": {
+        "operationId": "list_precedents_precedents_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dimension",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Dimension",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "exclude_matter",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Exclude Matter"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PrecedentOut"
+                  },
+                  "title": "Response List Precedents Precedents Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Precedents"
       }
     },
     "/reports/{report_id}": {
