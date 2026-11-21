@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
-const parse = (text) => Object.fromEntries([...text.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+const parse = (text) => Object.fromEntries([...text.matchAll(/--color-([a-z0-9-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
 // The screen palette is everything before the print block; print overrides it for Cmd+P.
 const [screenCss, printCss = ""] = css.split(/@media print\s*{/);
 const screen = parse(screenCss);
@@ -27,6 +27,8 @@ const checks = [
   ["on-accent", "accent", 4.5], ["on-accent", "accent-strong", 4.5],
   ...["line-strong", "line-hover", "accent"].flatMap((fg) => surfaces.map((bg) => [fg, bg, 3])),
   ["line-strong", "raised-hover", 3], ["ink", "raised-hover", 4.5],
+  // Chart marks are graphics: 3:1 on every surface, and on the bar track (raised).
+  ...["series-1", "series-2", "series-3"].flatMap((fg) => surfaces.map((bg) => [fg, bg, 3])),
 ];
 
 let failed = 0;

@@ -27,6 +27,7 @@ Snapshots: v1 2026-11-21T13:29:45+00:00, v2 2026-11-21T13:29:46+00:00, v3 2026-1
 - **Judge:** RiskNode's own provider chain, behind a DeepEval custom model, with threshold 0.7. Legal Correctness is a GEval with fixed steps covering rating, client-side polarity, figures, cross-document bleed and absent clauses.
 - **Self-judging:** when the judge and the pipeline use the same model, the model grades its own output. Two things offset that: Legal Correctness is scored against the expected answer, and the four checks need no judge. For a cross-family re-judge, set `DEEPEVAL_JUDGE_PROVIDER` / `DEEPEVAL_JUDGE_MODEL`.
 - **Metric errors:** a metric that errors is not counted as a pass or a fail. Pass rate is passes over scored cases.
+- **Case pass rule (dashboards):** a case passes when Answer Relevancy, Faithfulness and Legal Correctness reach the threshold and the rating matches. Contextual Relevancy is advisory, because it fails every case by construction (see Findings); `dashboard --strict` and the web toggle gate all four. `dashboard` renders the runs in the terminal; `export_dashboard_data` writes the sanitised snapshot for the `/evals` page.
 
 ## Findings
 

@@ -23,6 +23,11 @@
   --color-amber-bg: #2a2110;
   --color-green: #34d399;
   --color-green-bg: #0f241c;
+  /* Chart series (the evals dashboard), in fixed order: identity only, never a rating, and always
+     direct-labelled. Validated as a set for colour-vision separation on the dark surface. */
+  --color-series-1: #3987e5;
+  --color-series-2: #d95926;
+  --color-series-3: #199e70;
 
   --shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.035), 0 1px 2px 0 rgb(0 0 0 / 0.45), 0 16px 40px -24px rgb(0 0 0 / 0.8);
   --shadow-pop: inset 0 1px 0 0 rgb(255 255 255 / 0.05), 0 24px 64px -16px rgb(0 0 0 / 0.85);
@@ -146,6 +151,9 @@ details > summary::-webkit-details-marker {
     --color-amber-bg: #fdf3dc;
     --color-green: #047857;
     --color-green-bg: #e3f6ee;
+    --color-series-1: #2a78d6;
+    --color-series-2: #c4501f;
+    --color-series-3: #13805a;
     --shadow-card: none;
     --shadow-pop: none;
   }

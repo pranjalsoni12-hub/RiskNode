@@ -562,6 +562,21 @@ configurations. Added 2026-11-21. Results are in `evals/deepeval_rag/RESULTS.md`
   pins. It therefore lives in `.venv-eval` (`evals/deepeval_rag/setup_venv.sh`,
   `requirements-eval.txt`, `constraints-eval.txt`) and never enters `requirements.txt` or the image
   (`tests/test_deploy.py`). Its telemetry and dotenv autoload are switched off.
+* **Dashboards (read the artifacts only; no LLM or judge call):**
+  * `dashboard.py` is a Rich terminal view (`--version v3`, `--compare`, `--strict`). Passing cases
+    collapse to one green line; failing cases open as red cards with the input, both outputs and a
+    Status | Metric | Score | Threshold | Reason table. A purple panel holds the aggregate metrics.
+  * The case pass rule lives in `views.py`: Answer Relevancy, Faithfulness and Legal Correctness reach
+    0.7 and the rating matches. Contextual Relevancy is advisory unless strict, because it fails
+    every case by construction.
+  * `export_dashboard_data.py` writes `frontend/public/evals-data/dashboard.json` for the `/evals`
+    page. The file is committed, because the row files it reads are local only. Fields are copied by
+    name, so the run config, model and judge names, `served_by`, guards and the retrieved context text
+    never reach the browser.
+  * The export refuses non-public rows, and any text containing a term from the frontend leak scan.
+    A test keeps its term list equal to `scripts/leak_scan.mjs`.
+  * The page (`frontend/src/app/evals/`) is static: it calls no API. It names no provider; the setup
+    is described only as a judge from the same model family as the pipeline.
 
 ## 10. Human-in-the-Loop Semantics and Data Rules
 

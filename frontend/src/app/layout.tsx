@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Source_Serif_4 } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { NavLink } from "@/components/NavLink";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -25,7 +26,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/" aria-label="RiskNode home" className="inline-flex rounded">
               <Image src="/logo.png" alt="RiskNode" width={150} height={34} priority />
             </Link>
-            <span className="hidden text-xs font-medium tracking-[0.12em] text-muted uppercase sm:inline">Due diligence workspace</span>
+            <div className="flex items-center gap-5">
+              <span className="hidden text-xs font-medium tracking-[0.12em] text-muted uppercase sm:inline">Due diligence workspace</span>
+              <nav aria-label="Main">
+                <NavLink href="/evals">Evaluations</NavLink>
+              </nav>
+            </div>
           </div>
         </header>
         <main id="main" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 print:max-w-none print:p-0">
