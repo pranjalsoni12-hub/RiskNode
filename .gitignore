@@ -1,1 +1,10 @@
 sample_dataroom/
+
+# DeepEval harness (backend/evals/deepeval_rag/): its own virtualenv, DeepEval's run folder, the unit
+# caches and the per-case rows, which run_inference/run_deepeval rebuild. Snapshots and RESULTS.md are kept.
+backend/.venv-eval/
+.deepeval/
+backend/.deepeval/
+backend/var/deepeval_rag/
+backend/evals/deepeval_rag/artifacts/results_*.jsonl
+backend/evals/deepeval_rag/artifacts/evaluated_results_*.jsonl

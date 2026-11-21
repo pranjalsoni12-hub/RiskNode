@@ -176,6 +176,17 @@ def test_image_never_ships_sealed_splits_tests_or_local_data():
         assert {"datasets/frozen/", "var/", ".venv/", "tests/", "**/.env"} <= set(lines), ignore
 
 
+def test_deepeval_stays_out_of_production():
+    """DeepEval is eval-only: its own requirements file and virtualenv, never the image."""
+    for name in ("requirements.txt", "constraints.txt", "requirements-dev.txt"):
+        assert "deepeval" not in (BACKEND / name).read_text().lower(), name
+    assert re.search(r"^deepeval==\d", (BACKEND / "requirements-eval.txt").read_text(), re.M)
+    assert not any("deepeval" in s for s in copied_sources())
+    for ignore in (".dockerignore", ".gcloudignore"):
+        lines = (BACKEND / ignore).read_text().splitlines()
+        assert {".venv-eval/", "evals/deepeval_rag/"} <= set(lines), ignore
+
+
 def dockerfile_env() -> dict[str, str]:
     runtime = (BACKEND / "Dockerfile").read_text().rsplit("FROM ", 1)[1]
     return dict(re.findall(r"^\s*(?:ENV\s+)?([A-Z_]+)=(\S+?)\s*\\?$", runtime, re.M))
@@ -230,7 +241,8 @@ def test_image_copies_every_module_the_api_imports():
              "print('\\n'.join(m.__file__ for m in list(sys.modules.values()) if getattr(m, '__file__', None)))")
     files = subprocess.run([sys.executable, "-c", probe], cwd=BACKEND, capture_output=True, text=True, check=True)
     ours = sorted({Path(f).resolve().relative_to(BACKEND).as_posix() for f in files.stdout.splitlines()
-                   if Path(f).resolve().is_relative_to(BACKEND) and ".venv" not in Path(f).parts})
+                   if Path(f).resolve().is_relative_to(BACKEND)
+                   and not any(p.startswith(".venv") for p in Path(f).parts)})
     patterns = [s[:-1] + "**" if s.endswith("/") else s for s in copied_sources()]
     missing = [f for f in ours if not any(Path(f).match(p) or f.startswith(p.removesuffix("**")) for p in patterns)]
     assert ours and not missing, missing

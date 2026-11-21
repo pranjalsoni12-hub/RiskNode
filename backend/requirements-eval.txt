@@ -1,0 +1,8 @@
+# Eval-only: the DeepEval harness in evals/deepeval_rag/. Never installed in the Cloud Run image or
+# in .venv. It lives in its own virtualenv, built by evals/deepeval_rag/setup_venv.sh:
+#   production pins (requirements-dev.txt -c constraints.txt), then this file and constraints-eval.txt
+#   with --no-deps.
+# Every DeepEval release declares click<8.4 and rich<15, while the production pins are click 8.5.0
+# (huggingface-hub, via fastembed, needs click>=8.4.2) and rich 15.0.0. So DeepEval is installed
+# without its declared bounds; the harness uses its library API only, never its CLI.
+deepeval==4.3.4

@@ -2,6 +2,9 @@
 **/.env
 **/.env.*
 .venv/
+.venv-eval/
+.deepeval/
+evals/deepeval_rag/
 var/
 datasets/frozen/
 tests/

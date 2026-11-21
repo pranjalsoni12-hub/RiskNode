@@ -6,3 +6,5 @@ requires-python = ">=3.10"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# The eval virtualenv (requirements-eval.txt) installs DeepEval's pytest plugin; the suite never uses it.
+addopts = "-p no:deepeval"

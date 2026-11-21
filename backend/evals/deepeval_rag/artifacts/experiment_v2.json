@@ -1,0 +1,471 @@
+{
+  "version": "v2",
+  "scope": "agreement",
+  "top_k": 8,
+  "model": "deploy/zai-org/glm-5.3-flash",
+  "judge": "deploy/zai-org/glm-5.3-flash",
+  "timestamp": "2026-11-21T13:29:46+00:00",
+  "threshold": 0.7,
+  "cases": 24,
+  "data_class": "public",
+  "metrics": {
+    "Answer Relevancy": {
+      "mean": 0.9491,
+      "passed": 22,
+      "failed": 2,
+      "errors": 0,
+      "pass_rate": 0.9167
+    },
+    "Faithfulness": {
+      "mean": 0.9938,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "pass_rate": 1.0
+    },
+    "Contextual Relevancy": {
+      "mean": 0.2231,
+      "passed": 0,
+      "failed": 24,
+      "errors": 0,
+      "pass_rate": 0.0
+    },
+    "Legal Correctness": {
+      "mean": 0.5625,
+      "passed": 11,
+      "failed": 13,
+      "errors": 0,
+      "pass_rate": 0.4583
+    }
+  },
+  "checks": {
+    "rating_match": {
+      "mean": 0.5,
+      "cases": 24
+    },
+    "agreement_scope": {
+      "mean": 1.0,
+      "cases": 23
+    },
+    "trap_clean": {
+      "mean": 1.0,
+      "cases": 6
+    },
+    "figures_present": {
+      "mean": 0.5833,
+      "cases": 18
+    }
+  },
+  "by_dimension": {
+    "conditions_precedent": {
+      "cases": 4,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.9844,
+          "passed": 4,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Faithfulness": {
+          "mean": 0.9629,
+          "passed": 4,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.2803,
+          "passed": 0,
+          "failed": 4,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.3,
+          "passed": 1,
+          "failed": 3,
+          "errors": 0,
+          "pass_rate": 0.25
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 0.0,
+          "cases": 4
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 4
+        },
+        "trap_clean": {
+          "mean": 1.0,
+          "cases": 1
+        },
+        "figures_present": {
+          "mean": 0.25,
+          "cases": 4
+        }
+      }
+    },
+    "deal_protection": {
+      "cases": 4,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.8889,
+          "passed": 3,
+          "failed": 1,
+          "errors": 0,
+          "pass_rate": 0.75
+        },
+        "Faithfulness": {
+          "mean": 1.0,
+          "passed": 4,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.2009,
+          "passed": 0,
+          "failed": 4,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.675,
+          "passed": 2,
+          "failed": 2,
+          "errors": 0,
+          "pass_rate": 0.5
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 0.5,
+          "cases": 4
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 3
+        },
+        "trap_clean": {
+          "mean": 1.0,
+          "cases": 2
+        },
+        "figures_present": {
+          "mean": 1.0,
+          "cases": 3
+        }
+      }
+    },
+    "indemnification_and_baskets": {
+      "cases": 5,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.976,
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Faithfulness": {
+          "mean": 1.0,
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.2691,
+          "passed": 0,
+          "failed": 5,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.48,
+          "passed": 1,
+          "failed": 4,
+          "errors": 0,
+          "pass_rate": 0.2
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 0.2,
+          "cases": 5
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 5
+        },
+        "trap_clean": {
+          "mean": 1.0,
+          "cases": 1
+        },
+        "figures_present": {
+          "mean": 0.8,
+          "cases": 5
+        }
+      }
+    },
+    "interim_covenants": {
+      "cases": 3,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.881,
+          "passed": 2,
+          "failed": 1,
+          "errors": 0,
+          "pass_rate": 0.6667
+        },
+        "Faithfulness": {
+          "mean": 1.0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.138,
+          "passed": 0,
+          "failed": 3,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.6333,
+          "passed": 2,
+          "failed": 1,
+          "errors": 0,
+          "pass_rate": 0.6667
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 1.0,
+          "cases": 3
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 3
+        },
+        "trap_clean": {
+          "mean": 1.0,
+          "cases": 1
+        },
+        "figures_present": {
+          "mean": 0.3333,
+          "cases": 3
+        }
+      }
+    },
+    "material_adverse_change": {
+      "cases": 5,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.9692,
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Faithfulness": {
+          "mean": 1.0,
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.1013,
+          "passed": 0,
+          "failed": 5,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.74,
+          "passed": 4,
+          "failed": 1,
+          "errors": 0,
+          "pass_rate": 0.8
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 1.0,
+          "cases": 5
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 5
+        },
+        "trap_clean": {
+          "mean": 1.0,
+          "cases": 1
+        },
+        "figures_present": {
+          "mean": 0.5,
+          "cases": 2
+        }
+      }
+    },
+    "representations_and_warranties": {
+      "cases": 3,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.9722,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Faithfulness": {
+          "mean": 1.0,
+          "passed": 3,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.3876,
+          "passed": 0,
+          "failed": 3,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.5333,
+          "passed": 1,
+          "failed": 2,
+          "errors": 0,
+          "pass_rate": 0.3333
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 0.3333,
+          "cases": 3
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 3
+        },
+        "trap_clean": {
+          "mean": null,
+          "cases": 0
+        },
+        "figures_present": {
+          "mean": 0.5,
+          "cases": 1
+        }
+      }
+    }
+  },
+  "by_side": {
+    "buy": {
+      "cases": 18,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 0.9322,
+          "passed": 16,
+          "failed": 2,
+          "errors": 0,
+          "pass_rate": 0.8889
+        },
+        "Faithfulness": {
+          "mean": 0.9918,
+          "passed": 18,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.2035,
+          "passed": 0,
+          "failed": 18,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.5056,
+          "passed": 6,
+          "failed": 12,
+          "errors": 0,
+          "pass_rate": 0.3333
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 0.3889,
+          "cases": 18
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 17
+        },
+        "trap_clean": {
+          "mean": 1.0,
+          "cases": 6
+        },
+        "figures_present": {
+          "mean": 0.5357,
+          "cases": 14
+        }
+      }
+    },
+    "vendor": {
+      "cases": 6,
+      "metrics": {
+        "Answer Relevancy": {
+          "mean": 1.0,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Faithfulness": {
+          "mean": 1.0,
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "Contextual Relevancy": {
+          "mean": 0.2818,
+          "passed": 0,
+          "failed": 6,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "Legal Correctness": {
+          "mean": 0.7333,
+          "passed": 5,
+          "failed": 1,
+          "errors": 0,
+          "pass_rate": 0.8333
+        }
+      },
+      "checks": {
+        "rating_match": {
+          "mean": 0.8333,
+          "cases": 6
+        },
+        "agreement_scope": {
+          "mean": 1.0,
+          "cases": 6
+        },
+        "trap_clean": {
+          "mean": null,
+          "cases": 0
+        },
+        "figures_present": {
+          "mean": 0.75,
+          "cases": 4
+        }
+      }
+    }
+  }
+}

@@ -452,6 +452,7 @@ on `beforeprint` and restored after (`usePrintExpanded`). `e2e/print.spec.ts` ch
 | Retrieval | Recall@K against MAUD clause text inside the MAUD contracts (no LLM cost) | per-dimension recall |
 | Extraction | End-to-end F1 of `ExtractFacts` deal-point answers against MAUD answers (`evals/extraction_f1.py`) | per-dimension P/R/F1, exact match |
 | Outreach | Gap precision and recall on fixture data rooms; tool economy of the ReAct agent | per-class scores + feedback text |
+| RAG + legal reasoning | DeepEval Answer Relevancy, Faithfulness, Contextual Relevancy and GEval Legal Correctness on 24 golden NexaPay cases, per retrieval config (`evals/deepeval_rag/`, §9d) | experiment snapshots, RESULTS.md, Langfuse dataset runs |
 
 Every result is stored in SQLite with its full text and pushed to Langfuse as a score with a
 `comment`. Judges are pinned to `JUDGE_MODEL`, are subject to the privacy router, and are
@@ -521,6 +522,46 @@ contract), so extraction is measured end to end instead.
   Recall trails precision on conditions precedent and deal protection, the two dimensions whose
   clauses are spread across the most sections (the Phase 2 recall ceiling). 10 facts and 4 answers
   were dropped as unverifiable.
+
+### 9d. DeepEval RAG and Legal-Reasoning Harness (`evals/deepeval_rag/`)
+
+Measures the whole pipeline, from retrieval through to the client-side rating, across retrieval
+configurations. Added 2026-11-21. Results are in `evals/deepeval_rag/RESULTS.md`.
+
+* **Data:** `eval_dataset.jsonl` holds 24 golden cases on the NexaPay sample data room. They cover
+  all six dimensions on the buy side and the vendor side, plus numerical, polarity,
+  cross-document trap, unaddressed-point and missing-clause cases.
+  * The room is fictional and classified `public` **for evals only** (account owner, 2026-11-21).
+  * The loader refuses gate, sealed and frozen names and paths.
+* **Inference (`run_inference.py`):** each document set is indexed as a matter, as an upload
+  would be. The pipeline's own `extract_dimension` runs once per dimension, then
+  `assess_dimension` runs per side with the side guards.
+  * Only retrieval changes between versions (`--scope all|agreement`, `--top-k`). The pipeline
+    model is pinned, and reference guidance is off.
+  * `retrieval_context` is the passages the extraction prompt actually received, verbatim.
+  * The pipeline is dimension-driven, so cases that share a dimension and side share one output.
+* **Scoring (`run_deepeval.py`):** four judge metrics at threshold 0.7: Answer Relevancy,
+  Faithfulness, Contextual Relevancy, and a GEval "Legal Correctness" with fixed steps (rating,
+  client-side polarity, figures, cross-document bleed, absent clauses).
+  * Four deterministic checks need no judge: rating match, share of passages from the SPA, trap
+    phrases from ancillary contracts, and key figures.
+  * A metric that errors counts as neither a pass nor a fail.
+* **Judge (`judge.py`):** a DeepEval custom model over `build_pinned_lm`
+  (`DEEPEVAL_JUDGE_PROVIDER`, default `deploy`, plus an optional `DEEPEVAL_JUDGE_MODEL`). The
+  privacy router therefore applies unchanged.
+  * It adds backoff on 429, 5xx and timeouts, and one JSON repair attempt.
+  * When the judge and the pipeline use the same model, the model grades its own output. Legal
+    Correctness is reference-based and the checks are deterministic to offset this.
+* **Outputs:** `summarize_and_compare.py` writes `artifacts/experiment_<version>.json` (config,
+  judge, timestamp, per-metric mean, pass/fail/error counts, pass rate, breakdowns by dimension and
+  side). `compare_experiments.py --write` renders `RESULTS.md`.
+* **Langfuse:** with the keys set, each version becomes a run of the dataset
+  `risknode-rag-golden-v1`. The run replays the stored outputs and posts each metric as a score,
+  with the judge's reason as its comment.
+* **Environment:** DeepEval declares `click<8.4` and `rich<15`, which conflict with the production
+  pins. It therefore lives in `.venv-eval` (`evals/deepeval_rag/setup_venv.sh`,
+  `requirements-eval.txt`, `constraints-eval.txt`) and never enters `requirements.txt` or the image
+  (`tests/test_deploy.py`). Its telemetry and dotenv autoload are switched off.
 
 ## 10. Human-in-the-Loop Semantics and Data Rules
 
